@@ -1,0 +1,3 @@
+# witty-token-compressor
+
+A capability enhancement component for openEuler agent runtime focusing on token cost governance. Built‑in 10+ local token compression algorithms, supports CLI and multi‑sdk/runtime(witty-cli、xiaoO、opencode...) integration.
