@@ -1,0 +1,31 @@
+# 编译产物
+target/
+**/target/
+*.o
+*.so
+*.a
+
+# rtk 源码由 `just setup-rtk` 从上游 clone + 打补丁获得, 不入库
+third_party/rtk/
+
+# opencode 适配器的 bin/ 与 checksums 由 `just package-opencode` 生成, 不入库
+adapters/token-compressor/opencode/bin/
+adapters/token-compressor/opencode/checksums.sha256
+
+# IDE 和系统
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# 依赖和临时文件
+# 注意: adapters/token-compressor/opencode/plugin/node_modules/zod 是固化的
+# zod 4.1.8, install.sh 离线安装必需, 不能忽略
+node_modules/
+!adapters/token-compressor/opencode/plugin/node_modules/
+*.log
+*.tmp
+
+# 备份文件
+*-backup-*
+*.bak-*

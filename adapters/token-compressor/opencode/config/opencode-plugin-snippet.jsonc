@@ -1,0 +1,22 @@
+// opencode.jsonc — token-compressor plugin snippet
+// Add this to the "plugin" array in your opencode.jsonc.
+// If upgrading from an older install that used opencode.json, migrate
+// the old "plugin" entries over to opencode.jsonc manually.
+//
+// "verbose": false — 插件默认静默，日志只写文件：
+//   ~/.local/share/token-compressor/log/opencode-plugin.log
+//   需要 DEBUG 级日志时改为 true，或运行时加 TOKEN_COMPRESSOR_VERBOSE=1；
+//   需要临时把日志镜像到终端(stderr)时用 TOKEN_COMPRESSOR_DEBUG_STDERR=1。
+{
+  "plugin": [
+    [
+      "$HOME/.local/share/token-compressor/opencode-plugin/token-compressor-v1.plugin.ts",
+      {
+        "toon_compression": true,
+        "verbose": false,
+        "path": "$HOME/.local/bin/token-compressor-v1",
+        "rtk_path": "$HOME/.local/bin/rtk"
+      }
+    ]
+  ]
+}

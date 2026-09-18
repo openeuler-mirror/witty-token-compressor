@@ -1,0 +1,216 @@
+use serde_json::json;
+
+#[test]
+fn test_drop_nulls() {
+    let compressor = ResponseCompressor::new();
+
+    let obj = json!({
+        "name": "test",
+        "value": null,
+        "count": 5
+    });
+
+    let result = compressor.compress(&obj);
+    let obj_result = result.as_object().unwrap();
+
+    assert!(obj_result.contains_key("name"));
+    assert!(obj_result.contains_key("count"));
+    assert!(!obj_result.contains_key("value"));
+}
+
+#[test]
+fn test_drop_nulls_disabled() {
+    let compressor = ResponseCompressor::new().with_drop_nulls(false);
+
+    let obj = json!({
+        "name": "test",
+        "value": null
+    });
+
+    let result = compressor.compress(&obj);
+    let obj_result = result.as_object().unwrap();
+
+    assert!(obj_result.contains_key("value"));
+}
+
+#[test]
+fn test_drop_empty_fields() {
+    let compressor = ResponseCompressor::new();
+
+    let obj = json!({
+        "name": "test",
+        "empty_string": "",
+        "empty_array": [],
+        "valid": "data"
+    });
+
+    let result = compressor.compress(&obj);
+    let obj_result = result.as_object().unwrap();
+
+    assert!(obj_result.contains_key("name"));
+    assert!(obj_result.contains_key("valid"));
+    assert!(!obj_result.contains_key("empty_string"));
+    assert!(!obj_result.contains_key("empty_array"));
+}
+
+#[test]
+fn test_empty_object_kept() {
+    // Design rule ② enumerates only "" and [] as empty — {} is kept.
+    let compressor = ResponseCompressor::new();
+
+    let obj = json!({
+        "empty_object": {}
+    });
+
+    let result = compressor.compress(&obj);
+    let obj_result = result.as_object().unwrap();
+
+    assert!(obj_result.contains_key("empty_object"));
+}
+
+#[test]
+fn test_drop_empty_fields_disabled() {
+    let compressor = ResponseCompressor::new().with_drop_empty_fields(false);
+
+    let obj = json!({
+        "empty_string": "",
+        "empty_array": []
+    });
+
+    let result = compressor.compress(&obj);
+    let obj_result = result.as_object().unwrap();
+
+    assert!(obj_result.contains_key("empty_string"));
+    assert!(obj_result.contains_key("empty_array"));
+}
+
+#[test]
+fn test_nested_object_recursive_compression() {
+    let compressor = ResponseCompressor::new().with_drop_nulls(true);
+
+    let nested = json!({
+        "outer": {
+            "inner": {
+                "long_text": "This text is preserved verbatim — no truncation",
+                "null_field": null,
+                "number": 42
+            }
+        }
+    });
+
+    let result = compressor.compress(&nested);
+
+    // Strings are never truncated
+    let inner_text = result["outer"]["inner"]["long_text"].as_str().unwrap();
+    assert_eq!(inner_text, "This text is preserved verbatim — no truncation");
+
+    // Check nested null removal
+    assert!(result["outer"]["inner"].get("null_field").is_none());
+
+    // Check number preserved
+    assert_eq!(result["outer"]["inner"]["number"], 42);
+}
+
+#[test]
+fn test_array_drop_nulls_and_empties() {
+    let compressor = ResponseCompressor::new();
+
+    let arr = json!([1, null, "", [], "kept"]);
+
+    let result = compressor.compress(&arr);
+    assert_eq!(result, json!([1, "kept"]));
+}
+
+#[test]
+fn test_long_string_preserved() {
+    // No truncation: arbitrarily long strings pass through unchanged.
+    let compressor = ResponseCompressor::new();
+
+    let long_string = "x".repeat(50000);
+    let result = compressor.compress(&json!(long_string));
+
+    assert_eq!(result.as_str().unwrap(), long_string);
+}
+
+#[test]
+fn test_long_array_preserved() {
+    // No truncation: arbitrarily long arrays pass through unchanged.
+    let compressor = ResponseCompressor::new();
+
+    let arr: Vec<i32> = (1..=1000).collect();
+    let result = compressor.compress(&json!(arr));
+
+    assert_eq!(result.as_array().unwrap().len(), 1000);
+}
+
+#[test]
+fn test_debug_like_fields_preserved() {
+    // No field blacklist: named fields are semantic content and are kept.
+    let compressor = ResponseCompressor::new();
+
+    let obj = json!({
+        "data": "important",
+        "debug": "kept",
+        "stack": "kept",
+        "logs": "kept"
+    });
+
+    let result = compressor.compress(&obj);
+    let obj_result = result.as_object().unwrap();
+
+    assert_eq!(obj_result.len(), 4);
+}
+
+#[test]
+fn test_deep_nesting_preserved() {
+    // No depth truncation: deeply nested structures pass through unchanged.
+    let compressor = ResponseCompressor::new();
+
+    let deep = json!({
+        "l1": { "l2": { "l3": { "l4": { "l5": { "l6": { "l7": { "l8": { "l9": { "l10": "deep value" } } } } } } } } }
+    });
+
+    let result = compressor.compress(&deep);
+    assert_eq!(
+        result["l1"]["l2"]["l3"]["l4"]["l5"]["l6"]["l7"]["l8"]["l9"]["l10"],
+        json!("deep value")
+    );
+}
+
+#[test]
+fn test_preserve_primitives() {
+    let compressor = ResponseCompressor::new();
+
+    assert_eq!(compressor.compress(&json!(true)), json!(true));
+    assert_eq!(compressor.compress(&json!(false)), json!(false));
+    assert_eq!(compressor.compress(&json!(42)), json!(42));
+    assert_eq!(compressor.compress(&json!(42.5)), json!(42.5));
+    assert_eq!(compressor.compress(&json!("short")), json!("short"));
+}
+
+#[test]
+fn test_no_change_returns_original() {
+    let compressor = ResponseCompressor::new();
+
+    let obj = json!({"a": 1, "b": "text"});
+    let result = compressor.compress(&obj);
+    assert_eq!(result, obj);
+}
+
+#[test]
+fn test_compress_null_preserves() {
+    let compressor = ResponseCompressor::new().with_drop_nulls(false);
+    let result = compressor.compress(&Value::Null);
+    assert!(result.is_null());
+}
+
+#[test]
+fn test_is_empty_value() {
+    let compressor = ResponseCompressor::new();
+    assert!(compressor.is_empty_value(&json!("")));
+    assert!(compressor.is_empty_value(&json!([])));
+    assert!(!compressor.is_empty_value(&json!({})));
+    assert!(!compressor.is_empty_value(&json!("x")));
+    assert!(!compressor.is_empty_value(&json!(0)));
+    assert!(!compressor.is_empty_value(&json!(null)));
+}

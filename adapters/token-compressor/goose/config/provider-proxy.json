@@ -1,0 +1,40 @@
+{
+  "_comment": [
+    "Template for routing a goose custom provider through the token-compressor",
+    "schema-compression proxy. goose 1.45.x has no pre-model hook, so the only",
+    "way to compress outgoing tool schemas is to interpose a loopback proxy and",
+    "point the provider's base_url at it.",
+    "",
+    "Install: copy to $GOOSE_CONFIG_DIR/custom_providers/<name>.json, fill in",
+    "the fields, then select that provider in goose.",
+    "",
+    "The proxy starts automatically from the SessionStart hook",
+    "(scripts/schema_proxy_ctl.sh start) and forwards to",
+    "TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM (default: the aliyun token-plan MaaS host).",
+    "",
+    "Security: the proxy binds 127.0.0.1 only. goose -> proxy is plain HTTP on",
+    "loopback, so the API key crosses that one hop in the clear; proxy ->",
+    "upstream is TLS exactly as before. Disable with",
+    "TOKEN_COMPRESSOR_SCHEMA_PROXY_DISABLE=1 in ~/.token-compressor/schema_proxy.env and set",
+    "base_url back to the direct upstream URL."
+  ],
+  "name": "custom_token_compressor_proxy",
+  "engine": "openai",
+  "display_name": "token-compressor-proxy",
+  "description": "Model endpoint fronted by the token-compressor schema-compression proxy",
+  "api_key_env": "CUSTOM_TOKEN_COMPRESSOR_PROXY_API_KEY",
+  "base_url": "http://127.0.0.1:8787/compatible-mode/v1",
+  "models": [
+    {
+      "name": "REPLACE-ME",
+      "context_limit": 128000,
+      "input_token_cost": null,
+      "output_token_cost": null,
+      "currency": null,
+      "supports_cache_control": null,
+      "reasoning": false
+    }
+  ],
+  "supports_streaming": true,
+  "requires_auth": true
+}

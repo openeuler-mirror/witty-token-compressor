@@ -1,0 +1,627 @@
+// Unit tests for the 6-section TOML config.
+//
+// All file-layer tests inject tempfile paths via `load_with(EnvOverrides{..},
+// Some(toml), Some(json))` — zero process-env mutation, zero real-home
+// dependency, parallel-safe.
+
+fn no_envs() -> EnvOverrides {
+    EnvOverrides::default()
+}
+
+fn envs_with(stats: Option<&str>, master: Option<&str>, schema: Option<&str>) -> EnvOverrides {
+    EnvOverrides {
+        stats: stats.map(|s| s.to_string()),
+        compression_master: master.map(|s| s.to_string()),
+        schema: schema.map(|s| s.to_string()),
+        ..EnvOverrides::default()
+    }
+}
+
+// ---------------------------------------------------------------------------
+// §8A-1: defaults
+// ---------------------------------------------------------------------------
+
+#[test]
+fn test_default_config_sections() {
+    let cfg = TokenCompressorConfig::default();
+    // short_circuit
+    assert!(cfg.short_circuit.enabled);
+    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
+    // schema
+    assert!(cfg.schema.enabled);
+    assert_eq!(cfg.schema.mode, "short");
+    // response
+    assert!(cfg.response.enabled);
+    assert_eq!(cfg.response.mode, "trim");
+    assert_eq!(cfg.response.max_len, 4096);
+    // rtk
+    assert!(cfg.rtk.enabled);
+    assert_eq!(cfg.rtk.scenes, vec!["build", "test", "pkg"]);
+    assert!(cfg.rtk.exclude.is_empty());
+    // toon
+    assert!(cfg.toon.enabled);
+    assert_eq!(cfg.toon.mode, "normalize");
+    assert_eq!(cfg.toon.order, "stable");
+    // stats
+    assert!(cfg.stats.enabled);
+    // accessors agree
+    assert!(cfg.is_stats_enabled());
+    assert!(cfg.is_compression_enabled());
+    assert_eq!(cfg.min_gain_pct(), Some(5));
+}
+
+// ---------------------------------------------------------------------------
+// §8A-2..6: TOML parsing
+// ---------------------------------------------------------------------------
+
+#[test]
+fn test_toml_full_parse() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(
+        &toml_path,
+        r#"
+[short_circuit]
+enabled = false
+min_gain_pct = 12
+
+[schema]
+enabled = false
+mode = "full"
+
+[response]
+enabled = false
+mode = "truncate"
+max_len = 1024
+
+[rtk]
+enabled = false
+scenes = ["build"]
+exclude = ["^git push"]
+
+[toon]
+enabled = false
+mode = "compact"
+order = "sorted"
+
+[stats]
+enabled = false
+"#,
+    )
+    .unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(!cfg.short_circuit.enabled);
+    assert_eq!(cfg.short_circuit.min_gain_pct, 12);
+    assert!(!cfg.schema.enabled);
+    assert_eq!(cfg.schema.mode, "full");
+    assert!(!cfg.response.enabled);
+    assert_eq!(cfg.response.mode, "truncate");
+    assert_eq!(cfg.response.max_len, 1024);
+    assert!(!cfg.rtk.enabled);
+    assert_eq!(cfg.rtk.scenes, vec!["build"]);
+    assert_eq!(cfg.rtk.exclude, vec!["^git push"]);
+    assert!(!cfg.toon.enabled);
+    assert_eq!(cfg.toon.mode, "compact");
+    assert_eq!(cfg.toon.order, "sorted");
+    assert!(!cfg.stats.enabled);
+}
+
+#[test]
+fn test_toml_partial_sections_default() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&toml_path, "[schema]\nenabled = false\n").unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(!cfg.schema.enabled);
+    assert_eq!(cfg.schema.mode, "short"); // section default fills missing key
+    // the other five sections keep built-in defaults
+    assert!(cfg.short_circuit.enabled);
+    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
+    assert!(cfg.response.enabled);
+    assert_eq!(cfg.response.max_len, 4096);
+    assert!(cfg.rtk.enabled);
+    assert_eq!(cfg.rtk.scenes, vec!["build", "test", "pkg"]);
+    assert!(cfg.toon.enabled);
+    assert!(cfg.stats.enabled);
+}
+
+#[test]
+fn test_toml_unknown_fields_ignored() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    // A newer version may write fields/sections this binary does not know —
+    // they must be ignored, not rejected (no deny_unknown_fields).
+    std::fs::write(
+        &toml_path,
+        "[stats]\nenabled = true\ndb = \"x\"\n\n[future_section]\nfoo = 1\n",
+    )
+    .unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(cfg.stats.enabled);
+}
+
+#[test]
+fn test_toml_parse_error_fails_open() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&toml_path, "not toml [[[").unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    // fail-open: built-in defaults
+    assert_eq!(cfg, TokenCompressorConfig::default());
+    // and the broken TOML does NOT fall back to a legacy JSON file
+    std::fs::write(&json_path, "{\"stats_enabled\":false}").unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(cfg.is_stats_enabled(), "toml parse error must not fall back to json");
+}
+
+#[test]
+fn test_toml_negative_int_fails_open() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&toml_path, "[short_circuit]\nmin_gain_pct = -1\n").unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    // u32 rejects -1 → whole file fails open to defaults
+    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
+}
+
+// ---------------------------------------------------------------------------
+// §8A-7..12: legacy JSON migration
+// ---------------------------------------------------------------------------
+
+#[test]
+fn test_migrate_compression_disabled() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(
+        &json_path,
+        "{\"stats_enabled\":true,\"compression_enabled\":false}",
+    )
+    .unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    // all four compression sections off
+    assert!(!cfg.schema.enabled);
+    assert!(!cfg.response.enabled);
+    assert!(!cfg.toon.enabled);
+    assert!(!cfg.rtk.enabled);
+    assert!(!cfg.is_compression_enabled());
+    // critical: migrated baseline keeps the legacy 0% threshold, NOT the new 5
+    assert_eq!(cfg.short_circuit.min_gain_pct, 0);
+    assert_eq!(cfg.min_gain_pct(), Some(0));
+    // stats mapped through
+    assert!(cfg.stats.enabled);
+}
+
+#[test]
+fn test_migrate_stats_disabled() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(
+        &json_path,
+        "{\"stats_enabled\":false,\"compression_enabled\":true}",
+    )
+    .unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(!cfg.stats.enabled);
+    assert!(cfg.schema.enabled);
+    assert!(cfg.response.enabled);
+    assert!(cfg.toon.enabled);
+    assert!(cfg.rtk.enabled);
+    assert_eq!(cfg.short_circuit.min_gain_pct, 0);
+}
+
+#[test]
+fn test_migrate_both_true() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(
+        &json_path,
+        "{\"stats_enabled\":true,\"compression_enabled\":true}",
+    )
+    .unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    let mut expected = TokenCompressorConfig::default();
+    expected.short_circuit.min_gain_pct = 0;
+    assert_eq!(cfg, expected, "all-true migration equals default except min_gain_pct=0");
+}
+
+#[test]
+fn test_migrate_json_parse_error_fails_open() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&json_path, "not json").unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    assert_eq!(cfg, TokenCompressorConfig::default());
+}
+
+#[test]
+fn test_migration_does_not_write() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    let json_body = "{\"stats_enabled\":true,\"compression_enabled\":false}";
+    std::fs::write(&json_path, json_body).unwrap();
+    let _cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    // invariant 1: migration is read-only — no TOML is materialized...
+    assert!(!toml_path.exists(), "load path must never write config.toml");
+    // ...and the legacy JSON is byte-identical
+    assert_eq!(std::fs::read_to_string(&json_path).unwrap(), json_body);
+}
+
+#[test]
+fn test_toml_wins_over_json() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    // conflicting files: toml says schema off + min_gain 7; json says all on
+    std::fs::write(
+        &toml_path,
+        "[schema]\nenabled = false\n\n[short_circuit]\nmin_gain_pct = 7\n",
+    )
+    .unwrap();
+    std::fs::write(
+        &json_path,
+        "{\"stats_enabled\":true,\"compression_enabled\":true}",
+    )
+    .unwrap();
+    let (cfg, sources) =
+        TokenCompressorConfig::load_with_sources(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(!cfg.schema.enabled, "toml must win over legacy json");
+    assert_eq!(cfg.short_circuit.min_gain_pct, 7);
+    assert_eq!(sources.file_kind, FileLayerKind::Toml);
+    assert_eq!(sources.schema, ValueSource::File);
+}
+
+// ---------------------------------------------------------------------------
+// §8A-13..18: env override semantics
+// ---------------------------------------------------------------------------
+
+#[test]
+fn test_env_section_override() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(None, None, Some("0")),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    // only schema is gated off; the rest keep defaults
+    assert!(!cfg.schema.enabled);
+    assert!(cfg.response.enabled);
+    assert!(cfg.toon.enabled);
+    assert!(cfg.rtk.enabled);
+    assert!(cfg.stats.enabled);
+}
+
+#[test]
+fn test_env_master_off_beats_all() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(None, Some("0"), Some("1")),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    // master=false hard-off; per-section env=true cannot revive it
+    assert!(!cfg.schema.enabled);
+    assert!(!cfg.response.enabled);
+    assert!(!cfg.toon.enabled);
+    assert!(!cfg.rtk.enabled);
+    // stats is NOT affected by the compression master switch
+    assert!(cfg.stats.enabled);
+}
+
+#[test]
+fn test_env_master_on_does_not_force() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&toml_path, "[schema]\nenabled = false\n").unwrap();
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(None, Some("1"), None),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    // master=true grants nothing — the file's false stays false
+    assert!(!cfg.schema.enabled);
+}
+
+#[test]
+fn test_env_master_off_ignores_file() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(
+        &toml_path,
+        "[schema]\nenabled = true\n\n[response]\nenabled = true\n\n[toon]\nenabled = true\n\n[rtk]\nenabled = true\n",
+    )
+    .unwrap();
+    let (cfg, sources) = TokenCompressorConfig::load_with_sources(
+        envs_with(None, Some("0"), None),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    assert!(!cfg.schema.enabled);
+    assert!(!cfg.response.enabled);
+    assert!(!cfg.toon.enabled);
+    assert!(!cfg.rtk.enabled);
+    assert_eq!(
+        sources.schema,
+        ValueSource::EnvMaster {
+            raw: "0".to_string()
+        }
+    );
+}
+
+#[test]
+fn test_env_empty_string_unset() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&toml_path, "[schema]\nenabled = false\n").unwrap();
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(None, None, Some("")),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    // empty env = unset → file layer decides (false)
+    assert!(!cfg.schema.enabled);
+}
+
+#[test]
+fn test_env_stats_independent() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&toml_path, "[schema]\nenabled = false\n").unwrap();
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(Some("0"), Some("1"), None),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    assert!(!cfg.stats.enabled, "stats env off");
+    assert!(!cfg.schema.enabled, "file value honored, master=true grants nothing");
+    assert!(cfg.response.enabled);
+    assert!(cfg.toon.enabled);
+    assert!(cfg.rtk.enabled);
+}
+
+// ---------------------------------------------------------------------------
+// §8A-19..22: save / file-only / accessors
+// ---------------------------------------------------------------------------
+
+#[test]
+fn test_save_writes_toml_roundtrip() {
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("nested/config.toml");
+    let json_path = dir.path().join("config.json");
+    let mut cfg = TokenCompressorConfig::default();
+    cfg.schema.enabled = false;
+    cfg.short_circuit.min_gain_pct = 0;
+    cfg.response.max_len = 2048;
+    cfg.save_to(&toml_path).unwrap();
+
+    let reloaded = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    assert_eq!(reloaded, cfg);
+
+    let text = std::fs::read_to_string(&toml_path).unwrap();
+    assert!(text.contains("[short_circuit]"), "must be sectioned TOML");
+    assert!(!json_path.exists(), "save must never create legacy config.json");
+}
+
+#[test]
+fn test_load_file_only_ignores_envs() {
+    // file-only baseline vs env-aware load, with a non-empty env snapshot.
+    let file_only = TokenCompressorConfig::load_file_only();
+    let with_env = TokenCompressorConfig::load_with(
+        envs_with(None, Some("0"), None),
+        None,
+        None,
+    );
+    // env master=0 forces every compression section off...
+    assert!(!with_env.is_compression_enabled());
+    // ...while the file-only baseline equals a no-env load of the same layer
+    // (deterministic regardless of what exists in the real home).
+    let no_env = TokenCompressorConfig::load_with(no_envs(), None, None);
+    assert_eq!(file_only, no_env);
+}
+
+#[test]
+fn test_is_compression_enabled_conjunction() {
+    let mut cfg = TokenCompressorConfig::default();
+    assert!(cfg.is_compression_enabled());
+    cfg.toon.enabled = false;
+    assert!(
+        !cfg.is_compression_enabled(),
+        "conjunction: one section off → false"
+    );
+    cfg.toon.enabled = true;
+    cfg.rtk.enabled = false;
+    assert!(!cfg.is_compression_enabled());
+}
+
+#[test]
+fn test_min_gain_pct_gated_by_short_circuit_enabled() {
+    let mut cfg = TokenCompressorConfig::default();
+    assert_eq!(cfg.min_gain_pct(), Some(5));
+    cfg.short_circuit.enabled = false;
+    // field value stays 5, but the accessor returns None → never short-circuit
+    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
+    assert_eq!(cfg.min_gain_pct(), None);
+}
+
+// ---------------------------------------------------------------------------
+// Legacy-16 mappings: semantics preserved, APIs rewritten to injection form
+// ---------------------------------------------------------------------------
+
+#[test]
+fn test_legacy_load_missing_files_defaults() {
+    // old: test_load_missing_file — no config file at all → defaults
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    let (cfg, sources) =
+        TokenCompressorConfig::load_with_sources(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(cfg.is_stats_enabled());
+    assert_eq!(cfg, TokenCompressorConfig::default());
+    assert_eq!(sources.file_kind, FileLayerKind::NoFile);
+    assert_eq!(sources.stats, ValueSource::Default);
+}
+
+#[test]
+fn test_legacy_env_stats_variants() {
+    // old: test_env_override_enabled/disabled/true_string/yes_variant/false_string
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    for (val, expected) in [
+        ("1", true),
+        ("0", false),
+        ("true", true),
+        ("yes", true),
+        ("YES", true),
+        ("false", false),
+        ("no", false),
+    ] {
+        let cfg = TokenCompressorConfig::load_with(
+            envs_with(Some(val), None, None),
+            Some(&toml_path),
+            Some(&json_path),
+        );
+        assert_eq!(
+            cfg.is_stats_enabled(),
+            expected,
+            "stats env value {:?} should parse to {}",
+            val,
+            expected
+        );
+    }
+}
+
+#[test]
+fn test_legacy_env_stats_overrides_file() {
+    // old: test_env_override_overrides_file — file false, env "1" → true
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&toml_path, "[stats]\nenabled = false\n").unwrap();
+    let (cfg, sources) = TokenCompressorConfig::load_with_sources(
+        envs_with(Some("1"), None, None),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    assert!(cfg.is_stats_enabled());
+    assert_eq!(
+        sources.stats,
+        ValueSource::EnvSection {
+            var: "TOKEN_COMPRESSOR_STATS_ENABLED",
+            raw: "1".to_string()
+        }
+    );
+}
+
+#[test]
+fn test_legacy_empty_env_stats_treated_as_unset() {
+    // old: test_empty_env_treated_as_unset — file true, env Some("") → true
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&toml_path, "[stats]\nenabled = true\n").unwrap();
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(Some(""), None, None),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    assert!(cfg.is_stats_enabled());
+}
+
+#[test]
+fn test_legacy_compression_file_config_honored() {
+    // old: test_compression_file_config_honored — migrated json false → off
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&json_path, "{\"compression_enabled\":false}").unwrap();
+    let (cfg, sources) =
+        TokenCompressorConfig::load_with_sources(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(!cfg.is_compression_enabled());
+    assert_eq!(sources.file_kind, FileLayerKind::LegacyJson);
+    assert_eq!(sources.schema, ValueSource::Migrated);
+}
+
+#[test]
+fn test_legacy_compression_empty_env_treated_as_unset() {
+    // old: test_compression_empty_env_treated_as_unset — file false + env "" → false
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&json_path, "{\"compression_enabled\":false}").unwrap();
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(None, Some(""), None),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    assert!(!cfg.is_compression_enabled());
+}
+
+#[test]
+fn test_legacy_both_env_overrides() {
+    // old: test_both_env_overrides — the two switches stay independent.
+    // (New master semantics: master="1" grants nothing, defaults decide.)
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(Some("0"), Some("1"), None),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    assert!(!cfg.is_stats_enabled());
+    assert!(cfg.is_compression_enabled());
+
+    let cfg = TokenCompressorConfig::load_with(
+        envs_with(Some("1"), Some("0"), None),
+        Some(&toml_path),
+        Some(&json_path),
+    );
+    assert!(cfg.is_stats_enabled());
+    assert!(!cfg.is_compression_enabled());
+}
+
+#[test]
+fn test_legacy_sls_enabled_field_ignored() {
+    // old: test_legacy_sls_field_ignored — unknown fields in legacy JSON
+    // (e.g. "sls_enabled") are ignored by the migration deserializer.
+    let dir = tempfile::tempdir().unwrap();
+    let toml_path = dir.path().join("config.toml");
+    let json_path = dir.path().join("config.json");
+    std::fs::write(&json_path, "{\"stats_enabled\":false,\"sls_enabled\":true}").unwrap();
+    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    assert!(!cfg.is_stats_enabled());
+}
+
+#[test]
+fn test_serde_toml_round_trip() {
+    // old: test_serde_round_trip — serialize/deserialize through the file format
+    let mut cfg = TokenCompressorConfig::default();
+    cfg.stats.enabled = false;
+    cfg.schema.enabled = false;
+    cfg.schema.mode = "full".to_string();
+    let text = toml::to_string(&cfg).unwrap();
+    let deserialized: TokenCompressorConfig = toml::from_str(&text).unwrap();
+    assert_eq!(deserialized, cfg);
+    assert!(!deserialized.stats.enabled);
+    assert!(!deserialized.schema.enabled);
+    assert_eq!(deserialized.schema.mode, "full");
+}
