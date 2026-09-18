@@ -1,0 +1,25 @@
+# goose config.yaml fragment — token-compressor retrieve MCP extension.
+#
+# ONLY register this when the token-compressor build in `cmd` supports `mcp serve`
+# (capability `mcp`). install.sh probes for it and writes this automatically;
+# this file is the reference for manual setup.
+#
+#   probe:  <plugin>/scripts/token-compressor-caps
+#   v1 (lossless, e.g. 0.7.1) has NO `mcp` subcommand -> do not register; goose
+#   would spawn a failing process on every session. Point `cmd` at a
+#   stash-capable build (e.g. token-compressor-v0) if you want the retrieve leg.
+extensions:
+  token-compressor:
+    enabled: true
+    type: stdio
+    name: token-compressor
+    display_name: TokenCompressor
+    description: Retrieve stashed token-compressor payloads via the token_compressor_retrieve tool
+    cmd: token-compressor          # <-- must be a build with `mcp serve`
+    args:
+      - mcp
+      - serve
+    timeout: 300
+    bundled: false
+    envs:
+      TOKEN_COMPRESSOR_AGENT_ID: goose

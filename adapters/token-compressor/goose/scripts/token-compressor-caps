@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# token-compressor-caps — print which token-compressor build the goose adapter resolved and
+# which features that build actually supports.
+#
+# This is the adapter's single source of truth for "what will happen": every
+# optional leg (MCP retrieve extension, stash markers, --fix, --batch schema
+# compression) is gated on this probe, never on a hard-coded version number.
+#
+# Usage:  token-compressor-caps            # report for the auto-resolved binary
+#         TOKEN_COMPRESSOR_BIN=/path token-compressor-caps
+#         token-compressor-caps --json     # machine-readable
+set -uo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=./_common.sh
+. "$SCRIPT_DIR/_common.sh"
+
+bin="$(token_compressor_bin 2>/dev/null)" || bin=""
+caps="$(token_compressor_caps ${bin:+"$bin"} 2>/dev/null)" || caps=""
+
+if [ "${1:-}" = "--json" ]; then
+  if command -v jq >/dev/null 2>&1; then
+    jq -n --arg bin "$bin" --arg ver "$(token_compressor_version ${bin:+"$bin"} 2>/dev/null)" \
+          --arg caps "$caps" --arg goose "$(goose_bin 2>/dev/null)" \
+          --arg mcpbin "$(token_compressor_mcp_bin 2>/dev/null || true)" \
+          '{token_compressor_bin:$bin, version:$ver, goose_bin:$goose,
+            capabilities:($caps|split(" ")|map(select(length>0))),
+            mcp_bin:$mcpbin,
+            gates:{mcp_retrieve_extension:($mcpbin|length>0),
+                   stash_markers:($caps|test("\\bstash\\b")),
+                   schema_proxy:($caps|test("compress_schema_batch"))}}'
+  else
+    printf '{"token_compressor_bin":"%s","version":"%s","capabilities":"%s"}\n' \
+      "$bin" "$(token_compressor_version ${bin:+"$bin"} 2>/dev/null)" "$caps"
+  fi
+  exit 0
+fi
+
+token_compressor_report
+printf '\nresolved rtk        : %s\n' "$(rtk_bin 2>/dev/null || echo 'NOT FOUND (rewrite leg off)')"
+printf 'resolved goose      : %s\n' "$(goose_bin 2>/dev/null || echo 'NOT FOUND')"
+printf 'goose plugin dir    : %s\n' "$(goose_plugin_dir)"
+printf 'goose config dir    : %s\n' "$(goose_config_dir)"

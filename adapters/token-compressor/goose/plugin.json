@@ -1,0 +1,22 @@
+{
+  "name": "token-compressor",
+  "version": "0.7.1",
+  "description": "LLM token optimization for goose: compresses outgoing tool schemas via a local loopback proxy, rewrites shell commands and compresses their output (incl. TOON) via GOOSE_SHELL, runs Tool-Ready environment checks on session start, and reports compression stats on session end. Compression is semantics-preserving (hard rules only, never truncates); when the installed token-compressor build also provides the reversible stash, the <<token-compressor:HASH>> retrieve leg is enabled automatically.",
+  "keywords": [
+    "compression",
+    "token",
+    "context",
+    "optimization",
+    "environment",
+    "diagnostics",
+    "schema",
+    "toon"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "TokenCompressor",
+    "shortDescription": "Compress tool schemas and shell output to save tokens",
+    "category": "developer-tools",
+    "capabilities": ["hook", "skill"]
+  }
+}
