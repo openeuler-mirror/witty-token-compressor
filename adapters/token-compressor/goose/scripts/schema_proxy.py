@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
 """TokenCompressor schema-compression proxy for goose.
 
 goose has no pre-model hook, so this plugin-managed proxy sits between goose
@@ -18,8 +22,7 @@ TLS to the upstream.
 Environment overrides (also honored from ~/.token-compressor/schema_proxy.env when
 started via schema_proxy_ctl.sh):
   TOKEN_COMPRESSOR_SCHEMA_PROXY_PORT        listen port (default 8787)
-  TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM    upstream base URL
-                                     (default https://token-plan.cn-beijing.maas.aliyuncs.com)
+  TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM    upstream base URL (required, no default)
   TOKEN_COMPRESSOR_SCHEMA_PROXY_AGENT_ID    agent id passed to schema-compress (default goose)
   TOKEN_COMPRESSOR_SCHEMA_PROXY_TOKEN_COMPRESSOR_BIN  path to the token-compressor binary
 """
@@ -39,10 +42,7 @@ from urllib.parse import urlparse
 
 BIND_ADDR = "127.0.0.1"
 PORT = int(os.environ.get("TOKEN_COMPRESSOR_SCHEMA_PROXY_PORT", "8787"))
-UPSTREAM = os.environ.get(
-    "TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM",
-    "https://token-plan.cn-beijing.maas.aliyuncs.com",
-).rstrip("/")
+UPSTREAM = os.environ.get("TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM", "").rstrip("/")
 AGENT_ID = os.environ.get("TOKEN_COMPRESSOR_SCHEMA_PROXY_AGENT_ID", "goose")
 DEBUG = os.environ.get("TOKEN_COMPRESSOR_SCHEMA_PROXY_DEBUG") == "1"
 HEALTH_PATH = "/__token_compressor_health__"
@@ -52,8 +52,13 @@ CONNECT_TIMEOUT = 30
 
 _up = urlparse(UPSTREAM)
 UPSTREAM_SCHEME = _up.scheme or "https"
-UPSTREAM_HOST = _up.hostname or "token-plan.cn-beijing.maas.aliyuncs.com"
+UPSTREAM_HOST = _up.hostname
 UPSTREAM_PORT = _up.port or (443 if UPSTREAM_SCHEME == "https" else 80)
+if not UPSTREAM_HOST:
+    sys.exit(
+        "schema_proxy: TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM is required — "
+        "set it in ~/.token-compressor/schema_proxy.env or the environment"
+    )
 
 _stats_lock = threading.Lock()
 _stats = {"requests": 0, "compressed": 0, "bytes_saved": 0}
@@ -112,10 +117,6 @@ def resolve_token_compressor():
         os.path.expanduser("~/.local/bin/token-compressor"),
         os.path.expanduser("~/.local/bin/token-compressor-v1"),
         "/usr/bin/token-compressor",
-        os.path.expanduser("~/.local/share/anolisa/token-compressor/token-compressor"),
-        os.path.expanduser("~/.local/lib/anolisa/token-compressor/token-compressor"),
-        "/usr/lib/anolisa/token-compressor/token-compressor",
-        "/usr/libexec/anolisa/token-compressor/token-compressor",
     ):
         if os.access(candidate, os.X_OK):
             return candidate
@@ -128,7 +129,7 @@ TOKEN_COMPRESSOR_BIN = resolve_token_compressor()
 # Which spelling of the schema-compression subcommand the resolved build
 # accepts. The CLI renamed `compress-schema` -> `schema-compress` and keeps the
 # old name as a visible alias for exactly one release, so both spellings exist
-# in the wild (self-built v1: canonical; anolisa-official v0: legacy only).
+# in the wild (self-built v1: canonical; older v0: legacy only).
 # Probed lazily and memoised per binary — the proxy compresses on every request
 # and must not spawn `--help` more than once per build.
 _schema_subcmd_cache = {}

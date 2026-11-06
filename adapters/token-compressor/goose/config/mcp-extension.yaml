@@ -1,3 +1,7 @@
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
 # goose config.yaml fragment — token-compressor retrieve MCP extension.
 #
 # ONLY register this when the token-compressor build in `cmd` supports `mcp serve`

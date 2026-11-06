@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
 # Offline test suite for the token-compressor **goose** adapter.
 #
 # Everything here runs without network access and without a live goose session:

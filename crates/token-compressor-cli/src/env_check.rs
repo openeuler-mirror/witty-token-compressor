@@ -1,3 +1,8 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+// This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 //! Environment readiness checker for Tool Ready feature.
 //!
 //! Loads per-tool dependency declarations from tool-ready-spec.json.
@@ -44,7 +49,7 @@ fn is_trusted_path(path: &std::path::Path) -> bool {
     // System paths are always trusted
     if path.starts_with("/usr/share")
         || path.starts_with("/usr/libexec")
-        || path.starts_with("/usr/lib/anolisa")
+        || path.starts_with("/usr/lib/token-compressor")
         || path.starts_with("/usr/local/share")
     {
         return true;
@@ -61,7 +66,7 @@ fn is_trusted_path(path: &std::path::Path) -> bool {
                 // System targets are always trusted
                 if resolved.starts_with("/usr/share")
                     || resolved.starts_with("/usr/libexec")
-                    || resolved.starts_with("/usr/lib/anolisa")
+                    || resolved.starts_with("/usr/lib/token-compressor")
                     || resolved.starts_with("/usr/local/share")
                 {
                     return true;
@@ -518,10 +523,10 @@ fn check_dep(dep: &DepEntry) -> DepStatus {
             // we run `--version` or any later invocation.
             let home = crate::get_home_dir();
             let candidates = [
-                format!("/usr/libexec/anolisa/token-compressor/{}", dep.binary),
-                format!("/usr/lib/anolisa/token-compressor/{}", dep.binary),
+                format!("/usr/libexec/token-compressor/{}", dep.binary),
+                format!("/usr/lib/token-compressor/{}", dep.binary),
                 format!("{}/.local/bin/{}", home, dep.binary),
-                format!("{}/.local/lib/anolisa/token-compressor/{}", home, dep.binary),
+                format!("{}/.local/lib/token-compressor/{}", home, dep.binary),
             ];
             candidates
                 .iter()
@@ -903,16 +908,16 @@ fn auto_fix(missing_deps: &[DepEntry]) -> Result<String, String> {
         fix_script_env,
         Some(format!("{}/.token-compressor/token-compressor-env-fix.sh", home)),
         Some(format!(
-            "{}/.local/share/anolisa/adapters/token-compressor/common/token-compressor-env-fix.sh",
+            "{}/.local/share/token-compressor/adapters/common/token-compressor-env-fix.sh",
             home
         )),
-        Some("/usr/share/anolisa/adapters/token-compressor/common/token-compressor-env-fix.sh".to_string()),
+        Some("/usr/share/token-compressor/adapters/common/token-compressor-env-fix.sh".to_string()),
         // Legacy paths (pre-FHS refactor, flat layout without common/ subdir)
         Some(format!(
-            "{}/.local/share/anolisa/adapters/token-compressor/token-compressor-env-fix.sh",
+            "{}/.local/share/token-compressor/adapters/token-compressor-env-fix.sh",
             home
         )),
-        Some("/usr/share/anolisa/adapters/token-compressor/token-compressor-env-fix.sh".to_string()),
+        Some("/usr/share/token-compressor/adapters/token-compressor-env-fix.sh".to_string()),
     ];
     let fix_script = fix_script_candidates
         .iter()
@@ -1066,19 +1071,19 @@ fn find_spec_path() -> Result<PathBuf, String> {
             home
         ))),
         Some(PathBuf::from(format!(
-            "{}/.local/share/anolisa/adapters/token-compressor/common/tool-ready-spec.json",
+            "{}/.local/share/token-compressor/adapters/common/tool-ready-spec.json",
             home
         ))),
         Some(PathBuf::from(
-            "/usr/share/anolisa/adapters/token-compressor/common/tool-ready-spec.json",
+            "/usr/share/token-compressor/adapters/common/tool-ready-spec.json",
         )),
         // Legacy paths (pre-FHS refactor, flat layout without common/ subdir)
         Some(PathBuf::from(format!(
-            "{}/.local/share/anolisa/adapters/token-compressor/tool-ready-spec.json",
+            "{}/.local/share/token-compressor/adapters/tool-ready-spec.json",
             home
         ))),
         Some(PathBuf::from(
-            "/usr/share/anolisa/adapters/token-compressor/tool-ready-spec.json",
+            "/usr/share/token-compressor/adapters/tool-ready-spec.json",
         )),
     ];
 

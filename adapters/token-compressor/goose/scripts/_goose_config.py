@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
 """_goose_config.py — safe, idempotent editor for goose's config.yaml.
 
 Used by install.sh / uninstall.sh so the adapter never hand-edits YAML with

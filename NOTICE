@@ -1,0 +1,74 @@
+ANOLISA
+Copyright 2026 Alibaba Cloud
+
+This product includes software developed at Alibaba Cloud.
+
+Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+witty-token-compressor is licensed under MIT LICENSE.
+See LICENSE file for more details.
+
+=========================================================================
+Derived Works
+=========================================================================
+
+tokenless (src/tokenless/)
+  Based on tokenless (https://github.com/open-compress/token-less)
+  Copyright Token-less Contributors
+  Licensed under the MIT License
+
+=========================================================================
+Rust Dependencies (src/tokenless/)
+=========================================================================
+
+The tokenless component includes the following Rust crate dependencies:
+
+serde (v1.0)
+  Source: https://crates.io/crates/serde
+  Licensed under the MIT License
+
+serde_json (v1.0)
+  Source: https://crates.io/crates/serde_json
+  Licensed under the MIT License
+
+regex (v1.10)
+  Source: https://crates.io/crates/regex
+  Licensed under the MIT License
+
+thiserror (v2.0)
+  Source: https://crates.io/crates/thiserror
+  Licensed under the MIT License
+
+clap (v4.5)
+  Source: https://crates.io/crates/clap
+  Licensed under the MIT License
+
+All dependencies are used in compliance with their original license terms.
+
+=========================================================================
+Third-Party Software
+=========================================================================
+
+rtk
+  Downloaded from https://github.com/rtk-ai/rtk.git at build time and
+  patched with patches from third_party/patches/ (justfile setup-rtk)
+  Copyright RTK Contributors
+  Licensed under the Apache License, Version 2.0
+
+  RTK (Rust Token Killer) is a high-performance CLI proxy for LLM
+  token optimization, providing command rewriting and output filtering
+  to achieve 60-90% token savings on common development commands.
+  Included in the token-compressor component.
+
+toon
+  Rust crate dependency toon-format (v0.5)
+  Source: https://crates.io/crates/toon-format
+  Upstream: https://github.com/toon-format/toon-rust
+  Copyright (c) 2025-PRESENT Shreyas S Bhat
+  Copyright (c) 2025-PRESENT Johann Schopplich
+  Licensed under the MIT License
+
+  TOON (Token-Oriented Object Notation) is a lossless binary JSON
+  codec that eliminates JSON syntax overhead (quotes, commas, colons,
+  braces), achieving 30-60% token savings on structured/tabular data.
+  Integrated into the token-compressor response compression pipeline
+  as a sequential second stage after ResponseCompressor.

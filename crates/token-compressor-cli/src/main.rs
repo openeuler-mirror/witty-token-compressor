@@ -1,3 +1,8 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+// This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 //! TokenCompressor CLI - LLM token optimization via schema and response compression.
 mod env_check;
 
@@ -39,7 +44,7 @@ enum Commands {
         /// Compress a JSON array of schemas
         #[arg(long)]
         batch: bool,
-        /// Agent ID for stats (e.g. "copilot-shell")
+        /// Agent ID for stats (e.g. "goose")
         #[arg(long)]
         agent_id: Option<String>,
         /// Session ID for grouping

@@ -1,3 +1,7 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+
 /**
  * TokenCompressor — opencode v1 file-plugin.
  *
@@ -49,16 +53,15 @@
  *   way OpenClaw did. Set `tool_ready_enabled: false` to disable the (now
  *   side-effect-only) check entirely.
  *
- * ATTRIBUTION BRIDGE — rewrite-command stats (parity with cosh rewrite_hook.py):
+ * ATTRIBUTION BRIDGE — rewrite-command stats:
  *   rtk itself records the `rewrite-command` stats row (before/after chars of the
  *   original vs rewritten command) when the rewritten command EXECUTES — which
  *   happens in opencode's bash tool process, not here, with no TOKEN_COMPRESSOR_* env.
  *   rtk resolves attribution by reading `~/.token-compressor/.rewrite-context`
- *   (3 lines: agent\nsession\ntool_use_id, 0o600 — same format as cosh's
- *   hook_utils.write_context). tryRtkRewrite therefore writes that file right
+ *   (3 lines: agent\nsession\ntool_use_id, 0o600). tryRtkRewrite therefore writes that file right
  *   after a successful rewrite so the subsequent execution is attributed to
  *   opencode with sessionID/callID. Without this, rewrites work but produce no
- *   stats record — which is exactly why `token-compressor stats list` showed cosh's
+ *   stats record — which is exactly why `token-compressor stats list` showed the
  *   `ls -al /etc` win (11332 -> 3795) but not opencode's.
  *
  * Logging convention — NOTHING ever goes to stderr:
@@ -301,7 +304,7 @@ function attributionEnv(sessionId?: string, toolCallId?: string): Record<string,
   return env;
 }
 
-// Hardened file write mirroring cosh's hook_utils.secure_write_text: 0o600,
+// Hardened file write: 0o600,
 // refuse to follow a symlink at the target (unlink + O_NOFOLLOW TOCTOU guard).
 function secureWriteFile(path: string, content: string): boolean {
   try {
@@ -318,8 +321,8 @@ function secureWriteFile(path: string, content: string): boolean {
   }
 }
 
-// Attribution bridge (see file header). Same location/format as cosh's
-// hook_utils.write_context so rtk attributes the rewrite-command stats row
+// Attribution bridge (see file header). Writes the file in the location and
+// format rtk expects so rtk attributes the rewrite-command stats row
 // recorded when the rewritten command executes in the agent's shell process.
 function writeRewriteContext(sessionId?: string, toolCallId?: string): void {
   const dir = process.env.TOKEN_COMPRESSOR_DATA_DIR || join(process.env.HOME || "", ".token-compressor");

@@ -1,3 +1,8 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+// This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 //! Query and formatting utilities for token-compressor stats.
 
 use std::collections::{BTreeMap, HashMap};
@@ -408,7 +413,7 @@ mod tests {
     fn test_record() -> StatsRecord {
         let mut r = StatsRecord::new(
             OperationType::CompressSchema,
-            "copilot-shell".to_string(),
+            "goose".to_string(),
             1000,
             400,
             500,

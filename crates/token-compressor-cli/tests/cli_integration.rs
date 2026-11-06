@@ -1,3 +1,8 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+// This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 // Black-box CLI integration tests (spawn the real binary).
 //
 // Config-layer tests below are restricted to ENV GATING and ERROR PATHS by

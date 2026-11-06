@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+# This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 # Install the TokenCompressor plugin for goose.
 #
 # Deploys the adapter payload to ~/.agents/plugins/token-compressor, registers it in
@@ -20,8 +25,7 @@
 #   TOKEN_COMPRESSOR_SOURCE_DIR       source tree to build from if no binary is found
 #   TOKEN_COMPRESSOR_SKIP_BUILD=1     do not attempt a cargo build
 #   GOOSE_BIN / GOOSE_CONFIG_DIR / GOOSE_PLUGIN_DIR   path overrides
-#   ANOLISA_VERSION            version to stamp into plugin.json
-#   ANOLISA_TARGET=goose       set by `make goose-install` (accepted for parity)
+#   TOKEN_COMPRESSOR_PLUGIN_VERSION   version to stamp into plugin.json
 
 set -euo pipefail
 
@@ -119,7 +123,7 @@ fi
 # Phase 2 — deploy the plugin payload
 # ---------------------------------------------------------------------------
 say "Phase 2: deploy plugin payload -> $PLUGIN_DIR"
-VERSION="${ANOLISA_VERSION:-$TLV}"
+VERSION="${TOKEN_COMPRESSOR_PLUGIN_VERSION:-$TLV}"
 [ "$VERSION" = "unknown" ] && VERSION="0.0.0"
 
 # Backups go to ~/.token-compressor/goose-plugin-backups, NOT next to the plugin:

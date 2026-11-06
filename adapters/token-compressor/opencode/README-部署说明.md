@@ -79,7 +79,6 @@ bin/rtk --version                   # 期望: rtk 0.43.0
 | `config/opencode-plugin-snippet.jsonc` | opencode.jsonc 的 plugin 配置片段（install.sh 会自动合并，`$HOME` 自动展开） |
 | `install.sh` / `uninstall.sh` | 一键安装 / 卸载脚本 |
 | `checksums.sha256` | 第一步生成（git 忽略），卸载时校验文件归属 |
-| `docs/CHANGELOG.md` | 组件变更历史 |
 
 ## 第二步：安装
 

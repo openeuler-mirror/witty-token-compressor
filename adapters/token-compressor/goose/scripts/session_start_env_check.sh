@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
 # TokenCompressor goose adapter — SessionStart hook (1/2): Tool-Ready environment check.
 #
 # Implements the Tool-Ready Lookup -> Check -> Fix cycle so missing
