@@ -5,7 +5,7 @@
 
 //! Configuration for token-compressor.
 //!
-//! Stored at `~/.token-compressor/config.toml` (6 sections). A legacy flat JSON
+//! Stored at `~/.token-compressor/config.toml` (7 sections). A legacy flat JSON
 //! file at `~/.token-compressor/config.json` (`stats_enabled`/`compression_enabled`)
 //! is auto-migrated on read only — it is never rewritten or deleted; the
 //! first `token-compressor config set` (or `stats enable/disable`) persists the
@@ -14,8 +14,8 @@
 //! Priority chain (highest first):
 //!   CLI flags (none in this version)
 //!   > master env `TOKEN_COMPRESSOR_COMPRESSION_ENABLED=false` (hard-off for the
-//!     four compression sections; it can only turn sections OFF, never ON)
-//!   > per-section env `TOKEN_COMPRESSOR_{SCHEMA,RESPONSE,TOON,RTK}_ENABLED`
+//!     five compression sections; it can only turn sections OFF, never ON)
+//!   > per-section env `TOKEN_COMPRESSOR_{SCHEMA,RESPONSE,TOON,RTK,FOLD}_ENABLED`
 //!   > `config.toml` file
 //!   > migrated legacy `config.json`
 //!   > built-in defaults
@@ -167,6 +167,24 @@ impl Default for ToonSection {
     }
 }
 
+/// `[fold]` — gates the plain-text `fold-compress` subcommand (ANSI strip /
+/// run collapse / path heading / diff index strip). Unlike the JSON-oriented
+/// sections it operates on non-JSON text; every transform is verified
+/// round-trip safe (or purely subtractive) inside the text crate.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct FoldSection {
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+}
+
+impl Default for FoldSection {
+    fn default() -> Self {
+        Self {
+            enabled: default_true(),
+        }
+    }
+}
+
 /// `[stats]` — carries the legacy `stats_enabled` semantics. `db` and
 /// `cjk_aware` from the design doc are intentionally NOT introduced here
 /// (the DB path stays on `TOKEN_COMPRESSOR_STATS_DB` + `get_db_path`); unknown
@@ -186,7 +204,7 @@ impl Default for StatsSection {
     }
 }
 
-/// Global token-compressor configuration — six TOML tables, no top-level scalars
+/// Global token-compressor configuration — seven TOML tables, no top-level scalars
 /// (keeps `toml::to_string` free of "value after table" ordering issues).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TokenCompressorConfig {
@@ -201,6 +219,8 @@ pub struct TokenCompressorConfig {
     #[serde(default)]
     pub toon: ToonSection,
     #[serde(default)]
+    pub fold: FoldSection,
+    #[serde(default)]
     pub stats: StatsSection,
 }
 
@@ -212,6 +232,7 @@ impl Default for TokenCompressorConfig {
             response: ResponseSection::default(),
             rtk: RtkSection::default(),
             toon: ToonSection::default(),
+            fold: FoldSection::default(),
             stats: StatsSection::default(),
         }
     }
@@ -255,7 +276,7 @@ pub enum ValueSource {
     Default,
 }
 
-/// Source annotations for the six `enabled` toggles plus the file-layer kind.
+/// Source annotations for the seven `enabled` toggles plus the file-layer kind.
 /// Non-`enabled` keys derive their annotation from `file_kind`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConfigSources {
@@ -264,10 +285,11 @@ pub struct ConfigSources {
     pub response: ValueSource,
     pub toon: ValueSource,
     pub rtk: ValueSource,
+    pub fold: ValueSource,
     pub stats: ValueSource,
 }
 
-/// Explicit snapshot of the six `TOKEN_COMPRESSOR_*` env toggles.
+/// Explicit snapshot of the seven `TOKEN_COMPRESSOR_*` env toggles.
 /// `None` = unset or empty (empty strings are normalized to unset).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct EnvOverrides {
@@ -277,10 +299,11 @@ pub struct EnvOverrides {
     pub response: Option<String>,
     pub toon: Option<String>,
     pub rtk: Option<String>,
+    pub fold: Option<String>,
 }
 
 impl EnvOverrides {
-    /// Snapshot the six env vars from the process environment.
+    /// Snapshot the seven env vars from the process environment.
     pub fn from_env() -> Self {
         fn var(name: &str) -> Option<String> {
             std::env::var(name).ok().filter(|v| !v.is_empty())
@@ -292,6 +315,7 @@ impl EnvOverrides {
             response: var("TOKEN_COMPRESSOR_RESPONSE_ENABLED"),
             toon: var("TOKEN_COMPRESSOR_TOON_ENABLED"),
             rtk: var("TOKEN_COMPRESSOR_RTK_ENABLED"),
+            fold: var("TOKEN_COMPRESSOR_FOLD_ENABLED"),
         }
     }
 
@@ -306,6 +330,7 @@ impl EnvOverrides {
             &mut self.response,
             &mut self.toon,
             &mut self.rtk,
+            &mut self.fold,
         ] {
             if slot.as_ref().is_some_and(|v| v.is_empty()) {
                 *slot = None;
@@ -435,11 +460,12 @@ impl TokenCompressorConfig {
         let mut cfg = Self::default();
         cfg.stats.enabled = legacy.stats_enabled;
         if !legacy.compression_enabled {
-            // Legacy master-off → all four compression sections off (dry-run).
+            // Legacy master-off → all five compression sections off (dry-run).
             cfg.schema.enabled = false;
             cfg.response.enabled = false;
             cfg.toon.enabled = false;
             cfg.rtk.enabled = false;
+            cfg.fold.enabled = false;
         }
         // Critical: preserve the legacy short-circuit behavior (emit original
         // only when after >= before, i.e. a 0% threshold) instead of the new
@@ -494,6 +520,13 @@ impl TokenCompressorConfig {
             cfg.rtk.enabled,
             &file_src,
         );
+        let (fold_on, fold_src) = resolve_section_enabled(
+            &envs.compression_master,
+            &envs.fold,
+            "TOKEN_COMPRESSOR_FOLD_ENABLED",
+            cfg.fold.enabled,
+            &file_src,
+        );
         // stats is independent of the compression master switch.
         let (stats_on, stats_src) = match &envs.stats {
             Some(v) => (
@@ -510,6 +543,7 @@ impl TokenCompressorConfig {
         cfg.response.enabled = response_on;
         cfg.toon.enabled = toon_on;
         cfg.rtk.enabled = rtk_on;
+        cfg.fold.enabled = fold_on;
         cfg.stats.enabled = stats_on;
 
         (
@@ -520,6 +554,7 @@ impl TokenCompressorConfig {
                 response: response_src,
                 toon: toon_src,
                 rtk: rtk_src,
+                fold: fold_src,
                 stats: stats_src,
             },
         )
@@ -584,11 +619,15 @@ impl TokenCompressorConfig {
         self.stats.enabled
     }
 
-    /// Legacy global compression toggle equivalent: true only when all four
+    /// Legacy global compression toggle equivalent: true only when all five
     /// compression sections are enabled. Kept for compatibility; prefer the
     /// per-section accessors below.
     pub fn is_compression_enabled(&self) -> bool {
-        self.schema.enabled && self.response.enabled && self.toon.enabled && self.rtk.enabled
+        self.schema.enabled
+            && self.response.enabled
+            && self.toon.enabled
+            && self.rtk.enabled
+            && self.fold.enabled
     }
 
     /// Whether schema compression is applied (false → dry-run semantics).
@@ -611,6 +650,12 @@ impl TokenCompressorConfig {
     /// `config` and overridable via `TOKEN_COMPRESSOR_RTK_ENABLED`.
     pub fn is_rtk_enabled(&self) -> bool {
         self.rtk.enabled
+    }
+
+    /// Whether the plain-text fold transforms are applied (false → dry-run
+    /// semantics). Overridable via `TOKEN_COMPRESSOR_FOLD_ENABLED`.
+    pub fn is_fold_enabled(&self) -> bool {
+        self.fold.enabled
     }
 
     /// Effective short-circuit threshold in percent. `None` when

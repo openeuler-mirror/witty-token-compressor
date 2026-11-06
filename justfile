@@ -71,7 +71,7 @@ package-opencode: build
 
 # Run token-compressor crate tests (rtk excluded — vendored third-party)
 test: setup-rtk
-    cargo test -p token-compressor-cli -p token-compressor-schema -p token-compressor-stats
+    cargo test -p token-compressor-cli -p token-compressor-schema -p token-compressor-stats -p token-compressor-text
 
 # Clean build artifacts
 clean:

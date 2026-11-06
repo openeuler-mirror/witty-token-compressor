@@ -234,7 +234,7 @@ fn test_gain_pct_helper() {
 
 #[test]
 fn test_resolve_key_all_valid() {
-    let expected: [(&str, KeyKind); 14] = [
+    let expected: [(&str, KeyKind); 15] = [
         ("short_circuit.enabled", KeyKind::Bool),
         ("short_circuit.min_gain_pct", KeyKind::Int),
         ("schema.enabled", KeyKind::Bool),
@@ -248,6 +248,7 @@ fn test_resolve_key_all_valid() {
         ("toon.enabled", KeyKind::Bool),
         ("toon.mode", KeyKind::Str),
         ("toon.order", KeyKind::Str),
+        ("fold.enabled", KeyKind::Bool),
         ("stats.enabled", KeyKind::Bool),
     ];
     for (key, kind) in expected {
@@ -348,6 +349,7 @@ fn test_key_getter_setter_roundtrip() {
         "response.enabled",
         "rtk.enabled",
         "toon.enabled",
+        "fold.enabled",
         "stats.enabled",
     ] {
         apply_config_value(&mut cfg, key, "false").unwrap();
@@ -386,6 +388,10 @@ fn test_source_for_key_maps_enabled_keys() {
         toon: ValueSource::EnvMaster {
             raw: "0".to_string()
         },
+        fold: ValueSource::EnvSection {
+            var: "TOKEN_COMPRESSOR_FOLD_ENABLED",
+            raw: "1".to_string(),
+        },
         rtk: ValueSource::Migrated,
         stats: ValueSource::Default,
     };
@@ -400,6 +406,10 @@ fn test_source_for_key_maps_enabled_keys() {
     assert_eq!(
         format_value_source(source_for_key(&sources, "toon.enabled").unwrap()),
         "[env TOKEN_COMPRESSOR_COMPRESSION_ENABLED=0 (master)]"
+    );
+    assert_eq!(
+        format_value_source(source_for_key(&sources, "fold.enabled").unwrap()),
+        "[env TOKEN_COMPRESSOR_FOLD_ENABLED=1]"
     );
     assert_eq!(
         format_value_source(source_for_key(&sources, "rtk.enabled").unwrap()),

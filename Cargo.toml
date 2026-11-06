@@ -9,6 +9,7 @@ members = [
     "crates/token-compressor-schema",
     "crates/token-compressor-cli",
     "crates/token-compressor-stats",
+    "crates/token-compressor-text",
 ]
 exclude = [
     "third_party/rtk",

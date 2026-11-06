@@ -28,8 +28,9 @@ pub use query::{
 pub use tokenizer::{Tokenizer, count_chars, estimate_tokens, estimate_tokens_from_bytes};
 
 pub use config::{
-    ConfigSources, EnvOverrides, FileLayerKind, ResponseSection, RtkSection, SchemaSection,
-    ShortCircuitSection, StatsSection, TokenCompressorConfig, ToonSection, ValueSource,
+    ConfigSources, EnvOverrides, FileLayerKind, FoldSection, ResponseSection, RtkSection,
+    SchemaSection, ShortCircuitSection, StatsSection, TokenCompressorConfig, ToonSection,
+    ValueSource,
 };
 
 pub use home::get_home_dir;

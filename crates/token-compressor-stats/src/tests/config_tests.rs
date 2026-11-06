@@ -3,7 +3,7 @@
 // See LICENSE file for more details.
 // This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
 
-// Unit tests for the 6-section TOML config.
+// Unit tests for the 7-section TOML config.
 //
 // All file-layer tests inject tempfile paths via `load_with(EnvOverrides{..},
 // Some(toml), Some(json))` — zero process-env mutation, zero real-home
@@ -47,6 +47,9 @@ fn test_default_config_sections() {
     assert!(cfg.toon.enabled);
     assert_eq!(cfg.toon.mode, "normalize");
     assert_eq!(cfg.toon.order, "stable");
+    // fold
+    assert!(cfg.fold.enabled);
+    assert!(cfg.is_fold_enabled());
     // stats
     assert!(cfg.stats.enabled);
     // accessors agree
@@ -90,6 +93,9 @@ enabled = false
 mode = "compact"
 order = "sorted"
 
+[fold]
+enabled = false
+
 [stats]
 enabled = false
 "#,
@@ -109,6 +115,7 @@ enabled = false
     assert!(!cfg.toon.enabled);
     assert_eq!(cfg.toon.mode, "compact");
     assert_eq!(cfg.toon.order, "sorted");
+    assert!(!cfg.fold.enabled);
     assert!(!cfg.stats.enabled);
 }
 
@@ -121,7 +128,7 @@ fn test_toml_partial_sections_default() {
     let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
     assert!(!cfg.schema.enabled);
     assert_eq!(cfg.schema.mode, "short"); // section default fills missing key
-    // the other five sections keep built-in defaults
+    // the other six sections keep built-in defaults
     assert!(cfg.short_circuit.enabled);
     assert_eq!(cfg.short_circuit.min_gain_pct, 5);
     assert!(cfg.response.enabled);
@@ -129,6 +136,7 @@ fn test_toml_partial_sections_default() {
     assert!(cfg.rtk.enabled);
     assert_eq!(cfg.rtk.scenes, vec!["build", "test", "pkg"]);
     assert!(cfg.toon.enabled);
+    assert!(cfg.fold.enabled);
     assert!(cfg.stats.enabled);
 }
 
@@ -189,11 +197,12 @@ fn test_migrate_compression_disabled() {
     )
     .unwrap();
     let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    // all four compression sections off
+    // all five compression sections off
     assert!(!cfg.schema.enabled);
     assert!(!cfg.response.enabled);
     assert!(!cfg.toon.enabled);
     assert!(!cfg.rtk.enabled);
+    assert!(!cfg.fold.enabled);
     assert!(!cfg.is_compression_enabled());
     // critical: migrated baseline keeps the legacy 0% threshold, NOT the new 5
     assert_eq!(cfg.short_circuit.min_gain_pct, 0);
@@ -322,6 +331,7 @@ fn test_env_master_off_beats_all() {
     assert!(!cfg.response.enabled);
     assert!(!cfg.toon.enabled);
     assert!(!cfg.rtk.enabled);
+    assert!(!cfg.fold.enabled);
     // stats is NOT affected by the compression master switch
     assert!(cfg.stats.enabled);
 }
@@ -453,6 +463,9 @@ fn test_is_compression_enabled_conjunction() {
     cfg.toon.enabled = true;
     cfg.rtk.enabled = false;
     assert!(!cfg.is_compression_enabled());
+    cfg.rtk.enabled = true;
+    cfg.fold.enabled = false;
+    assert!(!cfg.is_compression_enabled(), "fold off also breaks the conjunction");
 }
 
 #[test]

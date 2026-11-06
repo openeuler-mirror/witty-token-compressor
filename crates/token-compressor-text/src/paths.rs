@@ -1,0 +1,102 @@
+//! Pure file-path listing fold (`find` / `ls -1` / `rg -l` output).
+
+use crate::lines::{join, split_keep_trailing};
+use regex::Regex;
+use std::sync::OnceLock;
+
+/// A whole-line file path: optional `./`/`../` root, >= 1 directory segment,
+/// then a basename. No whitespace or ':' (so grep `path:line:content` rows
+/// are excluded). Directory-only lines (trailing '/') don't match (empty
+/// basename), which keeps the fold unambiguous.
+fn path_row_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(r"^(?P<dir>(?:\.{0,2}/)?(?:[^/\s:]+/)+)(?P<base>[^/\s:]+)$")
+            .expect("static path-row regex must compile")
+    })
+}
+
+/// Fold a *pure* file-path listing into ripgrep-heading form: each parent
+/// directory printed once on its own line (ending in `/`), then the bare
+/// basenames beneath it.
+///
+/// Requires >= 2 path rows in the whole input or there is nothing to group.
+/// Non-path lines (including blank lines) pass through and reset the active
+/// header. Reversibility is not assumed here — [`crate::fold`] verifies the
+/// exact round-trip via [`path_unheading`] and discards the fold on any
+/// mismatch (e.g. a stray no-slash line mistaken for a basename), so mixed
+/// content is always safe.
+pub fn path_heading(text: &str) -> String {
+    let (lines, had_trailing) = split_keep_trailing(text);
+    if lines.iter().filter(|l| path_row_re().is_match(l)).count() < 2 {
+        return text.to_string();
+    }
+    let mut out: Vec<String> = Vec::new();
+    let mut current: Option<&str> = None;
+    for line in lines {
+        if let Some(m) = path_row_re().captures(line) {
+            let dir = m.name("dir").map(|d| d.as_str()).unwrap_or_default();
+            if current != Some(dir) {
+                out.push(dir.to_string());
+                current = Some(dir);
+            }
+            out.push(
+                m.name("base")
+                    .map(|b| b.as_str())
+                    .unwrap_or_default()
+                    .to_string(),
+            );
+        } else {
+            // Blank or non-path line inside/around the listing.
+            out.push(line.to_string());
+            current = None;
+        }
+    }
+    join(&out, had_trailing)
+}
+
+/// Exact inverse of [`path_heading`].
+///
+/// A *header* is a line ending in `/` immediately followed by a basename row
+/// (a non-empty line with no `/`); it is consumed and re-prefixed onto each
+/// following basename row until a blank line or another header.
+pub fn path_unheading(text: &str) -> String {
+    let (lines, had_trailing) = split_keep_trailing(text);
+    if lines.is_empty() {
+        return text.to_string();
+    }
+    let mut out: Vec<String> = Vec::new();
+    let mut current: Option<&str> = None;
+    let n = lines.len();
+    let mut i = 0;
+    while i < n {
+        let line = lines[i];
+        let is_base = !line.is_empty() && !line.contains('/');
+        if is_base {
+            if let Some(dir) = current {
+                out.push(format!("{dir}{line}"));
+                i += 1;
+                continue;
+            }
+        }
+        if line.ends_with('/')
+            && i + 1 < n
+            && !lines[i + 1].is_empty()
+            && !lines[i + 1].contains('/')
+        {
+            current = Some(line);
+            i += 1;
+            continue;
+        }
+        current = None;
+        out.push(line.to_string());
+        i += 1;
+    }
+    join(&out, had_trailing)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    include!("tests/paths_tests.rs");
+}

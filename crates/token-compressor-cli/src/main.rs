@@ -11,6 +11,7 @@ use std::fs;
 use std::io::{self, Read};
 use std::process;
 use token_compressor_schema::{ResponseCompressor, SchemaCompressor};
+use token_compressor_text::{fold, FoldAlgorithm};
 use token_compressor_stats::{
     CompressionMode, ConfigSources, FileLayerKind, OperationType, StatsRecord, StatsRecorder,
     TokenCompressorConfig, ValueSource,
@@ -126,6 +127,40 @@ enum Commands {
         #[arg(long, value_name = "PCT")]
         min_gain: Option<u32>,
     },
+    /// Fold plain-text (non-JSON) tool output with a lossless compaction
+    /// algorithm ported from headroom
+    ///
+    /// Each algorithm keeps the output looking like its own format, is
+    /// round-trip verified (reversible folds) or purely subtractive, and is
+    /// only adopted when the folded result is strictly smaller. JSON input
+    /// belongs to `response-compress` / `toon` instead.
+    #[command(name = "fold-compress")]
+    FoldCompress {
+        #[arg(short, long)]
+        file: Option<String>,
+        /// Folding algorithm to apply
+        #[arg(long)]
+        algorithm: FoldAlgorithmArg,
+        /// Agent ID for stats
+        #[arg(long)]
+        agent_id: Option<String>,
+        /// Session ID for grouping
+        #[arg(long)]
+        session_id: Option<String>,
+        /// Tool use ID
+        #[arg(long)]
+        tool_use_id: Option<String>,
+        /// Disable folding for this invocation (emit the original text)
+        #[arg(long)]
+        off: bool,
+        /// Predict savings and record as dry-run, but emit the original text
+        #[arg(long)]
+        dry_run: bool,
+        /// Minimum gain % to keep the folded result (overrides
+        /// short_circuit.min_gain_pct for this invocation; 0-100)
+        #[arg(long, value_name = "PCT")]
+        min_gain: Option<u32>,
+    },
     /// Decode TOON format back to JSON
     DecompressToon {
         #[arg(short, long)]
@@ -149,6 +184,45 @@ enum Commands {
         #[arg(long)]
         json: bool,
     },
+}
+
+/// CLI-local fold algorithm selector — mirrors `FoldAlgorithm` from
+/// `token-compressor-text` so that crate stays free of clap. Each variant's
+/// help text is the "standalone explanation" for one ported transform.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+enum FoldAlgorithmArg {
+    /// Strip ANSI SGR color/reset escape sequences (CSI ...m sequences)
+    Ansi,
+    /// Collapse runs of >= 2 identical consecutive lines into one line plus
+    /// a `... (repeated N times)` marker (reversible)
+    Runs,
+    /// Fold path listings (find / ls -1 / rg -l output) into
+    /// directory-header + basename form (reversible)
+    Paths,
+    /// Strip `index <sha>..<sha> [mode]` lines from unified diffs
+    Diff,
+}
+
+impl FoldAlgorithmArg {
+    /// Map to the library enum that owns the actual transforms.
+    fn to_lib(self) -> FoldAlgorithm {
+        match self {
+            FoldAlgorithmArg::Ansi => FoldAlgorithm::Ansi,
+            FoldAlgorithmArg::Runs => FoldAlgorithm::Runs,
+            FoldAlgorithmArg::Paths => FoldAlgorithm::Paths,
+            FoldAlgorithmArg::Diff => FoldAlgorithm::Diff,
+        }
+    }
+
+    /// Map to the per-algorithm stats operation type (kebab-case in DB/JSON).
+    fn operation_type(self) -> OperationType {
+        match self {
+            FoldAlgorithmArg::Ansi => OperationType::CompressFoldAnsi,
+            FoldAlgorithmArg::Runs => OperationType::CompressFoldRuns,
+            FoldAlgorithmArg::Paths => OperationType::CompressFoldPaths,
+            FoldAlgorithmArg::Diff => OperationType::CompressFoldDiff,
+        }
+    }
 }
 
 #[derive(Subcommand)]
@@ -216,8 +290,8 @@ enum KeyKind {
     ReadOnlyArray,
 }
 
-/// The 14 whitelisted dotted config keys (rendering order for `config list`).
-const CONFIG_KEYS: [&str; 14] = [
+/// The 15 whitelisted dotted config keys (rendering order for `config list`).
+const CONFIG_KEYS: [&str; 15] = [
     "short_circuit.enabled",
     "short_circuit.min_gain_pct",
     "schema.enabled",
@@ -231,6 +305,7 @@ const CONFIG_KEYS: [&str; 14] = [
     "toon.enabled",
     "toon.mode",
     "toon.order",
+    "fold.enabled",
     "stats.enabled",
 ];
 
@@ -250,6 +325,7 @@ fn resolve_key(key: &str) -> Result<KeyKind, (String, i32)> {
         "toon.enabled" => Ok(KeyKind::Bool),
         "toon.mode" => Ok(KeyKind::Str),
         "toon.order" => Ok(KeyKind::Str),
+        "fold.enabled" => Ok(KeyKind::Bool),
         "stats.enabled" => Ok(KeyKind::Bool),
         _ => Err((
             format!(
@@ -292,6 +368,7 @@ fn get_config_value(cfg: &TokenCompressorConfig, key: &str) -> String {
         "toon.enabled" => cfg.toon.enabled.to_string(),
         "toon.mode" => cfg.toon.mode.clone(),
         "toon.order" => cfg.toon.order.clone(),
+        "fold.enabled" => cfg.fold.enabled.to_string(),
         "stats.enabled" => cfg.stats.enabled.to_string(),
         // resolve_key rejects unknown keys before this function is reached
         _ => String::new(),
@@ -306,6 +383,7 @@ fn set_bool_field(cfg: &mut TokenCompressorConfig, key: &str, value: bool) {
         "response.enabled" => cfg.response.enabled = value,
         "rtk.enabled" => cfg.rtk.enabled = value,
         "toon.enabled" => cfg.toon.enabled = value,
+        "fold.enabled" => cfg.fold.enabled = value,
         "stats.enabled" => cfg.stats.enabled = value,
         // resolve_key rejects unknown/non-bool keys before this is reached
         _ => {}
@@ -330,6 +408,7 @@ fn source_for_key<'a>(sources: &'a ConfigSources, key: &str) -> Option<&'a Value
         "schema.enabled" => Some(&sources.schema),
         "response.enabled" => Some(&sources.response),
         "toon.enabled" => Some(&sources.toon),
+        "fold.enabled" => Some(&sources.fold),
         "rtk.enabled" => Some(&sources.rtk),
         "stats.enabled" => Some(&sources.stats),
         _ => None,
@@ -1031,6 +1110,74 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                 &config,
                 min_gain_pct,
                 OperationType::CompressToon,
+                agent_id,
+                session_id,
+                tool_use_id,
+                input,
+                record_after,
+                mode,
+            );
+        }
+        Commands::FoldCompress {
+            file,
+            algorithm,
+            agent_id,
+            session_id,
+            tool_use_id,
+            off,
+            dry_run,
+            min_gain,
+        } => {
+            if off {
+                return run_off_passthrough(&file, "text folding");
+            }
+            let input = read_input(&file).map_err(|e| (e, 2))?;
+            // `fold()` is the safe wrapper from token-compressor-text:
+            // round-trip verified, never truncates, and returns the
+            // original unchanged when the fold gains nothing.
+            let output = fold(&input, algorithm.to_lib());
+
+            let config = TokenCompressorConfig::load();
+            let min_gain_pct = effective_min_gain(min_gain, &config)?;
+            // --dry-run forces the dry-run path (emit original, record
+            // prediction) even when the config section is enabled.
+            let compression_on = !dry_run && config.is_fold_enabled();
+
+            // Same short-circuit predicate as the other compressors. The
+            // length guard covers the nothing-folded case (equal length):
+            // emit the original instead of a pointless rewrite.
+            let before_tokens = estimate_tokens_from_bytes(input.len());
+            let after_tokens = estimate_tokens_from_bytes(output.len());
+            let no_savings = output.len() >= input.len()
+                || should_short_circuit(min_gain_pct, before_tokens, after_tokens);
+            if no_savings {
+                emit_short_circuit_warning(
+                    "text folding",
+                    min_gain_pct.unwrap_or(0),
+                    before_tokens,
+                    after_tokens,
+                );
+            }
+
+            let mode = resolve_mode(compression_on, "fold", before_tokens, after_tokens);
+            // Active: emit the folded result (or original if no savings).
+            // Dry-run: emit the original so context stays uncompressed, but
+            // still record the folded result as the predicted savings below.
+            let emit_text = if compression_on && !no_savings {
+                output.clone()
+            } else {
+                input.clone()
+            };
+            println!("{}", emit_text);
+
+            // Recorded `after` = the predicted fold result (or original
+            // when the fold did not reduce size), so dry-run captures the
+            // prediction.
+            let record_after = if no_savings { input.clone() } else { output };
+            record_compression_stats(
+                &config,
+                min_gain_pct,
+                algorithm.operation_type(),
                 agent_id,
                 session_id,
                 tool_use_id,
