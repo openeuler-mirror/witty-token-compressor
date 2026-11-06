@@ -72,3 +72,15 @@ toon
   braces), achieving 30-60% token savings on structured/tabular data.
   Integrated into the token-compressor response compression pipeline
   as a sequential second stage after ResponseCompressor.
+
+headroom
+  Fold algorithms in crates/token-compressor-text/ ported from the
+  lossless compaction suite of headroom
+  (https://github.com/headroomlabs-ai/headroom)
+  Copyright 2025 Headroom Contributors
+  Licensed under the Apache License, Version 2.0
+
+  The ANSI SGR stripping, repeated-line folding, path-list folding
+  and diff-index stripping transforms were ported from
+  headroom/transforms/lossless_compaction.py and reimplemented in
+  Rust for the token-compressor fold-compress pipeline.

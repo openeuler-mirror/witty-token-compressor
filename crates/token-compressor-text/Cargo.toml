@@ -1,0 +1,13 @@
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
+[package]
+name = "token-compressor-text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lossless text folding transforms (ANSI strip, run collapse, path heading, diff index strip) for token-compressor"
+
+[dependencies]
+regex.workspace = true

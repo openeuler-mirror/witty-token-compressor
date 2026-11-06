@@ -710,6 +710,7 @@ dependencies = [
  "tempfile",
  "token-compressor-schema",
  "token-compressor-stats",
+ "token-compressor-text",
  "toon-format",
 ]
 
@@ -733,6 +734,13 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.18",
  "toml",
+]
+
+[[package]]
+name = "token-compressor-text"
+version = "0.7.1"
+dependencies = [
+ "regex",
 ]
 
 [[package]]

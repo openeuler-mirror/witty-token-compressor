@@ -21,6 +21,22 @@ fn test_operation_type_from_str() {
         OperationType::from_str("compress-toon").unwrap(),
         OperationType::CompressToon
     );
+    assert_eq!(
+        OperationType::from_str("compress-fold-ansi").unwrap(),
+        OperationType::CompressFoldAnsi
+    );
+    assert_eq!(
+        OperationType::from_str("compress-fold-runs").unwrap(),
+        OperationType::CompressFoldRuns
+    );
+    assert_eq!(
+        OperationType::from_str("compress-fold-paths").unwrap(),
+        OperationType::CompressFoldPaths
+    );
+    assert_eq!(
+        OperationType::from_str("compress-fold-diff").unwrap(),
+        OperationType::CompressFoldDiff
+    );
     assert!(OperationType::from_str("unknown").is_err());
 }
 
@@ -156,6 +172,10 @@ fn test_operation_type_as_str_roundtrip() {
         OperationType::CompressResponse,
         OperationType::RewriteCommand,
         OperationType::CompressToon,
+        OperationType::CompressFoldAnsi,
+        OperationType::CompressFoldRuns,
+        OperationType::CompressFoldPaths,
+        OperationType::CompressFoldDiff,
     ];
     for op in &ops {
         let s = op.as_str();

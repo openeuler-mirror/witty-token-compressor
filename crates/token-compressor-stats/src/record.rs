@@ -12,7 +12,7 @@ use chrono::{DateTime, Local};
 use serde::{Deserialize, Serialize};
 use std::str::FromStr;
 
-/// Type of operation performed (three compression types)
+/// Type of operation performed (per-operation kinds, kebab-case in DB/JSON)
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "kebab-case")]
 pub enum OperationType {
@@ -24,6 +24,14 @@ pub enum OperationType {
     RewriteCommand,
     /// TOON format compression (PostToolUse hook)
     CompressToon,
+    /// Plain-text fold: ANSI color stripping
+    CompressFoldAnsi,
+    /// Plain-text fold: repeated-line run collapsing
+    CompressFoldRuns,
+    /// Plain-text fold: file-path listing dir heading
+    CompressFoldPaths,
+    /// Plain-text fold: unified-diff index line stripping
+    CompressFoldDiff,
 }
 
 impl OperationType {
@@ -33,6 +41,10 @@ impl OperationType {
             OperationType::CompressResponse => "compress-response",
             OperationType::RewriteCommand => "rewrite-command",
             OperationType::CompressToon => "compress-toon",
+            OperationType::CompressFoldAnsi => "compress-fold-ansi",
+            OperationType::CompressFoldRuns => "compress-fold-runs",
+            OperationType::CompressFoldPaths => "compress-fold-paths",
+            OperationType::CompressFoldDiff => "compress-fold-diff",
         }
     }
 }
@@ -46,6 +58,10 @@ impl FromStr for OperationType {
             "compress-response" => Ok(OperationType::CompressResponse),
             "rewrite-command" => Ok(OperationType::RewriteCommand),
             "compress-toon" => Ok(OperationType::CompressToon),
+            "compress-fold-ansi" => Ok(OperationType::CompressFoldAnsi),
+            "compress-fold-runs" => Ok(OperationType::CompressFoldRuns),
+            "compress-fold-paths" => Ok(OperationType::CompressFoldPaths),
+            "compress-fold-diff" => Ok(OperationType::CompressFoldDiff),
             other => Err(format!("unknown operation type: {}", other)),
         }
     }
