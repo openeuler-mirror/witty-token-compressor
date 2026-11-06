@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
 # GOOSE_SHELL wrapper for the token-compressor goose adapter.
 #
 # ---------------------------------------------------------------------------
@@ -130,7 +134,7 @@ case "$rc" in
         if [ -n "$rewritten" ] && [ "$rewritten" != "$cmd" ]; then
             log_line "REWRITE: $cmd -> $rewritten"
             final_cmd="$rewritten"
-            # Attribution bridge (parity with cosh's hook_utils.write_context):
+            # Attribution bridge:
             # when the rewritten command executes below, rtk records the
             # rewrite-command stats row and reads ~/.token-compressor/.rewrite-context
             # (3 lines: agent/session/tool_use_id) for attribution. goose's

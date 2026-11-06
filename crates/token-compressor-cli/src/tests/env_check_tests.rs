@@ -1,3 +1,8 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+// This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 use serde_json::json;
 
 use std::sync::Mutex;
@@ -78,7 +83,7 @@ fn normalize_dep_object_with_all_fields() {
         "npm_name": "rtk-npm",
         "use_npx": true,
         "fallback": [
-            {"method": "symlink", "binary": "rtk", "source": "/usr/libexec/anolisa/token-compressor/rtk"}
+            {"method": "symlink", "binary": "rtk", "source": "/usr/libexec/token-compressor/rtk"}
         ]
     }));
     assert_eq!(dep.binary, "rtk");
@@ -92,7 +97,7 @@ fn normalize_dep_object_with_all_fields() {
     assert_eq!(dep.fallback[0].method, "symlink");
     assert_eq!(
         dep.fallback[0].source.as_deref(),
-        Some("/usr/libexec/anolisa/token-compressor/rtk")
+        Some("/usr/libexec/token-compressor/rtk")
     );
 }
 
@@ -232,8 +237,8 @@ fn format_dep_status_all() {
 #[test]
 fn expand_path_home() {
     let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".to_string());
-    let expanded = expand_path("~/.copilot-shell/settings.json");
-    assert_eq!(expanded, format!("{}/.copilot-shell/settings.json", home));
+    let expanded = expand_path("~/.token-compressor/config.toml");
+    assert_eq!(expanded, format!("{}/.token-compressor/config.toml", home));
 }
 
 #[test]
@@ -348,10 +353,10 @@ fn is_trusted_path_system_prefixes_unconditional() {
     // The system-path branch returns early without touching the
     // filesystem, so non-existent paths still report trusted.
     use std::path::Path;
-    assert!(is_trusted_path(Path::new("/usr/share/anolisa/x")));
-    assert!(is_trusted_path(Path::new("/usr/libexec/anolisa/x")));
-    assert!(is_trusted_path(Path::new("/usr/lib/anolisa/x")));
-    assert!(is_trusted_path(Path::new("/usr/local/share/anolisa/x")));
+    assert!(is_trusted_path(Path::new("/usr/share/token-compressor/x")));
+    assert!(is_trusted_path(Path::new("/usr/libexec/token-compressor/x")));
+    assert!(is_trusted_path(Path::new("/usr/lib/token-compressor/x")));
+    assert!(is_trusted_path(Path::new("/usr/local/share/token-compressor/x")));
 }
 
 #[cfg(unix)]

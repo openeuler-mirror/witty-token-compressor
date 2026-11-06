@@ -1,3 +1,7 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+
 /**
  * schema-demo.plugin.ts — ONE verbose tool to demonstrate token-compressor step-D
  * tool-schema compression. Scaled to a large jsonSchema so compress-schema

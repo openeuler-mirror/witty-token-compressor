@@ -1,3 +1,8 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+// This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 //! Statistics record definitions for token-compressor.
 //!
 //! Each record represents a single compression or rewriting operation
@@ -90,7 +95,7 @@ pub struct StatsRecord {
     pub timestamp: DateTime<Local>,
     /// Type of operation (compress-schema, compress-response, rewrite-command)
     pub operation: OperationType,
-    /// Agent identifier (e.g., "copilot-shell")
+    /// Agent identifier (e.g., "goose")
     pub agent_id: String,
     /// Source process ID (optional)
     pub source_pid: Option<i64>,

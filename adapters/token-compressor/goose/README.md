@@ -3,9 +3,8 @@
 把 **token-compressor**（schema/response 压缩、TOON 编码）与 **rtk**（shell 命令改写）接入
 [goose](https://github.com/block/goose) 的官方适配器。
 
-- 与 `adapters/token-compressor/{codex,claude-code,qoder,qwencode,hermes,openclaw}` 同一套
-  ANOLISA adapter 契约（`detect.sh` / `install.sh` / `uninstall.sh` + `manifest.json`
-  里的 `goose` target），`make adapter-install` 会一并注册。
+- 遵循同一套 adapter 契约（`detect.sh` / `install.sh` / `uninstall.sh` + `manifest.json`
+  里的 `goose` target）。
 - **能力探测驱动**（capability-gated，不是版本硬编码）：同一份 adapter 在
   `token-compressor 0.7.1`（v1，无损硬规则）和 `token-compressor 0.7.4`（v0，可逆 stash + `mcp serve`）
   上都能跑，各自只点亮该 build 真正支持的功能。

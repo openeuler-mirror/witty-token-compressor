@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+# This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 # Detect whether goose and a usable token-compressor CLI are present, and report which
 # token-compressor capabilities the goose adapter can actually light up.
 #
-# Contract (same shape as the other token-compressor adapters, so the ANOLISA adapter
+# Contract (same shape as the other token-compressor adapters, so the adapter
 # runner and manifest.json can treat goose uniformly):
 #
 #   {"installed": true, "version": "1.45.0", "path": "/usr/local/bin/goose", ...}
@@ -11,7 +16,6 @@
 # Exit code is 0 either way — fail-open; activation is decided by capabilities.
 #
 # Environment:
-#   ANOLISA_TARGET=goose    (set by `make goose-install`) — accepted for parity
 #   GOOSE_BIN               override goose binary resolution
 #   TOKEN_COMPRESSOR_BIN           override token-compressor binary resolution
 

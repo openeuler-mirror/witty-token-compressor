@@ -30,7 +30,6 @@ token-compressor/
         ├── plugin/{token-compressor-v1.plugin.ts, schema_demo.plugin.ts,
         │           tool_categories.json, node_modules/zod}   # zod 4.1.8 已固化，勿删
         ├── config/opencode-plugin-snippet.jsonc
-        ├── docs/CHANGELOG.md
         └── checksums.sha256                # ← 由 just package-opencode 生成（git 忽略）
 ```
 
@@ -239,7 +238,7 @@ PY
 ### 3.6 密钥自检（401/403 的高频坑）
 
 `~/.config/goose/secrets.yaml` 是 YAML，**`KEY: value` 冒号后必须有空格**。
-实测踩过：`CUSTOM_ALIYUN_1_API_KEY:sk-xxxx`（缺空格）会让 goose **整个 secrets.yaml 解析失败**，
+实测踩过：`CUSTOM_MY_API_KEY:sk-xxxx`（缺空格）会让 goose **整个 secrets.yaml 解析失败**，
 所有 provider 的密钥一起读不到，报错看起来像"每个 key 都错了"。
 
 ```bash

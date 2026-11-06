@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
 # TokenCompressor goose adapter — SessionEnd hook: compression stats report.
 #
 # Prints the token-compressor savings accumulated for agent id "goose" (chars/tokens

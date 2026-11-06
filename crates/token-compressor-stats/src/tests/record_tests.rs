@@ -1,3 +1,8 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+// This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 #[test]
 fn test_operation_type_from_str() {
     assert_eq!(
@@ -23,7 +28,7 @@ fn test_operation_type_from_str() {
 fn test_savings_calculation() {
     let record = StatsRecord::new(
         OperationType::CompressSchema,
-        "copilot-shell".to_string(),
+        "goose".to_string(),
         1000,
         400,
         500,
@@ -40,7 +45,7 @@ fn test_savings_calculation() {
 fn test_record_with_text() {
     let record = StatsRecord::new(
         OperationType::CompressSchema,
-        "copilot-shell".to_string(),
+        "goose".to_string(),
         16,
         4,
         10,
@@ -56,7 +61,7 @@ fn test_record_with_text() {
 fn test_format_summary_line() {
     let record = StatsRecord::new(
         OperationType::CompressSchema,
-        "copilot-shell".to_string(),
+        "goose".to_string(),
         1000,
         400,
         500,
@@ -67,7 +72,7 @@ fn test_format_summary_line() {
 
     let line = record.format_summary_line();
     assert!(line.contains("[ID:-1]"));
-    assert!(line.contains("copilot-shell"));
+    assert!(line.contains("goose"));
     assert!(line.contains("Session:session-123"));
     assert!(line.contains("Tool:call_abc"));
 }
@@ -76,7 +81,7 @@ fn test_format_summary_line() {
 fn test_format_summary_line_with_pid() {
     let record = StatsRecord::new(
         OperationType::CompressSchema,
-        "copilot-shell".to_string(),
+        "goose".to_string(),
         1000,
         400,
         500,
@@ -86,7 +91,7 @@ fn test_format_summary_line_with_pid() {
     .with_source_pid(12345);
 
     let line = record.format_summary_line();
-    assert!(line.contains("copilot-shell"));
+    assert!(line.contains("goose"));
     assert!(line.contains("pid:12345"));
 }
 

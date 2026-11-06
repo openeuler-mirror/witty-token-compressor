@@ -1,3 +1,7 @@
+// Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+// witty-token-compressor is licensed under MIT LICENSE.
+// See LICENSE file for more details.
+
 // opencode.jsonc — token-compressor plugin snippet
 // Add this to the "plugin" array in your opencode.jsonc.
 // If upgrading from an older install that used opencode.json, migrate

@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
 # TokenCompressor goose adapter — SessionStart hook (2/2): schema-compression proxy.
 #
 # Usage: schema_proxy_ctl.sh {start|stop|status|caps}
@@ -15,7 +19,7 @@
 # Overrides (also read from ~/.token-compressor/schema_proxy.env when present):
 #   TOKEN_COMPRESSOR_SCHEMA_PROXY_DISABLE=1   do not start the proxy
 #   TOKEN_COMPRESSOR_SCHEMA_PROXY_PORT        listen port (default 8787)
-#   TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM    upstream base URL
+#   TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM    upstream base URL (required by the proxy)
 #   TOKEN_COMPRESSOR_SCHEMA_PROXY_AGENT_ID    agent id for schema-compress
 # The token-compressor binary is resolved once here (see _common.sh) and handed to the
 # proxy, so the proxy always compresses with the same build as the hooks and

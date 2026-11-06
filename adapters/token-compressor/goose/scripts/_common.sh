@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# witty-token-compressor is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+# This file was modified by KylinSoft Co., Ltd. on 2026-11-06.
+
 # _common.sh — shared helpers for the token-compressor **goose** adapter.
 #
 # Source this from the hook scripts, the GOOSE_SHELL wrapper and the
@@ -12,7 +17,7 @@
 # ---------------------------------------------------------------------------
 # The token-compressor CLI ships in two flavours on a typical machine:
 #
-#   v0 (anolisa official, e.g. 0.7.4) — lossy-but-reversible compression.
+#   v0 (upstream legacy, e.g. 0.7.4) — lossy-but-reversible compression.
 #        `compress-response` truncates arrays/strings and *stashes* the dropped
 #        content, leaving `<<token-compressor:HASH>>` markers. It also provides
 #        `retrieve` and `mcp serve` so an agent can recover stashed payloads.
@@ -70,7 +75,7 @@ goose_payload_backup() {
 #   3. `token-compressor` on PATH           the version dispatcher — honours
 #                                    $TOKEN_COMPRESSOR_VERSION (v1 is its default)
 #   4. versioned names on PATH       token-compressor-v1 then token-compressor-v0
-#   5. well-known install prefixes   ~/.local/bin, /usr/bin, anolisa libdirs
+#   5. well-known install prefixes   ~/.local/bin, /usr/bin
 #
 # Set TOKEN_COMPRESSOR_VERSION=v0|v1 to pick a flavour without editing anything; the
 # dispatcher in ~/.local/bin/token-compressor implements it.
@@ -95,11 +100,7 @@ token_compressor_bin() {
         command -v "$c" >/dev/null 2>&1 && { command -v "$c"; return 0; }
     done
     for c in "$HOME/.local/bin/token-compressor" "$HOME/.local/bin/token-compressor-v1" \
-             /usr/bin/token-compressor \
-             "$HOME/.local/share/anolisa/token-compressor/token-compressor" \
-             "$HOME/.local/lib/anolisa/token-compressor/token-compressor" \
-             /usr/lib/anolisa/token-compressor/token-compressor \
-             /usr/libexec/anolisa/token-compressor/token-compressor; do
+             /usr/bin/token-compressor; do
         [ -x "$c" ] && { printf '%s\n' "$c"; return 0; }
     done
     return 1
@@ -154,7 +155,7 @@ token_compressor_caps() {
     #   compress-toon     -> toon
     # and keeps the old names as *visible aliases for exactly one release*, so
     # both spellings can be live on the same machine: a self-built v1 may speak
-    # the new names while the anolisa-official v0 build next to it only speaks
+    # the new names while a legacy v0 build next to it only speaks
     # the old ones. Probe canonical-first, fall back to the legacy alias, and
     # cache the winner inside the capability blob as `sub_<kind>=<name>` — the
     # GOOSE_SHELL hot path then pays a cache read, not two extra subprocesses.

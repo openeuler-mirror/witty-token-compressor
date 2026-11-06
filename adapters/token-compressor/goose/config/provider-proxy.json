@@ -10,7 +10,7 @@
     "",
     "The proxy starts automatically from the SessionStart hook",
     "(scripts/schema_proxy_ctl.sh start) and forwards to",
-    "TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM (default: the aliyun token-plan MaaS host).",
+    "TOKEN_COMPRESSOR_SCHEMA_PROXY_UPSTREAM (required: your upstream base URL).",
     "",
     "Security: the proxy binds 127.0.0.1 only. goose -> proxy is plain HTTP on",
     "loopback, so the API key crosses that one hop in the clear; proxy ->",
