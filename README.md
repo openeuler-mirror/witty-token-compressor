@@ -4,6 +4,8 @@
 
 面向 openEuler 智能体运行时的能力增强组件，聚焦 token 成本治理。内置 10+ 种本地 token 压缩算法，支持 CLI 与多 SDK/运行时（witty-cli、xiaoO、opencode 等）集成。
 
+配套的 token 压缩效果评测工具 sweval（SWE-bench 双轮对照评测）见 [tests/sweval/README.md](tests/sweval/README.md)。
+
 ![](./token压缩技术架构.png)
 
 ## 核心库算法组
