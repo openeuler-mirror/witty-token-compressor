@@ -1,0 +1,24 @@
+# Copyright (c) KylinSoft Co., Ltd. 2026.All rights reserved.
+# sweval is licensed under MIT LICENSE.
+# See LICENSE file for more details.
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sweval"
+version = "0.2.0"
+description = "Offline SWE-bench evaluation harness measuring token-compressor token savings"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+sweval = "sweval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# task add 的内置官方数据集（SWE-bench_Lite test split，随包分发）
+[tool.setuptools.package-data]
+"sweval.taskset" = ["data/*.jsonl"]
