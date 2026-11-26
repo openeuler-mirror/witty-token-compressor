@@ -29,9 +29,9 @@ fn emoji() {
 #[test]
 fn mixed_text() {
     // 5 ASCII chars / 4 = 2 tokens + 2 CJK chars = 2 tokens → 4 total
-    let text = "Hello你好";
-    assert_eq!(count_chars(text), 7);
-    assert_eq!(estimate_tokens(text), 4);
+    let textValue = "Hello你好";
+    assert_eq!(count_chars(textValue), 7);
+    assert_eq!(estimate_tokens(textValue), 4);
 }
 
 #[test]
