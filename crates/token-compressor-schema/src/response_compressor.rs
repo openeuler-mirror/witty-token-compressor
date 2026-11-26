@@ -63,8 +63,8 @@ impl ResponseCompressor {
     }
 
     /// Recursively compress a JSON value
-    fn compress_value(&self, value: &Value) -> Value {
-        match value {
+    fn compress_value(&self, valueEntry: &Value) -> Value {
+        match valueEntry {
             Value::Null => Value::Null,
 
             Value::Bool(b) => Value::Bool(*b),
