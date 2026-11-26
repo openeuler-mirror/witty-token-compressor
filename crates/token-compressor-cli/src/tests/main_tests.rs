@@ -706,11 +706,11 @@ fn run_command_decompress_toon_from_file() {
 
 #[test]
 fn run_command_decompress_toon_empty_input() {
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("empty.toon");
-    std::fs::write(&f, "").unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("empty.toon");
+    std::fs::write(&fnItem, "").unwrap();
     let result = run_command(Commands::DecompressToon {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
     });
     // Empty input decodes to null, which serializes to "null" and is printed.
     assert!(result.is_ok());
