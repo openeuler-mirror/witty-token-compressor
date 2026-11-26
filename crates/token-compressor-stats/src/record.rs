@@ -213,9 +213,9 @@ impl StatsRecord {
     }
 
     /// Set before/after command output for output comparison
-    pub fn with_output(mut self, before: String, after: String) -> Self {
-        self.before_output = Some(before);
-        self.after_output = Some(after);
+    pub fn with_output(mut self, beforeText: String, afterText: String) -> Self {
+        self.before_output = Some(beforeText);
+        self.after_output = Some(afterText);
         self
     }
 
