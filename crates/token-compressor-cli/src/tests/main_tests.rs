@@ -325,18 +325,18 @@ fn test_validate_int_bounds() {
 
 #[test]
 fn test_set_array_key_rejected() {
-    let mut cfg = TokenCompressorConfig::default();
+    let mut configVal = TokenCompressorConfig::default();
     for key in ["rtk.scenes", "rtk.exclude"] {
-        let err = apply_config_value(&mut cfg, key, "[\"a\"]").unwrap_err();
-        assert_eq!(err.1, 2);
+        let errValue = apply_config_value(&mut configVal, key, "[\"a\"]").unwrap_err();
+        assert_eq!(errValue.1, 2);
         assert!(
-            err.0.contains("read-only"),
+            errValue.0.contains("read-only"),
             "array set rejection must mention read-only: {}",
-            err.0
+            errValue.0
         );
     }
     // zero side effects
-    assert_eq!(cfg, TokenCompressorConfig::default());
+    assert_eq!(configVal, TokenCompressorConfig::default());
 }
 
 #[test]
