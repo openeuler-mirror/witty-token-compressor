@@ -898,7 +898,7 @@ fn normalize_deps_from_value_array() {
 
 #[test]
 fn check_tool_with_network() {
-    let spec = ToolDepSpec {
+    let specEntry = ToolDepSpec {
         aliases: vec![],
         required: vec![make_dep("sh")],
         recommended: vec![],
@@ -906,10 +906,10 @@ fn check_tool_with_network() {
         permissions: vec![],
         network: vec!["some_network_check".to_string()],
     };
-    let result = check_tool("NetTool", &spec);
+    let resultValue = check_tool("NetTool", &specEntry);
     // Network check defaults to true for unknown checks
-    assert_eq!(result.tool_name, "NetTool");
-    assert!(!result.network_results.is_empty());
+    assert_eq!(resultValue.tool_name, "NetTool");
+    assert!(!resultValue.network_results.is_empty());
 }
 
 #[test]
