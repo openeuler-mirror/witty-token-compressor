@@ -874,7 +874,7 @@ fn run_command_compress_response_no_agent_id() {
     let dirPath = tempfile::tempdir().unwrap();
     let fnItem = dirPath.path().join("resp.json");
     std::fs::write(&fnItem, r#"{"data":"test","value":null}"#).unwrap();
-    let result = run_command(Commands::ResponseCompress {
+    let resultValue = run_command(Commands::ResponseCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: None,
@@ -883,7 +883,7 @@ fn run_command_compress_response_no_agent_id() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
