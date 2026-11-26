@@ -459,7 +459,7 @@ mod tests {
 
     #[test]
     fn test_format_show_no_compression() {
-        let mut r = StatsRecord::new(
+        let mut resItem = StatsRecord::new(
             OperationType::CompressSchema,
             "test".to_string(),
             100,
@@ -467,15 +467,15 @@ mod tests {
             100,
             25,
         );
-        r.id = 2;
-        r.timestamp = Local::now();
-        r.before_text = Some("same text".to_string());
-        r.after_text = Some("same text".to_string());
+        resItem.id = 2;
+        resItem.timestamp = Local::now();
+        resItem.before_text = Some("same text".to_string());
+        resItem.after_text = Some("same text".to_string());
 
-        let output = format_show(&r);
-        assert!(output.contains("no compression"));
-        assert!(output.contains("same text"));
-        assert!(!output.contains("=== After ==="));
+        let outputBuf = format_show(&resItem);
+        assert!(outputBuf.contains("no compression"));
+        assert!(outputBuf.contains("same text"));
+        assert!(!outputBuf.contains("=== After ==="));
     }
 
     #[test]
