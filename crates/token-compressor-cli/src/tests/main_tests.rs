@@ -612,7 +612,7 @@ fn run_command_compress_schema_batch() {
         r#"[{"function":{"name":"a","parameters":{"type":"object","properties":{}}}},{"function":{"name":"b","parameters":{"type":"object","properties":{}}}}]"#,
     )
     .unwrap();
-    let result = run_command(Commands::SchemaCompress {
+    let resultValue = run_command(Commands::SchemaCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         batch: true,
         agent_id: None,
@@ -622,7 +622,7 @@ fn run_command_compress_schema_batch() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
