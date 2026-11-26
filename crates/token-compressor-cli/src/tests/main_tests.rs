@@ -931,7 +931,7 @@ fn run_command_compress_toon_empty_obj() {
     let dirPath = tempfile::tempdir().unwrap();
     let fnItem = dirPath.path().join("empty_obj.json");
     std::fs::write(&fnItem, r#"{}"#).unwrap();
-    let result = run_command(Commands::Toon {
+    let resultValue = run_command(Commands::Toon {
         file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: None,
@@ -941,7 +941,7 @@ fn run_command_compress_toon_empty_obj() {
         min_gain: None,
     });
     // An empty JSON object compresses successfully.
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 // ---------- D5: command renames + unified --off/--dry-run/--min-gain ----------
