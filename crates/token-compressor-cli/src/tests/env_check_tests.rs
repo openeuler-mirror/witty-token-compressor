@@ -1221,15 +1221,15 @@ fn load_spec_valid_file() {
 
 #[test]
 fn build_json_result_ready_with_diagnostic() {
-    let result = build_json_result(
+    let resultValue = build_json_result(
         "TestTool",
         &ReadyStatus::NotReady,
         &[],
         &["missing-dep".to_string()],
     );
-    assert_eq!(result["tool"], "TestTool");
-    assert!(result["diagnostic"].as_str().unwrap().contains("NOT_READY"));
-    assert!(result["missing"].as_array().unwrap().len() == 1);
+    assert_eq!(resultValue["tool"], "TestTool");
+    assert!(resultValue["diagnostic"].as_str().unwrap().contains("NOT_READY"));
+    assert!(resultValue["missing"].as_array().unwrap().len() == 1);
 }
 
 #[test]
