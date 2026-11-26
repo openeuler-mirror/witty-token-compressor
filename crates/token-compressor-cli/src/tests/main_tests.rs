@@ -1076,7 +1076,7 @@ fn run_command_schema_compress_off_passthrough() {
     let fnItem = dirPath.path().join("bad.json");
     std::fs::write(&fnItem, "not json at all").unwrap();
     // --off emits the input verbatim: no JSON validation, no stats.
-    let result = run_command(Commands::SchemaCompress {
+    let resultValue = run_command(Commands::SchemaCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: None,
@@ -1086,7 +1086,7 @@ fn run_command_schema_compress_off_passthrough() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
