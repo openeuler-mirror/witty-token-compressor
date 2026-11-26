@@ -822,7 +822,7 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
             let min_gain_pct = effective_min_gain(min_gain, &config)?;
             // --dry-run forces the dry-run path (emit original, record
             // prediction) even when the config section is enabled.
-            let compression_on = !dry_run && config.is_schema_enabled();
+            let compressionOnVal = !dry_run && config.is_schema_enabled();
             let compressor = SchemaCompressor::new();
 
             let after_compact = if batch || value.is_array() {
@@ -851,13 +851,13 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                 after_compact.clone()
             };
 
-            let mode = resolve_mode(compression_on, "schema", before_tokens, after_tokens);
-            let emit_text = if compression_on {
+            let mode = resolve_mode(compressionOnVal, "schema", before_tokens, after_tokens);
+            let emitTextVal = if compressionOnVal {
                 output_text.clone()
             } else {
                 input.clone()
             };
-            println!("{}", emit_text);
+            println!("{}", emitTextVal);
 
             record_compression_stats(
                 &config,
@@ -892,7 +892,7 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
             let min_gain_pct = effective_min_gain(min_gain, &config)?;
             // --dry-run forces the dry-run path (emit original, record
             // prediction) even when the config section is enabled.
-            let compression_on = !dry_run && config.is_response_enabled();
+            let compressionOnVal = !dry_run && config.is_response_enabled();
             let result = compressor.compress(&value);
             let after_compact = serde_json::to_string(&result).unwrap_or_else(|_| String::new());
 
@@ -910,13 +910,13 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                 after_compact.clone()
             };
 
-            let mode = resolve_mode(compression_on, "response", before_tokens, after_tokens);
-            let emit_text = if compression_on {
+            let mode = resolve_mode(compressionOnVal, "response", before_tokens, after_tokens);
+            let emitTextVal = if compressionOnVal {
                 output_text.clone()
             } else {
                 input.clone()
             };
-            println!("{}", emit_text);
+            println!("{}", emitTextVal);
 
             record_compression_stats(
                 &config,
@@ -1074,7 +1074,7 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
             let min_gain_pct = effective_min_gain(min_gain, &config)?;
             // --dry-run forces the dry-run path (emit original, record
             // prediction) even when the config section is enabled.
-            let compression_on = !dry_run && config.is_toon_enabled();
+            let compressionOnVal = !dry_run && config.is_toon_enabled();
 
             // If the gain is below the short-circuit threshold (or TOON
             // produced nothing), output original instead of TOON result.
@@ -1092,16 +1092,16 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                 );
             }
 
-            let mode = resolve_mode(compression_on, "toon", before_tokens, after_tokens);
+            let mode = resolve_mode(compressionOnVal, "toon", before_tokens, after_tokens);
             // Active: emit the TOON result (or original if no savings).
             // Dry-run: emit the original so context stays uncompressed, but
             // still record the TOON result as the predicted savings below.
-            let emit_text = if compression_on && !no_savings {
+            let emitTextVal = if compressionOnVal && !no_savings {
                 output.clone()
             } else {
                 input.clone()
             };
-            println!("{}", emit_text);
+            println!("{}", emitTextVal);
 
             // Recorded `after` = the predicted TOON result (or original when
             // TOON did not reduce size), so dry-run captures the prediction.
@@ -1141,7 +1141,7 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
             let min_gain_pct = effective_min_gain(min_gain, &config)?;
             // --dry-run forces the dry-run path (emit original, record
             // prediction) even when the config section is enabled.
-            let compression_on = !dry_run && config.is_fold_enabled();
+            let compressionOnVal = !dry_run && config.is_fold_enabled();
 
             // Same short-circuit predicate as the other compressors. The
             // length guard covers the nothing-folded case (equal length):
@@ -1159,16 +1159,16 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                 );
             }
 
-            let mode = resolve_mode(compression_on, "fold", before_tokens, after_tokens);
+            let mode = resolve_mode(compressionOnVal, "fold", before_tokens, after_tokens);
             // Active: emit the folded result (or original if no savings).
             // Dry-run: emit the original so context stays uncompressed, but
             // still record the folded result as the predicted savings below.
-            let emit_text = if compression_on && !no_savings {
+            let emitTextVal = if compressionOnVal && !no_savings {
                 output.clone()
             } else {
                 input.clone()
             };
-            println!("{}", emit_text);
+            println!("{}", emitTextVal);
 
             // Recorded `after` = the predicted fold result (or original
             // when the fold did not reduce size), so dry-run captures the
