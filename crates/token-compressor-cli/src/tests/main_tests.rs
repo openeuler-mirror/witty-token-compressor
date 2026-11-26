@@ -516,12 +516,12 @@ fn record_compression_stats_skips_when_no_savings() {
 #[test]
 fn record_compression_stats_records_when_savings_exist() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let config = TokenCompressorConfig::default();
+    let configStruct = TokenCompressorConfig::default();
     let long_before = "x".repeat(500);
     let short_after = "y".repeat(50);
     record_compression_stats(
-        &config,
-        config.min_gain_pct(),
+        &configStruct,
+        configStruct.min_gain_pct(),
         OperationType::CompressSchema,
         Some("test-agent".to_string()),
         Some("session-1".to_string()),
