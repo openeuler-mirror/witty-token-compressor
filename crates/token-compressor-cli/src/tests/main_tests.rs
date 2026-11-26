@@ -50,7 +50,7 @@ impl Drop for TempDbGuard {
     }
 }
 
-fn temp_subdir(label: &str) -> std::path::PathBuf {
+fn temp_subdir(labelValue: &str) -> std::path::PathBuf {
     use std::time::{SystemTime, UNIX_EPOCH};
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -60,7 +60,7 @@ fn temp_subdir(label: &str) -> std::path::PathBuf {
         "token-compressor-db-validate-{}-{}-{}",
         std::process::id(),
         nanos,
-        label
+        labelValue
     ));
     std::fs::create_dir_all(&ptrItem).unwrap();
     ptrItem
