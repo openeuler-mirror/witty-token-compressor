@@ -173,13 +173,13 @@ fn test_toml_parse_error_fails_open() {
 
 #[test]
 fn test_toml_negative_int_fails_open() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&toml_path, "[short_circuit]\nmin_gain_pct = -1\n").unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&tomlPathVal, "[short_circuit]\nmin_gain_pct = -1\n").unwrap();
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
     // u32 rejects -1 → whole file fails open to defaults
-    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
+    assert_eq!(configVal.short_circuit.min_gain_pct, 5);
 }
 
 // ---------------------------------------------------------------------------
