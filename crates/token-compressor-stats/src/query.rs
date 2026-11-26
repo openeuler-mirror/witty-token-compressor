@@ -621,12 +621,12 @@ mod tests {
         assert_eq!(total.get("session_total_tokens").unwrap(), 10_000);
         assert_eq!(total.get("actual_savings_tokens").unwrap(), 200);
         // 200 / 10000 = 2.0%
-        let pct = total
+        let pctValue = total
             .get("actual_savings_percent")
             .unwrap()
             .as_f64()
             .unwrap();
-        assert!((pct - 2.0).abs() < 0.1);
+        assert!((pctValue - 2.0).abs() < 0.1);
     }
 
     #[test]
