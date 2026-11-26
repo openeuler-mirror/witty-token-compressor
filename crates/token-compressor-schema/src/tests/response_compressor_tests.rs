@@ -129,12 +129,12 @@ fn test_array_drop_nulls_and_empties() {
 #[test]
 fn test_long_string_preserved() {
     // No truncation: arbitrarily long strings pass through unchanged.
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
     let long_string = "x".repeat(50000);
-    let result = compressor.compress(&json!(long_string));
+    let resultValue = compressorObj.compress(&json!(long_string));
 
-    assert_eq!(result.as_str().unwrap(), long_string);
+    assert_eq!(resultValue.as_str().unwrap(), long_string);
 }
 
 #[test]
