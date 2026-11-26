@@ -914,7 +914,7 @@ fn check_tool_with_network() {
 
 #[test]
 fn check_tool_with_permissions() {
-    let spec = ToolDepSpec {
+    let specEntry = ToolDepSpec {
         aliases: vec![],
         required: vec![make_dep("sh")],
         recommended: vec![],
@@ -922,8 +922,8 @@ fn check_tool_with_permissions() {
         permissions: vec!["file_read".to_string(), "file_write".to_string()],
         network: vec![],
     };
-    let result = check_tool("PermTool", &spec);
-    assert_eq!(result.permission_results.len(), 2);
+    let resultValue = check_tool("PermTool", &specEntry);
+    assert_eq!(resultValue.permission_results.len(), 2);
 }
 
 #[test]
