@@ -18,8 +18,8 @@ fn runs_fold_collapses_repeats() {
     // Needs enough repeats: the marker line itself is ~22 bytes, so a
     // short run folds to something *larger* and is (correctly) left
     // untouched — see runs_fold_returns_original_when_not_smaller.
-    let text = "tick\ntick\ntick\ntick\ntick\ntick\ntick\ntick";
-    assert_eq!(fold(text, FoldAlgorithm::Runs), "tick\n... (repeated 8 times)");
+    let textValue = "tick\ntick\ntick\ntick\ntick\ntick\ntick\ntick";
+    assert_eq!(fold(textValue, FoldAlgorithm::Runs), "tick\n... (repeated 8 times)");
 }
 
 #[test]
