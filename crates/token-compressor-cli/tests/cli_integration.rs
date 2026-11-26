@@ -195,7 +195,7 @@ fn invalid_json_input() {
 #[test]
 fn compress_schema_with_agent_id() {
     let schema = r#"{"function":{"name":"test","parameters":{"type":"object","properties":{}}}}"#;
-    let output = token_compressor_bin()
+    let outputBuf = token_compressor_bin()
         .args(["schema-compress", "--agent-id", "test-agent"])
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::piped())
@@ -207,7 +207,7 @@ fn compress_schema_with_agent_id() {
             child.wait_with_output()
         })
         .unwrap();
-    assert!(output.status.success());
+    assert!(outputBuf.status.success());
 }
 
 #[test]
