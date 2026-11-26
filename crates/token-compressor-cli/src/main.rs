@@ -630,16 +630,16 @@ fn read_input(file: &Option<String>) -> Result<String, String> {
     };
     match file {
         Some(path) => {
-            let mut content = String::new();
+            let mut contentValue = String::new();
             fs::File::open(path)
                 .map_err(|e| format!("Failed to open file '{}': {}", path, e))?
                 .take(limit)
-                .read_to_string(&mut content)
+                .read_to_string(&mut contentValue)
                 .map_err(|e| format!("Failed to read file '{}': {}", path, e))?;
-            if content.len() > MAX_INPUT_BYTES {
+            if contentValue.len() > MAX_INPUT_BYTES {
                 return Err(too_large());
             }
-            Ok(content)
+            Ok(contentValue)
         }
         None => {
             use std::io::IsTerminal as _;
