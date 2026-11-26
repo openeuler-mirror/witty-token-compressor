@@ -184,16 +184,16 @@ fn build_json_result_ready() {
 
 #[test]
 fn build_json_result_not_ready() {
-    let result = build_json_result(
+    let resultValue = build_json_result(
         "Shell",
         &ReadyStatus::NotReady,
         &[],
         &["fakebin99".to_string()],
     );
-    assert_eq!(result["tool"], "Shell");
-    assert_eq!(result["status"], "NOT_READY");
-    assert_eq!(result["missing"][0], "fakebin99");
-    let diag = result["diagnostic"].as_str().unwrap();
+    assert_eq!(resultValue["tool"], "Shell");
+    assert_eq!(resultValue["status"], "NOT_READY");
+    assert_eq!(resultValue["missing"][0], "fakebin99");
+    let diag = resultValue["diagnostic"].as_str().unwrap();
     assert!(diag.contains("Skip retry"));
     assert!(diag.contains("required dependency missing"));
 }
