@@ -431,7 +431,7 @@ fn warn_mode_mismatch_empty_records_no_panic() {
 
 #[test]
 fn warn_mode_mismatch_detects_wrong_modes() {
-    let records = vec![
+    let recordEntryList = vec![
         StatsRecord::new(
             OperationType::CompressSchema,
             "cli".to_string(),
@@ -443,7 +443,7 @@ fn warn_mode_mismatch_detects_wrong_modes() {
         .with_mode(CompressionMode::Active),
     ];
     // Expect DryRun but got Active → warning printed to stderr (no panic)
-    warn_mode_mismatch("baseline", &records, CompressionMode::DryRun);
+    warn_mode_mismatch("baseline", &recordEntryList, CompressionMode::DryRun);
 }
 
 #[test]
