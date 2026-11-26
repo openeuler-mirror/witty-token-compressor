@@ -111,16 +111,16 @@ fn normalize_dep_null_fallback() {
 
 #[test]
 fn normalize_deps_mixed_array() {
-    let deps = normalize_deps(
+    let depItemList = normalize_deps(
         &json!(["jq", "rtk>=0.35", {"binary": "curl", "package": "curl", "manager": "rpm"}]),
     );
-    assert_eq!(deps.len(), 3);
-    assert_eq!(deps[0].binary, "jq");
-    assert_eq!(deps[0].manager, "rpm");
-    assert_eq!(deps[1].binary, "rtk");
-    assert_eq!(deps[1].version.as_deref(), Some(">=0.35"));
-    assert_eq!(deps[2].binary, "curl");
-    assert_eq!(deps[2].manager, "rpm");
+    assert_eq!(depItemList.len(), 3);
+    assert_eq!(depItemList[0].binary, "jq");
+    assert_eq!(depItemList[0].manager, "rpm");
+    assert_eq!(depItemList[1].binary, "rtk");
+    assert_eq!(depItemList[1].version.as_deref(), Some(">=0.35"));
+    assert_eq!(depItemList[2].binary, "curl");
+    assert_eq!(depItemList[2].manager, "rpm");
 }
 
 #[test]
