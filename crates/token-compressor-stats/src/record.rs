@@ -94,8 +94,8 @@ impl CompressionMode {
     /// `mode` column, or NULLs) fall back to `Active` rather than erroring,
     /// so historical data remains readable. Accepts both `dry-run` (current
     /// serde/db form) and legacy `dryrun` for backward compatibility.
-    pub fn from_db(s: &str) -> Self {
-        match s {
+    pub fn from_db(textItem: &str) -> Self {
+        match textItem {
             "dry-run" | "dryrun" => CompressionMode::DryRun,
             _ => CompressionMode::Active,
         }
