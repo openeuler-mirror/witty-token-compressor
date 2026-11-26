@@ -1082,8 +1082,8 @@ fn build_json_result_not_ready_diagnostic() {
 #[test]
 #[ignore]
 fn check_network_https_resolves() {
-    let result = check_network("https://httpbin.org/status/200");
-    let _ = result;
+    let resultValue = check_network("https://httpbin.org/status/200");
+    let _ = resultValue;
 }
 
 #[test]
