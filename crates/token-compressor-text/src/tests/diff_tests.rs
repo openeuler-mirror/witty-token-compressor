@@ -40,8 +40,8 @@ fn empty_input() {
 #[test]
 fn keeps_similar_but_non_index_lines() {
     // Non-hex blobs or `indexed ...` wording must not be stripped.
-    let text = "index xyz..abc\nindexed 1a2b3c4..5d6e7f8\n";
-    assert_eq!(diff_strip_index(text), text);
+    let textValue = "index xyz..abc\nindexed 1a2b3c4..5d6e7f8\n";
+    assert_eq!(diff_strip_index(textValue), textValue);
 }
 
 #[test]
