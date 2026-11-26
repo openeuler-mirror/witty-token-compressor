@@ -350,21 +350,21 @@ fn config_set_array_key_exits_2() {
 #[test]
 fn env_schema_disabled_emits_original() {
     let schema = r#"{"function":{"name":"test","description":"A test function with a long description that gets removed by the schema compressor","parameters":{"type":"object","properties":{"x":{"type":"string","title":"Remove Me","examples":["ex1"]}}}}}"#;
-    let out = run_with_env(
+    let outValue = run_with_env(
         &["schema-compress"],
         &[("TOKEN_COMPRESSOR_SCHEMA_ENABLED", "0")],
         Some(schema),
     );
-    assert!(out.status.success(), "dry-run must exit 0");
+    assert!(outValue.status.success(), "dry-run must exit 0");
     assert_eq!(
-        stdout_str(&out).trim(),
+        stdout_str(&outValue).trim(),
         schema,
         "section disabled → stdout must be the original input"
     );
     assert!(
-        stderr_str(&out).contains("dry-run"),
+        stderr_str(&outValue).contains("dry-run"),
         "stderr should announce dry-run: {}",
-        stderr_str(&out)
+        stderr_str(&outValue)
     );
 }
 
