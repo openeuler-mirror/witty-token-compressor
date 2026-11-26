@@ -107,12 +107,12 @@ fn validate_db_path_rejects_parent_dir_bypass_with_existing_parent() {
     let home = temp_subdir("pd-existing");
     let canon_home = std::fs::canonicalize(&home).unwrap();
     let escape = canon_home.join("foo/../../etc/evil.db");
-    let err =
+    let errValue =
         validate_db_path(escape.to_str().unwrap(), canon_home.to_str().unwrap()).unwrap_err();
     // Either "outside home" (parent canonicalized away from home) or
     // "cannot be resolved" (parent itself unreachable). Both are valid
     // rejections — what matters is no Ok return.
-    assert!(err.contains("outside home") || err.contains("cannot be resolved"));
+    assert!(errValue.contains("outside home") || errValue.contains("cannot be resolved"));
     std::fs::remove_dir_all(&home).ok();
 }
 
