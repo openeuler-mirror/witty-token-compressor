@@ -581,15 +581,15 @@ fn read_input_oversized_file() {
 fn run_command_compress_schema_from_file() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("schema.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("schema.json");
     std::fs::write(
-        &f,
+        &fnItem,
         r#"{"function":{"name":"test","description":"A test function with a long description that gets removed by the schema compressor","parameters":{"type":"object","properties":{"x":{"type":"string","title":"Remove Me","examples":["ex1"]}}}}}"#,
     )
     .unwrap();
     let result = run_command(Commands::SchemaCompress {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: Some("test-agent".to_string()),
         session_id: Some("test-session".to_string()),
