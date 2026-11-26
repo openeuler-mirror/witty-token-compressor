@@ -142,18 +142,18 @@ fn test_toml_partial_sections_default() {
 
 #[test]
 fn test_toml_unknown_fields_ignored() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     // A newer version may write fields/sections this binary does not know —
     // they must be ignored, not rejected (no deny_unknown_fields).
     std::fs::write(
-        &toml_path,
+        &tomlPathVal,
         "[stats]\nenabled = true\ndb = \"x\"\n\n[future_section]\nfoo = 1\n",
     )
     .unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    assert!(cfg.stats.enabled);
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
+    assert!(configVal.stats.enabled);
 }
 
 #[test]
