@@ -263,13 +263,13 @@ fn test_resolve_key_all_valid() {
 #[test]
 fn test_resolve_key_unknown() {
     for key in ["schema", "stats.enabled.extra", "", "stats_enabled", "SHORT_CIRCUIT.ENABLED"] {
-        let err = resolve_key(key).unwrap_err();
-        assert_eq!(err.1, 2, "unknown key {:?} must exit 2", key);
+        let errValue = resolve_key(key).unwrap_err();
+        assert_eq!(errValue.1, 2, "unknown key {:?} must exit 2", key);
         assert!(
-            err.0.contains("unknown config key"),
+            errValue.0.contains("unknown config key"),
             "message for {:?} should say 'unknown config key': {}",
             key,
-            err.0
+            errValue.0
         );
     }
 }
