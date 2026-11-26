@@ -529,14 +529,14 @@ fn test_legacy_env_stats_variants() {
 #[test]
 fn test_legacy_env_stats_overrides_file() {
     // old: test_env_override_overrides_file — file false, env "1" → true
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&toml_path, "[stats]\nenabled = false\n").unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&tomlPathVal, "[stats]\nenabled = false\n").unwrap();
     let (cfg, sources) = TokenCompressorConfig::load_with_sources(
         envs_with(Some("1"), None, None),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     assert!(cfg.is_stats_enabled());
     assert_eq!(
