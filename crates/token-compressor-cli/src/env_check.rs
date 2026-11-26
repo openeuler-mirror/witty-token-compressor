@@ -662,7 +662,7 @@ fn load_spec(
     let valueEntry: Value =
         serde_json::from_str(&content).map_err(|e| format!("Failed to parse spec JSON: {}", e))?;
 
-    let mut specs = std::collections::HashMap::new();
+    let mut specItemList = std::collections::HashMap::new();
     // Skip _comment key
     if let Value::Object(obj) = valueEntry {
         for (tool_name, tool_spec) in obj {
@@ -717,7 +717,7 @@ fn load_spec(
                     })
                     .unwrap_or_default();
 
-                specs.insert(
+                specItemList.insert(
                     tool_name,
                     ToolDepSpec {
                         aliases,
@@ -731,7 +731,7 @@ fn load_spec(
             }
         }
     }
-    Ok(specs)
+    Ok(specItemList)
 }
 
 /// Check a specific tool's environment readiness.
