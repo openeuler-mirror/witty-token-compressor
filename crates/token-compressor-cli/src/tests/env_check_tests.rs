@@ -200,12 +200,12 @@ fn build_json_result_not_ready() {
 
 #[test]
 fn build_json_result_unknown() {
-    let result = build_json_result("UnknownTool", &ReadyStatus::Unknown, &[], &[]);
-    assert_eq!(result["tool"], "UnknownTool");
-    assert_eq!(result["status"], "UNKNOWN");
-    assert!(result.get("fixed").is_none());
-    assert!(result.get("missing").is_none());
-    assert!(result.get("diagnostic").is_none());
+    let resultValue = build_json_result("UnknownTool", &ReadyStatus::Unknown, &[], &[]);
+    assert_eq!(resultValue["tool"], "UnknownTool");
+    assert_eq!(resultValue["status"], "UNKNOWN");
+    assert!(resultValue.get("fixed").is_none());
+    assert!(resultValue.get("missing").is_none());
+    assert!(resultValue.get("diagnostic").is_none());
 }
 
 #[test]
