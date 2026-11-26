@@ -344,8 +344,8 @@ impl EnvOverrides {
 /// All other non-empty values — including "0", "false", "no" — return false.
 /// (Empty strings are filtered to `None` by callers before reaching this
 /// function, so they never reach here.)
-fn parse_env_bool(val: &str) -> bool {
-    val == "1" || val.eq_ignore_ascii_case("true") || val.eq_ignore_ascii_case("yes")
+fn parse_env_bool(valueItem: &str) -> bool {
+    valueItem == "1" || valueItem.eq_ignore_ascii_case("true") || valueItem.eq_ignore_ascii_case("yes")
 }
 
 /// Map the file-layer kind to the annotation used for file-derived values.
