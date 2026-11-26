@@ -826,11 +826,11 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
             let compressor = SchemaCompressor::new();
 
             let after_compact = if batch || value.is_array() {
-                let arr = value
+                let arrValue = value
                     .as_array()
                     .ok_or_else(|| ("Expected a JSON array for --batch mode".to_string(), 1))?;
                 let results: Vec<serde_json::Value> =
-                    arr.iter().map(|item| compressor.compress(item)).collect();
+                    arrValue.iter().map(|item| compressor.compress(item)).collect();
                 serde_json::to_string(&results).unwrap_or_default()
             } else {
                 let result = compressor.compress(&value);
