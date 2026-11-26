@@ -673,7 +673,7 @@ fn check_tool_partial_missing_config() {
 
 #[test]
 fn generate_checklist_ready_partial_not_ready() {
-    let results = vec![
+    let resultItemList = vec![
         ToolReadyResult {
             tool_name: "ReadyTool".to_string(),
             status: ReadyStatus::Ready,
@@ -702,17 +702,17 @@ fn generate_checklist_ready_partial_not_ready() {
             network_results: vec![],
         },
     ];
-    let checklist = generate_checklist(&results);
-    assert!(checklist.contains("1 ready"));
-    assert!(checklist.contains("1 partial"));
-    assert!(checklist.contains("1 not ready"));
-    assert!(checklist.contains("total: 3"));
-    assert!(checklist.contains("READY"));
-    assert!(checklist.contains("PARTIAL"));
-    assert!(checklist.contains("NOT_READY"));
-    assert!(checklist.contains("INSTALLED"));
-    assert!(checklist.contains("MISSING"));
-    assert!(checklist.contains("GRANTED") || checklist.contains("DENIED"));
+    let checklistVal = generate_checklist(&resultItemList);
+    assert!(checklistVal.contains("1 ready"));
+    assert!(checklistVal.contains("1 partial"));
+    assert!(checklistVal.contains("1 not ready"));
+    assert!(checklistVal.contains("total: 3"));
+    assert!(checklistVal.contains("READY"));
+    assert!(checklistVal.contains("PARTIAL"));
+    assert!(checklistVal.contains("NOT_READY"));
+    assert!(checklistVal.contains("INSTALLED"));
+    assert!(checklistVal.contains("MISSING"));
+    assert!(checklistVal.contains("GRANTED") || checklistVal.contains("DENIED"));
 }
 
 #[test]
