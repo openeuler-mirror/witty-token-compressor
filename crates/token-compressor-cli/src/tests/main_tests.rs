@@ -820,7 +820,7 @@ fn run_command_stats_compare_json() {
 #[test]
 fn run_command_env_check_without_spec() {
     let _guard = TempDbGuard::new();
-    let result = run_command(Commands::EnvCheck {
+    let resultValue = run_command(Commands::EnvCheck {
         tool: Some("NonexistentTool".to_string()),
         all: false,
         fix: false,
@@ -830,7 +830,7 @@ fn run_command_env_check_without_spec() {
     // Outcome depends on whether a tool-ready-spec file exists on the system:
     // Ok when a spec is found (NonexistentTool is reported as unknown),
     // Err when no spec file is available.
-    let _ = result;
+    let _ = resultValue;
 }
 
 #[test]
