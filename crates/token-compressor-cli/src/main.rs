@@ -1244,7 +1244,7 @@ fn resolve_mode(
 /// `config set short_circuit.min_gain_pct`.
 fn effective_min_gain(
     cli_min_gain: Option<u32>,
-    config: &TokenCompressorConfig,
+    configStruct: &TokenCompressorConfig,
 ) -> Result<Option<u32>, (String, i32)> {
     match cli_min_gain {
         Some(pct) if pct > 100 => Err((
@@ -1252,7 +1252,7 @@ fn effective_min_gain(
             2,
         )),
         Some(pct) => Ok(Some(pct)),
-        None => Ok(config.min_gain_pct()),
+        None => Ok(configStruct.min_gain_pct()),
     }
 }
 
