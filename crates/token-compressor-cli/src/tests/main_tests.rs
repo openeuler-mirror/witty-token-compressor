@@ -630,7 +630,7 @@ fn run_command_compress_schema_invalid_json() {
     let dirPath = tempfile::tempdir().unwrap();
     let fnItem = dirPath.path().join("bad.json");
     std::fs::write(&fnItem, "not json at all").unwrap();
-    let result = run_command(Commands::SchemaCompress {
+    let resultValue = run_command(Commands::SchemaCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: None,
@@ -640,8 +640,8 @@ fn run_command_compress_schema_invalid_json() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_err());
-    assert!(result.unwrap_err().0.contains("JSON parse error"));
+    assert!(resultValue.is_err());
+    assert!(resultValue.unwrap_err().0.contains("JSON parse error"));
 }
 
 #[test]
