@@ -888,13 +888,13 @@ fn run_command_compress_response_no_agent_id() {
 
 #[test]
 fn read_input_file_too_large() {
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("huge.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("huge.json");
     let huge = "x".repeat(64 * 1024 * 1024 + 1);
-    std::fs::write(&f, &huge).unwrap();
-    let result = read_input(&Some(f.to_str().unwrap().to_string()));
-    assert!(result.is_err());
-    assert!(result.unwrap_err().contains("limit"));
+    std::fs::write(&fnItem, &huge).unwrap();
+    let resultValue = read_input(&Some(fnItem.to_str().unwrap().to_string()));
+    assert!(resultValue.is_err());
+    assert!(resultValue.unwrap_err().contains("limit"));
 }
 
 #[test]
