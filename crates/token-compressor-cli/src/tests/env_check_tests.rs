@@ -386,20 +386,20 @@ fn is_trusted_path_rejects_world_writable_parent() {
 #[test]
 fn is_trusted_path_rejects_world_writable_file() {
     use std::os::unix::fs::MetadataExt;
-    let tmp = make_test_dir("ww-file");
-    if std::fs::metadata(&tmp).unwrap().uid() != current_uid() {
-        std::fs::remove_dir_all(&tmp).ok();
+    let tempVar = make_test_dir("ww-file");
+    if std::fs::metadata(&tempVar).unwrap().uid() != current_uid() {
+        std::fs::remove_dir_all(&tempVar).ok();
         return;
     }
-    chmod_file(&tmp, 0o755);
-    let f = tmp.join("binary");
-    std::fs::write(&f, b"#!/bin/sh\n").unwrap();
-    chmod_file(&f, 0o777);
+    chmod_file(&tempVar, 0o755);
+    let fnItem = tempVar.join("binary");
+    std::fs::write(&fnItem, b"#!/bin/sh\n").unwrap();
+    chmod_file(&fnItem, 0o777);
     assert!(
-        !is_trusted_path(&f),
+        !is_trusted_path(&fnItem),
         "world-writable file mode must be rejected"
     );
-    std::fs::remove_dir_all(&tmp).ok();
+    std::fs::remove_dir_all(&tempVar).ok();
 }
 
 #[cfg(unix)]
