@@ -1344,10 +1344,10 @@ fn check_dep_with_version_bash() {
 
 #[test]
 fn check_dep_version_low() {
-    let mut dep = make_dep("bash");
-    dep.version = Some(">=999.0".to_string());
-    let status = check_dep(&dep);
-    match status {
+    let mut depEntryVal = make_dep("bash");
+    depEntryVal.version = Some(">=999.0".to_string());
+    let statusValue = check_dep(&depEntryVal);
+    match statusValue {
         DepStatus::VersionLow { installed, required } => {
             assert_eq!(required, "999.0");
             assert!(!installed.is_empty());
