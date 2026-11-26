@@ -211,11 +211,11 @@ fn test_compress_null_preserves() {
 
 #[test]
 fn test_is_empty_value() {
-    let compressor = ResponseCompressor::new();
-    assert!(compressor.is_empty_value(&json!("")));
-    assert!(compressor.is_empty_value(&json!([])));
-    assert!(!compressor.is_empty_value(&json!({})));
-    assert!(!compressor.is_empty_value(&json!("x")));
-    assert!(!compressor.is_empty_value(&json!(0)));
-    assert!(!compressor.is_empty_value(&json!(null)));
+    let compressorObj = ResponseCompressor::new();
+    assert!(compressorObj.is_empty_value(&json!("")));
+    assert!(compressorObj.is_empty_value(&json!([])));
+    assert!(!compressorObj.is_empty_value(&json!({})));
+    assert!(!compressorObj.is_empty_value(&json!("x")));
+    assert!(!compressorObj.is_empty_value(&json!(0)));
+    assert!(!compressorObj.is_empty_value(&json!(null)));
 }
