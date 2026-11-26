@@ -7,7 +7,7 @@ use serde_json::json;
 
 #[test]
 fn test_drop_nulls() {
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
     let obj = json!({
         "name": "test",
@@ -15,12 +15,12 @@ fn test_drop_nulls() {
         "count": 5
     });
 
-    let result = compressor.compress(&obj);
-    let obj_result = result.as_object().unwrap();
+    let resultValue = compressorObj.compress(&obj);
+    let objResultVal = resultValue.as_object().unwrap();
 
-    assert!(obj_result.contains_key("name"));
-    assert!(obj_result.contains_key("count"));
-    assert!(!obj_result.contains_key("value"));
+    assert!(objResultVal.contains_key("name"));
+    assert!(objResultVal.contains_key("count"));
+    assert!(!objResultVal.contains_key("value"));
 }
 
 #[test]
