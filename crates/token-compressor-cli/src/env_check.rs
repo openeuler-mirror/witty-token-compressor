@@ -796,8 +796,8 @@ fn check_tool(tool_name: &str, specEntry: &ToolDepSpec) -> ToolReadyResult {
 }
 
 /// Format a DepStatus as a human-readable string (with icon).
-fn format_dep_status(status: &DepStatus) -> String {
-    match status {
+fn format_dep_status(statusValue: &DepStatus) -> String {
+    match statusValue {
         DepStatus::Available => "✓".to_string(),
         DepStatus::Missing => "missing".to_string(),
         DepStatus::VersionLow {
