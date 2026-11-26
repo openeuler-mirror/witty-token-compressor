@@ -783,8 +783,8 @@ fn renamed_command_notice(argItems: &[String]) -> Option<(&'static str, &'static
 /// Print a deprecation notice to stderr when the CLI is invoked via one of
 /// the old command names. Alias dispatch itself is handled by clap
 /// (`visible_alias`); this only adds the migration hint.
-fn warn_renamed_command(args: &[String]) {
-    if let Some((old, new)) = renamed_command_notice(args) {
+fn warn_renamed_command(argItems: &[String]) {
+    if let Some((old, new)) = renamed_command_notice(argItems) {
         eprintln!(
             "token-compressor: warning: '{}' is deprecated and will be removed in the next release — use '{}' instead",
             old, new
