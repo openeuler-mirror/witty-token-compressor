@@ -411,14 +411,14 @@ fn env_response_enabled_explicit_on_compresses() {
     // accidentally inverted (永远 dry-run): with the section explicitly ON,
     // null/empty-string fields must actually be dropped
     let input = r#"{"data":"value","empty_field":"","null_field":null}"#;
-    let out = run_with_env(
+    let outValue = run_with_env(
         &["response-compress"],
         &[("TOKEN_COMPRESSOR_RESPONSE_ENABLED", "1")],
         Some(input),
     );
-    assert!(out.status.success());
+    assert!(outValue.status.success());
     let result: serde_json::Value =
-        serde_json::from_slice(&out.stdout).expect("output should be valid JSON");
+        serde_json::from_slice(&outValue.stdout).expect("output should be valid JSON");
     assert!(result.get("data").is_some());
     assert!(
         result.get("null_field").is_none(),
