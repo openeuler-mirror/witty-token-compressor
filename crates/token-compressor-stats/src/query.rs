@@ -766,7 +766,7 @@ mod tests {
 
     #[test]
     fn test_format_compare_zero_baseline() {
-        let baseline = vec![compare_record(
+        let baselineVal = vec![compare_record(
             OperationType::CompressSchema,
             CompressionMode::DryRun,
             0,
@@ -778,8 +778,8 @@ mod tests {
             0,
             0,
         )];
-        let out = format_compare(&baseline, &token_compressor);
-        assert!(out.contains("0.0%"));
+        let outValue = format_compare(&baselineVal, &token_compressor);
+        assert!(outValue.contains("0.0%"));
     }
 
     #[test]
