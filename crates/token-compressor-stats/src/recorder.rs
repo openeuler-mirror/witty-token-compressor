@@ -372,19 +372,19 @@ impl StatsSummary {
 
     /// Build summary from a slice of records
     pub fn from_records(records: &[StatsRecord]) -> Self {
-        let mut summary = Self {
+        let mut summaryValue = Self {
             total_records: records.len(),
             ..Default::default()
         };
 
         for record in records {
-            summary.total_before_chars += record.before_chars;
-            summary.total_after_chars += record.after_chars;
-            summary.total_before_tokens += record.before_tokens;
-            summary.total_after_tokens += record.after_tokens;
+            summaryValue.total_before_chars += record.before_chars;
+            summaryValue.total_after_chars += record.after_chars;
+            summaryValue.total_before_tokens += record.before_tokens;
+            summaryValue.total_after_tokens += record.after_tokens;
         }
 
-        summary
+        summaryValue
     }
 }
 
