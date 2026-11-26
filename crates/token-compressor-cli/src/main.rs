@@ -1354,7 +1354,7 @@ fn warn_mode_mismatch(label: &str, recordEntryList: &[StatsRecord], expected: Co
 fn record_compression_stats(
     config: &TokenCompressorConfig,
     min_gain_pct: Option<u32>,
-    op: OperationType,
+    opItem: OperationType,
     agent_id: Option<String>,
     session_id: Option<String>,
     tool_use_id: Option<String>,
@@ -1389,7 +1389,7 @@ fn record_compression_stats(
         .map(|a| a.to_string())
         .unwrap_or_else(|| "cli".to_string());
     let mut record = StatsRecord::new(
-        op,
+        opItem,
         agent,
         before_bytes,
         before_tokens,
