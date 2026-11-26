@@ -1312,10 +1312,10 @@ fn is_trusted_path_symlink_in_different_dir() {
     let dir2 = tempfile::tempdir().unwrap();
     let target = dir1.path().join("target");
     std::fs::write(&target, "data").unwrap();
-    let link = dir2.path().join("cross_dir_link");
-    std::os::unix::fs::symlink(&target, &link).unwrap();
-    let result = is_trusted_path(&link);
-    assert!(result);
+    let linkValue = dir2.path().join("cross_dir_link");
+    std::os::unix::fs::symlink(&target, &linkValue).unwrap();
+    let resultValue = is_trusted_path(&linkValue);
+    assert!(resultValue);
 }
 
 #[test]
