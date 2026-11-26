@@ -1352,7 +1352,7 @@ fn warn_mode_mismatch(label: &str, records: &[StatsRecord], expected: Compressio
 /// never from caller-supplied estimates.
 #[allow(clippy::too_many_arguments)]
 fn record_compression_stats(
-    config: &TokenCompressorConfig,
+    configStruct: &TokenCompressorConfig,
     min_gain_pct: Option<u32>,
     op: OperationType,
     agent_id: Option<String>,
@@ -1363,7 +1363,7 @@ fn record_compression_stats(
     mode: CompressionMode,
 ) {
     // Short-circuit when stats recording is disabled.
-    if !config.is_stats_enabled() {
+    if !configStruct.is_stats_enabled() {
         return;
     }
 
