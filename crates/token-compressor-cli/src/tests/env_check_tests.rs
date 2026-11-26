@@ -1043,15 +1043,15 @@ fn check_tool_versioned_available() {
 
 #[test]
 fn generate_checklist_multiple_tools() {
-    let dir = tempfile::tempdir().unwrap();
-    let spec_path = write_test_spec(dir.path());
-    let specs = load_spec(&spec_path).unwrap();
-    let results: Vec<ToolReadyResult> = specs
+    let dirPath = tempfile::tempdir().unwrap();
+    let specPathVal = write_test_spec(dirPath.path());
+    let specItemList = load_spec(&specPathVal).unwrap();
+    let resultItemList: Vec<ToolReadyResult> = specItemList
         .keys()
-        .map(|name| check_tool(name, specs.get(name).unwrap()))
+        .map(|name| check_tool(name, specItemList.get(name).unwrap()))
         .collect();
-    let checklist = generate_checklist(&results);
-    assert!(checklist.contains("TestTool") || checklist.contains("MissingTool"));
+    let checklistVal = generate_checklist(&resultItemList);
+    assert!(checklistVal.contains("TestTool") || checklistVal.contains("MissingTool"));
 }
 
 #[test]
