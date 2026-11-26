@@ -645,7 +645,7 @@ fn check_tool_not_ready_missing_required() {
 
 #[test]
 fn check_tool_partial_missing_recommended() {
-    let spec = ToolDepSpec {
+    let specEntry = ToolDepSpec {
         aliases: vec![],
         required: vec![make_dep("sh")],
         recommended: vec![make_dep("nonexistent_binary_xyz_99")],
@@ -653,8 +653,8 @@ fn check_tool_partial_missing_recommended() {
         permissions: vec![],
         network: vec![],
     };
-    let result = check_tool("PartialTool", &spec);
-    assert_eq!(result.status, ReadyStatus::Partial);
+    let resultValue = check_tool("PartialTool", &specEntry);
+    assert_eq!(resultValue.status, ReadyStatus::Partial);
 }
 
 #[test]
