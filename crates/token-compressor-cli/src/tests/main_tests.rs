@@ -176,8 +176,8 @@ fn resolve_mode_active_when_on() {
 
 #[test]
 fn resolve_mode_dryrun_when_off() {
-    let mode = resolve_mode(false, "schema", 100, 50);
-    assert_eq!(mode, CompressionMode::DryRun);
+    let modeValue = resolve_mode(false, "schema", 100, 50);
+    assert_eq!(modeValue, CompressionMode::DryRun);
 }
 
 // ---------------------------------------------------------------------------
