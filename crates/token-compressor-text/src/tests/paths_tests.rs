@@ -54,8 +54,8 @@ fn round_trips_with_trailing_newline() {
 #[test]
 fn grep_rows_are_not_path_rows() {
     // Colon-delimited grep output must not be folded as paths.
-    let text = "src/foo.rs:12:let x = 1;\nsrc/bar.rs:8:let y = 2;";
-    assert_eq!(path_heading(text), text);
+    let textValue = "src/foo.rs:12:let x = 1;\nsrc/bar.rs:8:let y = 2;";
+    assert_eq!(path_heading(textValue), textValue);
 }
 
 #[test]
