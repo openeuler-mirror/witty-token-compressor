@@ -417,21 +417,21 @@ fn test_env_stats_independent() {
 
 #[test]
 fn test_save_writes_toml_roundtrip() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("nested/config.toml");
-    let json_path = dir.path().join("config.json");
-    let mut cfg = TokenCompressorConfig::default();
-    cfg.schema.enabled = false;
-    cfg.short_circuit.min_gain_pct = 0;
-    cfg.response.max_len = 2048;
-    cfg.save_to(&toml_path).unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("nested/config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    let mut configVal = TokenCompressorConfig::default();
+    configVal.schema.enabled = false;
+    configVal.short_circuit.min_gain_pct = 0;
+    configVal.response.max_len = 2048;
+    configVal.save_to(&tomlPathVal).unwrap();
 
-    let reloaded = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    assert_eq!(reloaded, cfg);
+    let reloaded = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
+    assert_eq!(reloaded, configVal);
 
-    let text = std::fs::read_to_string(&toml_path).unwrap();
-    assert!(text.contains("[short_circuit]"), "must be sectioned TOML");
-    assert!(!json_path.exists(), "save must never create legacy config.json");
+    let textValue = std::fs::read_to_string(&tomlPathVal).unwrap();
+    assert!(textValue.contains("[short_circuit]"), "must be sectioned TOML");
+    assert!(!jsonPathVal.exists(), "save must never create legacy config.json");
 }
 
 #[test]
