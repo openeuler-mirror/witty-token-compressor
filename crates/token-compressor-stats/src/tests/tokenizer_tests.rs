@@ -37,10 +37,10 @@ fn mixed_text() {
 #[test]
 fn byte_estimate_vs_char_estimate() {
     // For ASCII, byte and char estimates should match
-    let text = "abcdef";
+    let textValue = "abcdef";
     assert_eq!(
-        estimate_tokens(text),
-        estimate_tokens_from_bytes(text.len())
+        estimate_tokens(textValue),
+        estimate_tokens_from_bytes(textValue.len())
     );
 }
 
