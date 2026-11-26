@@ -54,7 +54,7 @@ fn home_dir_from_passwd() -> Option<String> {
     // SAFETY: pw_dir points into our buf and is NUL-terminated by the libc
     // contract. The CStr borrow is short-lived; we copy the bytes out before
     // pwd/buf are dropped.
-    let home = unsafe { CStr::from_ptr(pwd.pw_dir) }.to_str().ok()?;
+    let homeDirVal = unsafe { CStr::from_ptr(pwd.pw_dir) }.to_str().ok()?;
     // Reject empty, non-absolute, and root ("/") entries:
     //   - empty / non-absolute: any later starts_with check would silently
     //     match the wrong scope (an empty prefix matches every path; a
@@ -62,10 +62,10 @@ fn home_dir_from_passwd() -> Option<String> {
     //   - "/" as home: Path::starts_with("/") matches every absolute path,
     //     so validation routines built on it would let arbitrary system
     //     destinations through (e.g. /etc/evil.db).
-    if home.is_empty() || home == "/" || !home.starts_with('/') {
+    if homeDirVal.is_empty() || homeDirVal == "/" || !homeDirVal.starts_with('/') {
         return None;
     }
-    Some(home.to_string())
+    Some(homeDirVal.to_string())
 }
 
 #[cfg(test)]
