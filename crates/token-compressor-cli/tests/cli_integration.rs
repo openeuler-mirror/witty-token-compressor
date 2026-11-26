@@ -239,7 +239,7 @@ fn compress_response_with_session_and_tool_ids() {
 #[test]
 fn compress_toon_from_stdin() {
     let toon_input = r#"{"content":"some content","debug":"remove"}"#;
-    let output = token_compressor_bin()
+    let outputBuf = token_compressor_bin()
         .args(["toon"])
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::piped())
@@ -256,7 +256,7 @@ fn compress_toon_from_stdin() {
         })
         .unwrap();
     // toon may or may not succeed depending on input format
-    let _ = output.status;
+    let _ = outputBuf.status;
 }
 
 #[test]
