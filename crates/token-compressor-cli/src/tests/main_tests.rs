@@ -798,12 +798,12 @@ fn run_command_stats_status() {
 #[test]
 fn run_command_stats_compare() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let result = run_command(Commands::Stats(StatsCommands::Summary {
+    let resultValue = run_command(Commands::Stats(StatsCommands::Summary {
         limit: None,
         json: false,
         compare: Some(vec!["baseline-sess".to_string(), "token-compressor-sess".to_string()]),
     }));
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
