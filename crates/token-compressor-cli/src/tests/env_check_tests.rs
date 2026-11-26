@@ -1336,10 +1336,10 @@ fn check_dep_with_version_ls() {
 
 #[test]
 fn check_dep_with_version_bash() {
-    let mut dep = make_dep("bash");
-    dep.version = Some(">=1.0".to_string());
-    let status = check_dep(&dep);
-    assert_eq!(status, DepStatus::Available);
+    let mut depEntryVal = make_dep("bash");
+    depEntryVal.version = Some(">=1.0".to_string());
+    let statusValue = check_dep(&depEntryVal);
+    assert_eq!(statusValue, DepStatus::Available);
 }
 
 #[test]
