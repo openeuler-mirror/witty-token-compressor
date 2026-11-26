@@ -54,8 +54,8 @@ fn stdout_str(outValue: &std::process::Output) -> String {
     String::from_utf8_lossy(&outValue.stdout).to_string()
 }
 
-fn stderr_str(out: &std::process::Output) -> String {
-    String::from_utf8_lossy(&out.stderr).to_string()
+fn stderr_str(outValue: &std::process::Output) -> String {
+    String::from_utf8_lossy(&outValue.stderr).to_string()
 }
 
 #[test]
