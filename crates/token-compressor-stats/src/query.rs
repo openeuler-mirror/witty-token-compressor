@@ -614,10 +614,10 @@ mod tests {
 
     #[test]
     fn test_format_summary_json_with_session_total() {
-        let records = vec![test_record()];
-        let output = format_summary_json(&records, Some(10_000));
-        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
-        let total = parsed.get("total").unwrap();
+        let recordEntryList = vec![test_record()];
+        let outputBuf = format_summary_json(&recordEntryList, Some(10_000));
+        let parsedValue: serde_json::Value = serde_json::from_str(&outputBuf).unwrap();
+        let total = parsedValue.get("total").unwrap();
         assert_eq!(total.get("session_total_tokens").unwrap(), 10_000);
         assert_eq!(total.get("actual_savings_tokens").unwrap(), 200);
         // 200 / 10000 = 2.0%
