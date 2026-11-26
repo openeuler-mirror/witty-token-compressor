@@ -4,9 +4,9 @@
 
 #[test]
 fn strips_index_lines() {
-    let text = "diff --git a/a b/a\nindex 1a2b3c4..5d6e7f8 100644\n--- a/a\n+++ b/a\n@@ -1 +1 @@\n-x\n+y\n";
+    let textValue = "diff --git a/a b/a\nindex 1a2b3c4..5d6e7f8 100644\n--- a/a\n+++ b/a\n@@ -1 +1 @@\n-x\n+y\n";
     let expect = "diff --git a/a b/a\n--- a/a\n+++ b/a\n@@ -1 +1 @@\n-x\n+y\n";
-    assert_eq!(diff_strip_index(text), expect);
+    assert_eq!(diff_strip_index(textValue), expect);
 }
 
 #[test]
