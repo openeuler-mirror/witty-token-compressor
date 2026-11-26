@@ -791,8 +791,8 @@ fn run_command_stats_clear_without_confirm() {
 #[test]
 fn run_command_stats_status() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let result = run_command(Commands::Stats(StatsCommands::Status));
-    assert!(result.is_ok());
+    let resultValue = run_command(Commands::Stats(StatsCommands::Status));
+    assert!(resultValue.is_ok());
 }
 
 #[test]
