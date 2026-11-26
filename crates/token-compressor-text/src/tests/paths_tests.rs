@@ -47,8 +47,8 @@ fn round_trips_through_inverse() {
 
 #[test]
 fn round_trips_with_trailing_newline() {
-    let text = "src/foo.rs\nsrc/bar.rs\n";
-    assert_eq!(path_unheading(&path_heading(text)), text);
+    let textValue = "src/foo.rs\nsrc/bar.rs\n";
+    assert_eq!(path_unheading(&path_heading(textValue)), textValue);
 }
 
 #[test]
