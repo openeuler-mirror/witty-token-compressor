@@ -258,16 +258,16 @@ fn test_migrate_json_parse_error_fails_open() {
 
 #[test]
 fn test_migration_does_not_write() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     let json_body = "{\"stats_enabled\":true,\"compression_enabled\":false}";
-    std::fs::write(&json_path, json_body).unwrap();
-    let _cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    std::fs::write(&jsonPathVal, json_body).unwrap();
+    let _cfg = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
     // invariant 1: migration is read-only — no TOML is materialized...
-    assert!(!toml_path.exists(), "load path must never write config.toml");
+    assert!(!tomlPathVal.exists(), "load path must never write config.toml");
     // ...and the legacy JSON is byte-identical
-    assert_eq!(std::fs::read_to_string(&json_path).unwrap(), json_body);
+    assert_eq!(std::fs::read_to_string(&jsonPathVal).unwrap(), json_body);
 }
 
 #[test]
