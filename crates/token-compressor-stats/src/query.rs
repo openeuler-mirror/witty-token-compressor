@@ -324,9 +324,9 @@ pub fn format_compare(baseline: &[StatsRecord], token_compressor: &[StatsRecord]
     let base_total: usize = base_by_op.values().sum();
     let tls_total: usize = tls_by_op.values().sum();
 
-    let mut ops: std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
-    ops.extend(base_by_op.keys().copied());
-    ops.extend(tls_by_op.keys().copied());
+    let mut opItemList: std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+    opItemList.extend(base_by_op.keys().copied());
+    opItemList.extend(tls_by_op.keys().copied());
 
     let saved_total = base_total.saturating_sub(tls_total);
     let saved_pct = if base_total > 0 {
@@ -346,7 +346,7 @@ pub fn format_compare(baseline: &[StatsRecord], token_compressor: &[StatsRecord]
     outputBuf.push_str(&"-".repeat(68));
     outputBuf.push('\n');
 
-    for op in ops {
+    for op in opItemList {
         let b = *base_by_op.get(op).unwrap_or(&0);
         let t = *tls_by_op.get(op).unwrap_or(&0);
         let saved = b.saturating_sub(t);
