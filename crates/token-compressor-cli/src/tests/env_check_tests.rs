@@ -959,8 +959,8 @@ fn expand_path_tilde_subdir() {
 
 #[test]
 fn check_config_file_expanded_tilde() {
-    let home = crate::get_home_dir();
-    if home.is_empty() {
+    let homeDirVal = crate::get_home_dir();
+    if homeDirVal.is_empty() {
         return;
     }
     // A file that almost certainly doesn't exist
