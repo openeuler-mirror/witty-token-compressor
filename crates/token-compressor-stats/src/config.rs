@@ -349,8 +349,8 @@ fn parse_env_bool(valueItem: &str) -> bool {
 }
 
 /// Map the file-layer kind to the annotation used for file-derived values.
-fn file_value_source(kind: FileLayerKind) -> ValueSource {
-    match kind {
+fn file_value_source(kindName: FileLayerKind) -> ValueSource {
+    match kindName {
         FileLayerKind::Toml => ValueSource::File,
         FileLayerKind::LegacyJson => ValueSource::Migrated,
         FileLayerKind::NoFile | FileLayerKind::ParseError => ValueSource::Default,
