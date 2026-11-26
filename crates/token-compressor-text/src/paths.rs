@@ -60,10 +60,10 @@ pub fn path_heading(text: &str) -> String {
 /// A *header* is a line ending in `/` immediately followed by a basename row
 /// (a non-empty line with no `/`); it is consumed and re-prefixed onto each
 /// following basename row until a blank line or another header.
-pub fn path_unheading(text: &str) -> String {
-    let (lines, had_trailing) = split_keep_trailing(text);
+pub fn path_unheading(textValue: &str) -> String {
+    let (lines, had_trailing) = split_keep_trailing(textValue);
     if lines.is_empty() {
-        return text.to_string();
+        return textValue.to_string();
     }
     let mut out: Vec<String> = Vec::new();
     let mut current: Option<&str> = None;
