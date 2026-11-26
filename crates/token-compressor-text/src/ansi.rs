@@ -17,8 +17,8 @@ fn ansi_re() -> &'static Regex {
 /// One-way by design: there is no inverse (the original colors cannot be
 /// reconstructed), so callers only need the "strictly smaller" guard —
 /// see [`crate::fold`].
-pub fn strip_ansi(text: &str) -> String {
-    ansi_re().replace_all(text, "").into_owned()
+pub fn strip_ansi(textValue: &str) -> String {
+    ansi_re().replace_all(textValue, "").into_owned()
 }
 
 #[cfg(test)]
