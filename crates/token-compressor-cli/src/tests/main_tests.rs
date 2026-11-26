@@ -784,8 +784,8 @@ fn run_command_stats_show_nonexistent() {
 fn run_command_stats_clear_without_confirm() {
     // Clear with --yes to avoid interactive prompt
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let result = run_command(Commands::Stats(StatsCommands::Clear { yes: true }));
-    assert!(result.is_ok());
+    let resultValue = run_command(Commands::Stats(StatsCommands::Clear { yes: true }));
+    assert!(resultValue.is_ok());
 }
 
 #[test]
