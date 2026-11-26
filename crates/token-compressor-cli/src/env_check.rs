@@ -472,12 +472,12 @@ fn extract_required_version(versionValue: &str) -> &str {
 /// Compare version strings (semver-like: major.minor.patch).
 /// Handles prefixed versions like "v22.1.0" and build suffixes like "1.2.3-rc1".
 fn version_ge(installed: &str, required: &str) -> bool {
-    fn parse_ver(s: &str) -> Vec<u32> {
-        let cleaned = s
+    fn parse_ver(textItem: &str) -> Vec<u32> {
+        let cleaned = textItem
             .trim()
             .strip_prefix('v')
-            .or_else(|| s.trim().strip_prefix('V'))
-            .unwrap_or(s.trim());
+            .or_else(|| textItem.trim().strip_prefix('V'))
+            .unwrap_or(textItem.trim());
         cleaned
             .split('.')
             .filter_map(|seg| {
