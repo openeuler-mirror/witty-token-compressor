@@ -169,15 +169,15 @@ fn test_debug_like_fields_preserved() {
 #[test]
 fn test_deep_nesting_preserved() {
     // No depth truncation: deeply nested structures pass through unchanged.
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
     let deep = json!({
         "l1": { "l2": { "l3": { "l4": { "l5": { "l6": { "l7": { "l8": { "l9": { "l10": "deep value" } } } } } } } } }
     });
 
-    let result = compressor.compress(&deep);
+    let resultValue = compressorObj.compress(&deep);
     assert_eq!(
-        result["l1"]["l2"]["l3"]["l4"]["l5"]["l6"]["l7"]["l8"]["l9"]["l10"],
+        resultValue["l1"]["l2"]["l3"]["l4"]["l5"]["l6"]["l7"]["l8"]["l9"]["l10"],
         json!("deep value")
     );
 }
