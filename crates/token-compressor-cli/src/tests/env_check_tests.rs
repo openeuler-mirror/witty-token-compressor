@@ -799,16 +799,16 @@ fn load_spec_with_aliases() {
 
 #[test]
 fn build_json_result_partial() {
-    let result = build_json_result(
+    let resultValue = build_json_result(
         "Shell",
         &ReadyStatus::Partial,
         &["jq".to_string()],
         &["curl".to_string()],
     );
-    assert_eq!(result["status"], "PARTIAL");
-    assert_eq!(result["fixed"][0], "jq");
-    assert_eq!(result["missing"][0], "curl");
-    assert!(result.get("diagnostic").is_none());
+    assert_eq!(resultValue["status"], "PARTIAL");
+    assert_eq!(resultValue["fixed"][0], "jq");
+    assert_eq!(resultValue["missing"][0], "curl");
+    assert!(resultValue.get("diagnostic").is_none());
 }
 
 #[test]
