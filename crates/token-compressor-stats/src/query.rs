@@ -529,10 +529,10 @@ mod tests {
     #[test]
     fn test_format_summary_json_empty() {
         let records: Vec<StatsRecord> = vec![];
-        let output = format_summary_json(&records, None);
-        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+        let outputBuf = format_summary_json(&records, None);
+        let parsedValue: serde_json::Value = serde_json::from_str(&outputBuf).unwrap();
 
-        let total = parsed.get("total").unwrap();
+        let total = parsedValue.get("total").unwrap();
         assert_eq!(total.get("records").unwrap(), 0);
         assert_eq!(
             total.get("chars_saved_percent").unwrap().as_f64().unwrap(),
@@ -543,8 +543,8 @@ mod tests {
             0.0
         );
 
-        let ops = parsed.get("by_operation").unwrap().as_object().unwrap();
-        assert!(ops.is_empty());
+        let opItemList = parsedValue.get("by_operation").unwrap().as_object().unwrap();
+        assert!(opItemList.is_empty());
     }
 
     #[test]
