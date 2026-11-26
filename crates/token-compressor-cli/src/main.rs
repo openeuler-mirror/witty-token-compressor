@@ -772,8 +772,8 @@ const RENAMED_COMMANDS: [(&str, &str); 3] = [
 /// commands by its old name. The first non-flag argument is the subcommand
 /// name (top-level token-compressor takes no positional args). Pure lookup —
 /// separated from the stderr print so unit tests can exercise it.
-fn renamed_command_notice(args: &[String]) -> Option<(&'static str, &'static str)> {
-    let cmd = args.iter().find(|a| !a.starts_with('-'))?;
+fn renamed_command_notice(argItems: &[String]) -> Option<(&'static str, &'static str)> {
+    let cmd = argItems.iter().find(|a| !a.starts_with('-'))?;
     RENAMED_COMMANDS
         .iter()
         .find(|(old, _)| *old == cmd.as_str())
