@@ -106,9 +106,9 @@ fn test_format_summary_line_with_pid() {
     .with_session_id("session-123")
     .with_source_pid(12345);
 
-    let line = record.format_summary_line();
-    assert!(line.contains("goose"));
-    assert!(line.contains("pid:12345"));
+    let lineValue = record.format_summary_line();
+    assert!(lineValue.contains("goose"));
+    assert!(lineValue.contains("pid:12345"));
 }
 
 #[test]
