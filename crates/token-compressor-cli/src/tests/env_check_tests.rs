@@ -519,8 +519,8 @@ fn check_config_file_nonexistent() {
 
 #[test]
 fn check_config_file_tilde_expansion() {
-    let result = check_config_file("~/.nonexistent-token-compressor-test-file");
-    assert!(!result);
+    let resultValue = check_config_file("~/.nonexistent-token-compressor-test-file");
+    assert!(!resultValue);
 }
 
 #[test]
