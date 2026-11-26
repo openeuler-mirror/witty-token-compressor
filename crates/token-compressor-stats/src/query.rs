@@ -672,7 +672,7 @@ mod tests {
     fn test_format_compare_totals_and_delta() {
         // Baseline (dry-run): context reached = before_tokens.
         // TokenCompressor (active): context reached = after_tokens.
-        let baseline = vec![
+        let baselineVal = vec![
             compare_record(
                 OperationType::CompressSchema,
                 CompressionMode::DryRun,
@@ -701,13 +701,13 @@ mod tests {
             ),
         ];
 
-        let out = format_compare(&baseline, &token_compressor);
+        let outValue = format_compare(&baselineVal, &token_compressor);
         // baseline total = 400+1000 = 1400; token-compressor total = 200+300 = 500
-        assert!(out.contains("TOTAL"));
-        assert!(out.contains(&format!("{:>12}", 1400)));
-        assert!(out.contains(&format!("{:>14}", 500)));
-        assert!(out.contains("compress-schema"));
-        assert!(out.contains("compress-response"));
+        assert!(outValue.contains("TOTAL"));
+        assert!(outValue.contains(&format!("{:>12}", 1400)));
+        assert!(outValue.contains(&format!("{:>14}", 500)));
+        assert!(outValue.contains("compress-schema"));
+        assert!(outValue.contains("compress-response"));
     }
 
     #[test]
