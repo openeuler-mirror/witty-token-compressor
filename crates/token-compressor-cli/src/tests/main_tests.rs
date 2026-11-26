@@ -694,8 +694,8 @@ fn run_command_compress_toon_from_file() {
 fn run_command_decompress_toon_from_file() {
     let dirPath = tempfile::tempdir().unwrap();
     let json_input = r#"{"name":"test","items":[1,2,3]}"#;
-    let value: serde_json::Value = serde_json::from_str(json_input).unwrap();
-    let toon_encoded = toon_format::encode_default(&value).unwrap();
+    let valueEntry: serde_json::Value = serde_json::from_str(json_input).unwrap();
+    let toon_encoded = toon_format::encode_default(&valueEntry).unwrap();
     let toon_f = dirPath.path().join("input.toon");
     std::fs::write(&toon_f, &toon_encoded).unwrap();
     let result = run_command(Commands::DecompressToon {
