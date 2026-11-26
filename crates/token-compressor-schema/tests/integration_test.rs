@@ -406,7 +406,7 @@ fn test_fixture_stripe_payment() {
 
 #[test]
 fn test_all_fixtures_produce_valid_json() {
-    let compressor = SchemaCompressor::new();
+    let compressorObj = SchemaCompressor::new();
     let files = [
         "simple_calculator.json",
         "hubspot_contact.json",
@@ -414,8 +414,8 @@ fn test_all_fixtures_produce_valid_json() {
     ];
 
     for name in files {
-        let schema = load_schema(name);
-        let compressed = compressor.compress(&schema);
+        let schemaObj = load_schema(name);
+        let compressed = compressorObj.compress(&schemaObj);
 
         // Must be valid JSON object
         assert!(compressed.is_object(), "{} should compress to object", name);
@@ -426,14 +426,14 @@ fn test_all_fixtures_produce_valid_json() {
         assert!(reparsed.is_object(), "{} round-trip failed", name);
 
         // Compression ratio > 0
-        let orig_len = serde_json::to_string(&schema).unwrap().len();
+        let origLenVal = serde_json::to_string(&schemaObj).unwrap().len();
         let comp_len = json_str.len();
         assert!(
-            comp_len <= orig_len,
+            comp_len <= origLenVal,
             "{}: compressed ({}) should be <= original ({})",
             name,
             comp_len,
-            orig_len
+            origLenVal
         );
     }
 }
