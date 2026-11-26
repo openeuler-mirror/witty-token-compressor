@@ -1320,9 +1320,9 @@ fn is_trusted_path_symlink_in_different_dir() {
 
 #[test]
 fn check_dep_available_ls() {
-    let dep = make_dep("ls");
-    let status = check_dep(&dep);
-    assert_eq!(status, DepStatus::Available);
+    let depEntryVal = make_dep("ls");
+    let statusValue = check_dep(&depEntryVal);
+    assert_eq!(statusValue, DepStatus::Available);
 }
 
 #[test]
