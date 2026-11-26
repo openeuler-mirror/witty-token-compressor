@@ -1399,8 +1399,8 @@ fn format_dep_status_label_all_variants() {
 
 #[test]
 fn resolve_manager_non_rpm() {
-    let result = resolve_manager("pip");
-    assert_eq!(result, "pip");
+    let resultValue = resolve_manager("pip");
+    assert_eq!(resultValue, "pip");
 }
 
 #[test]
