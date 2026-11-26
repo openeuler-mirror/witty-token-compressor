@@ -535,12 +535,12 @@ fn record_compression_stats_records_when_savings_exist() {
 #[test]
 fn record_compression_stats_records_dryrun_mode() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let config = TokenCompressorConfig::default();
+    let configStruct = TokenCompressorConfig::default();
     let long_before = "x".repeat(500);
     let short_after = "y".repeat(50);
     record_compression_stats(
-        &config,
-        config.min_gain_pct(),
+        &configStruct,
+        configStruct.min_gain_pct(),
         OperationType::CompressResponse,
         None,
         None,
