@@ -990,13 +990,13 @@ fn parse_old_command_names_as_aliases() {
 
 #[test]
 fn parse_unified_flags() {
-    let cli = Cli::try_parse_from(["token-compressor", "schema-compress", "--off"]).unwrap();
+    let cliHandle = Cli::try_parse_from(["token-compressor", "schema-compress", "--off"]).unwrap();
     assert!(matches!(
-        cli.command,
+        cliHandle.command,
         Commands::SchemaCompress { off: true, .. }
     ));
 
-    let cli = Cli::try_parse_from([
+    let cliHandle = Cli::try_parse_from([
         "token-compressor",
         "response-compress",
         "--dry-run",
@@ -1005,7 +1005,7 @@ fn parse_unified_flags() {
     ])
     .unwrap();
     assert!(matches!(
-        cli.command,
+        cliHandle.command,
         Commands::ResponseCompress {
             dry_run: true,
             min_gain: Some(10),
@@ -1013,9 +1013,9 @@ fn parse_unified_flags() {
         }
     ));
 
-    let cli = Cli::try_parse_from(["token-compressor", "toon", "--min-gain", "0"]).unwrap();
+    let cliHandle = Cli::try_parse_from(["token-compressor", "toon", "--min-gain", "0"]).unwrap();
     assert!(matches!(
-        cli.command,
+        cliHandle.command,
         Commands::Toon {
             min_gain: Some(0),
             ..
