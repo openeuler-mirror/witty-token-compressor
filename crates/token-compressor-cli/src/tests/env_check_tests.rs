@@ -1176,9 +1176,9 @@ fn run_missing_tool_text() {
 
 #[test]
 fn run_missing_tool_json_output() {
-    let dir = tempfile::tempdir().unwrap();
-    let spec_path = write_test_spec(dir.path());
-    let _guard = EnvGuard::set_spec(spec_path.to_str().unwrap());
+    let dirPath = tempfile::tempdir().unwrap();
+    let specPathVal = write_test_spec(dirPath.path());
+    let _guard = EnvGuard::set_spec(specPathVal.to_str().unwrap());
     assert!(run(Some("MissingTool"), false, false, false, true).is_ok());
 }
 
