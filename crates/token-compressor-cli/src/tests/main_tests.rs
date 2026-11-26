@@ -1113,11 +1113,11 @@ fn run_command_response_compress_dry_run() {
 fn run_command_toon_min_gain_rejects_invalid() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("t.json");
-    std::fs::write(&f, r#"{"a":1}"#).unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("t.json");
+    std::fs::write(&fnItem, r#"{"a":1}"#).unwrap();
     let result = run_command(Commands::Toon {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: None,
         tool_use_id: None,
