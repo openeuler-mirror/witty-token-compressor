@@ -345,8 +345,8 @@ fn builder_with_drop_titles_false_preserves() {
 
 #[test]
 fn compress_direct_schema_no_function_wrapper() {
-    let c = SchemaCompressor::new();
-    let schema = json!({
+    let currItem = SchemaCompressor::new();
+    let schemaObj = json!({
         "type": "object",
         "title": "TopLevel",
         "description": "removed",
@@ -354,10 +354,10 @@ fn compress_direct_schema_no_function_wrapper() {
             "name": {"type": "string", "title": "FieldTitle"}
         }
     });
-    let result = c.compress(&schema);
-    assert!(result.get("title").is_none());
-    assert!(result.get("description").is_none());
-    assert!(result["properties"]["name"].get("title").is_none());
+    let resultValue = currItem.compress(&schemaObj);
+    assert!(resultValue.get("title").is_none());
+    assert!(resultValue.get("description").is_none());
+    assert!(resultValue["properties"]["name"].get("title").is_none());
 }
 
 #[test]
