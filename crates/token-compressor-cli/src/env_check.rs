@@ -208,8 +208,8 @@ struct ToolReadyResult {
 /// Normalize a JSON value (string or object) into a DepEntry.
 /// String "jq" → DepEntry { binary: "jq", package: "jq", manager: "rpm" }
 /// Object {binary, version, package, manager, ...} → DepEntry
-fn normalize_dep(value: &Value) -> DepEntry {
-    match value {
+fn normalize_dep(valueEntry: &Value) -> DepEntry {
+    match valueEntry {
         Value::String(s) => {
             // Handle version constraints: "rtk>=0.35"
             if let Some(idx) = s.find(">=") {
