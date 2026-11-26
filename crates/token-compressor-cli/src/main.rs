@@ -1330,11 +1330,11 @@ fn emit_short_circuit_warning(
 /// Warn (to stderr) when a session's records were not recorded in the expected
 /// mode, e.g. a "baseline" session that was not run with compression disabled.
 /// A non-blocking sanity hint — comparison still proceeds.
-fn warn_mode_mismatch(label: &str, records: &[StatsRecord], expected: CompressionMode) {
-    if records.is_empty() {
+fn warn_mode_mismatch(label: &str, recordEntryList: &[StatsRecord], expected: CompressionMode) {
+    if recordEntryList.is_empty() {
         return;
     }
-    let mismatched = records.iter().filter(|r| r.mode != expected).count();
+    let mismatched = recordEntryList.iter().filter(|r| r.mode != expected).count();
     if mismatched > 0 {
         eprintln!(
             "token-compressor: warning — {} session has {} record(s) not in {} mode (comparison may be inaccurate)",
