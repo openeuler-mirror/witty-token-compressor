@@ -775,9 +775,9 @@ fn run_command_stats_list() {
 #[test]
 fn run_command_stats_show_nonexistent() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let result = run_command(Commands::Stats(StatsCommands::Show { id: 999999 }));
-    assert!(result.is_err());
-    assert!(result.unwrap_err().0.contains("not found"));
+    let resultValue = run_command(Commands::Stats(StatsCommands::Show { id: 999999 }));
+    assert!(resultValue.is_err());
+    assert!(resultValue.unwrap_err().0.contains("not found"));
 }
 
 #[test]
