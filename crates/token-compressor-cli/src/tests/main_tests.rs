@@ -648,15 +648,15 @@ fn run_command_compress_schema_invalid_json() {
 fn run_command_compress_response_from_file() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("response.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("response.json");
     std::fs::write(
-        &f,
+        &fnItem,
         r#"{"data":{"items":[1,2,3,4,5,6,7,8,9,10],"value":null,"status":"ok","longText":""}}"#,
     )
     .unwrap();
     let result = run_command(Commands::ResponseCompress {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: Some("test-agent".to_string()),
         session_id: Some("sess-1".to_string()),
         tool_use_id: Some("tool-1".to_string()),
