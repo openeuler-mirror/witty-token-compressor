@@ -561,9 +561,9 @@ fn get_db_path_returns_valid_path() {
 #[test]
 fn open_recorder_exercises_path() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let result = open_recorder();
+    let resultValue = open_recorder();
     // With TempDbGuard the stats DB path points to a writable temp dir.
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
