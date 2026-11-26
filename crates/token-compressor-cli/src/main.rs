@@ -1219,12 +1219,12 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
 /// compression. `section` names the gating config section for the stderr
 /// notice (e.g. "schema" / "response" / "toon").
 fn resolve_mode(
-    compression_on: bool,
+    compressionOnVal: bool,
     section: &str,
     before_tokens: usize,
     afterTokensVal: usize,
 ) -> CompressionMode {
-    if compression_on {
+    if compressionOnVal {
         CompressionMode::Active
     } else {
         eprintln!(
