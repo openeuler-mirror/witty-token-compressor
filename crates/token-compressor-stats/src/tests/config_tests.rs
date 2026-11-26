@@ -158,17 +158,17 @@ fn test_toml_unknown_fields_ignored() {
 
 #[test]
 fn test_toml_parse_error_fails_open() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&toml_path, "not toml [[[").unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&tomlPathVal, "not toml [[[").unwrap();
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
     // fail-open: built-in defaults
-    assert_eq!(cfg, TokenCompressorConfig::default());
+    assert_eq!(configVal, TokenCompressorConfig::default());
     // and the broken TOML does NOT fall back to a legacy JSON file
-    std::fs::write(&json_path, "{\"stats_enabled\":false}").unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    assert!(cfg.is_stats_enabled(), "toml parse error must not fall back to json");
+    std::fs::write(&jsonPathVal, "{\"stats_enabled\":false}").unwrap();
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
+    assert!(configVal.is_stats_enabled(), "toml parse error must not fall back to json");
 }
 
 #[test]
