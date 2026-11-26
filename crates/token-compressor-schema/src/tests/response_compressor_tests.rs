@@ -151,7 +151,7 @@ fn test_long_array_preserved() {
 #[test]
 fn test_debug_like_fields_preserved() {
     // No field blacklist: named fields are semantic content and are kept.
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
     let obj = json!({
         "data": "important",
@@ -160,10 +160,10 @@ fn test_debug_like_fields_preserved() {
         "logs": "kept"
     });
 
-    let result = compressor.compress(&obj);
-    let obj_result = result.as_object().unwrap();
+    let resultValue = compressorObj.compress(&obj);
+    let objResultVal = resultValue.as_object().unwrap();
 
-    assert_eq!(obj_result.len(), 4);
+    assert_eq!(objResultVal.len(), 4);
 }
 
 #[test]
