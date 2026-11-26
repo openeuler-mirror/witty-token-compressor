@@ -174,12 +174,12 @@ fn version_ge_patch_comparison() {
 
 #[test]
 fn build_json_result_ready() {
-    let result = build_json_result("Shell", &ReadyStatus::Ready, &[], &[]);
-    assert_eq!(result["tool"], "Shell");
-    assert_eq!(result["status"], "READY");
-    assert!(result.get("fixed").is_none());
-    assert!(result.get("missing").is_none());
-    assert!(result.get("diagnostic").is_none());
+    let resultValue = build_json_result("Shell", &ReadyStatus::Ready, &[], &[]);
+    assert_eq!(resultValue["tool"], "Shell");
+    assert_eq!(resultValue["status"], "READY");
+    assert!(resultValue.get("fixed").is_none());
+    assert!(resultValue.get("missing").is_none());
+    assert!(resultValue.get("diagnostic").is_none());
 }
 
 #[test]
