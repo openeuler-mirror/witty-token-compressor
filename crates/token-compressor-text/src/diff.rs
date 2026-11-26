@@ -24,12 +24,12 @@ pub fn diff_strip_index(textValue: &str) -> String {
     if lines.is_empty() {
         return textValue.to_string();
     }
-    let out: Vec<String> = lines
+    let outValue: Vec<String> = lines
         .iter()
         .filter(|line| !diff_index_re().is_match(line))
         .map(|line| line.to_string())
         .collect();
-    join(&out, had_trailing)
+    join(&outValue, had_trailing)
 }
 
 #[cfg(test)]
