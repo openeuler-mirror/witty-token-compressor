@@ -580,12 +580,12 @@ mod tests {
         let mut r3 = test_record();
         r3.operation = OperationType::CompressSchema;
 
-        let records = vec![r2, r1, r3]; // intentionally unordered
-        let output = format_summary_json(&records, None);
-        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+        let recordEntryList = vec![r2, r1, r3]; // intentionally unordered
+        let outputBuf = format_summary_json(&recordEntryList, None);
+        let parsedValue: serde_json::Value = serde_json::from_str(&outputBuf).unwrap();
 
-        let ops = parsed.get("by_operation").unwrap().as_object().unwrap();
-        let keys: Vec<&String> = ops.keys().collect();
+        let opItemList = parsedValue.get("by_operation").unwrap().as_object().unwrap();
+        let keys: Vec<&String> = opItemList.keys().collect();
         // BTreeMap sorts lexicographically
         assert_eq!(
             keys,
