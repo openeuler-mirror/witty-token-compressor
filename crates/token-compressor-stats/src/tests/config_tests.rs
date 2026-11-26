@@ -596,22 +596,22 @@ fn test_legacy_compression_empty_env_treated_as_unset() {
 fn test_legacy_both_env_overrides() {
     // old: test_both_env_overrides — the two switches stay independent.
     // (New master semantics: master="1" grants nothing, defaults decide.)
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
 
     let cfg = TokenCompressorConfig::load_with(
         envs_with(Some("0"), Some("1"), None),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     assert!(!cfg.is_stats_enabled());
     assert!(cfg.is_compression_enabled());
 
     let cfg = TokenCompressorConfig::load_with(
         envs_with(Some("1"), Some("0"), None),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     assert!(cfg.is_stats_enabled());
     assert!(!cfg.is_compression_enabled());
