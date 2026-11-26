@@ -1418,7 +1418,7 @@ fn extract_required_version_variations() {
 
 #[test]
 fn normalize_dep_with_fallback() {
-    let dep = normalize_dep(&serde_json::json!({
+    let depEntryVal = normalize_dep(&serde_json::json!({
         "binary": "rtk",
         "package": "rtk",
         "manager": "pip",
@@ -1427,8 +1427,8 @@ fn normalize_dep_with_fallback() {
             "not_an_object"
         ]
     }));
-    assert_eq!(dep.binary, "rtk");
-    assert_eq!(dep.manager, "pip");
-    assert_eq!(dep.fallback.len(), 1);
-    assert_eq!(dep.fallback[0].binary.as_deref(), Some("rtk-fallback"));
+    assert_eq!(depEntryVal.binary, "rtk");
+    assert_eq!(depEntryVal.manager, "pip");
+    assert_eq!(depEntryVal.fallback.len(), 1);
+    assert_eq!(depEntryVal.fallback[0].binary.as_deref(), Some("rtk-fallback"));
 }
