@@ -607,9 +607,9 @@ mod tests {
 
     #[test]
     fn test_format_summary_without_session_total() {
-        let records = vec![test_record()];
-        let output = format_summary(&records, Some("Test Summary"), None);
-        assert!(!output.contains("Overall Savings vs Total Consumption"));
+        let recordEntryList = vec![test_record()];
+        let outputBuf = format_summary(&recordEntryList, Some("Test Summary"), None);
+        assert!(!outputBuf.contains("Overall Savings vs Total Consumption"));
     }
 
     #[test]
