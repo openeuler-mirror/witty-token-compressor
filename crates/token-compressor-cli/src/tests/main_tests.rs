@@ -871,11 +871,11 @@ fn run_command_compress_response_file_not_found() {
 fn run_command_compress_response_no_agent_id() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("resp.json");
-    std::fs::write(&f, r#"{"data":"test","value":null}"#).unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("resp.json");
+    std::fs::write(&fnItem, r#"{"data":"test","value":null}"#).unwrap();
     let result = run_command(Commands::ResponseCompress {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: None,
         tool_use_id: None,
