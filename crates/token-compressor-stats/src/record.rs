@@ -200,8 +200,8 @@ impl StatsRecord {
     }
 
     /// Set text content after compression
-    pub fn with_after_text(mut self, text: String) -> Self {
-        self.after_text = Some(text);
+    pub fn with_after_text(mut self, textValue: String) -> Self {
+        self.after_text = Some(textValue);
         self
     }
 
