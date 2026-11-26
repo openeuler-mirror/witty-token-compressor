@@ -529,7 +529,7 @@ fn run_config_set(key: &str, value: &str) -> Result<(), (String, i32)> {
         // Strict-parse first (zero side effects on a typo), then go through
         // the shared bool write path — the same one `stats enable|disable`
         // uses, so the two entry points can never drift.
-        let parsed = parse_bool_strict(value).ok_or_else(|| {
+        let parsedValue = parse_bool_strict(value).ok_or_else(|| {
             (
                 format!(
                     "invalid bool value: '{}' (expected true/false/1/0/yes/no)",
@@ -538,7 +538,7 @@ fn run_config_set(key: &str, value: &str) -> Result<(), (String, i32)> {
                 2,
             )
         })?;
-        set_config_bool_key(key, parsed)?;
+        set_config_bool_key(key, parsedValue)?;
     } else {
         // Int/Str/ReadOnlyArray: load the FILE-only baseline (never persist
         // env-derived values), validate in memory, then save.
