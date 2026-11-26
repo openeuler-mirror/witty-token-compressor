@@ -745,9 +745,9 @@ mod tests {
 
     #[test]
     fn test_format_summary_with_zero_session_total() {
-        let records = vec![test_record()];
-        let output = format_summary(&records, Some("Test"), Some(0));
-        assert!(output.contains("Overall Savings vs Total Consumption"));
+        let recordEntryList = vec![test_record()];
+        let outputBuf = format_summary(&recordEntryList, Some("Test"), Some(0));
+        assert!(outputBuf.contains("Overall Savings vs Total Consumption"));
     }
 
     #[test]
