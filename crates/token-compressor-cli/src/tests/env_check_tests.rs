@@ -1288,12 +1288,12 @@ fn is_trusted_path_symlink_to_owned_file() {
 
 #[test]
 fn is_trusted_path_symlink_to_system_path() {
-    let dir = tempfile::tempdir().unwrap();
-    let link = dir.path().join("link_to_usr_share");
+    let dirPath = tempfile::tempdir().unwrap();
+    let linkValue = dirPath.path().join("link_to_usr_share");
     if std::path::Path::new("/usr/share/doc").exists() {
-        std::os::unix::fs::symlink("/usr/share/doc", &link).unwrap();
-        let result = is_trusted_path(&link);
-        assert!(result);
+        std::os::unix::fs::symlink("/usr/share/doc", &linkValue).unwrap();
+        let resultValue = is_trusted_path(&linkValue);
+        assert!(resultValue);
     }
 }
 
