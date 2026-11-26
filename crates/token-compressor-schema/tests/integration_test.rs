@@ -440,7 +440,7 @@ fn test_all_fixtures_produce_valid_json() {
 
 #[test]
 fn test_fixture_compression_ratio_benchmark() {
-    let compressor = SchemaCompressor::new();
+    let compressorObj = SchemaCompressor::new();
     let files = [
         "simple_calculator.json",
         "hubspot_contact.json",
@@ -451,11 +451,11 @@ fn test_fixture_compression_ratio_benchmark() {
     let mut total_comp = 0usize;
 
     for name in files {
-        let schema = load_schema(name);
-        let compressed = compressor.compress(&schema);
+        let schemaObj = load_schema(name);
+        let compressedText = compressorObj.compress(&schemaObj);
 
-        let orig = serde_json::to_string(&schema).unwrap().len();
-        let comp = serde_json::to_string(&compressed).unwrap().len();
+        let orig = serde_json::to_string(&schemaObj).unwrap().len();
+        let comp = serde_json::to_string(&compressedText).unwrap().len();
 
         let saved = (1.0 - comp as f64 / orig as f64) * 100.0;
         println!(
