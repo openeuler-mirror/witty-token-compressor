@@ -372,8 +372,8 @@ pub fn format_compare(baseline: &[StatsRecord], token_compressor: &[StatsRecord]
 }
 
 /// Format the comparison as machine-readable JSON.
-pub fn format_compare_json(baseline: &[StatsRecord], token_compressor: &[StatsRecord]) -> String {
-    let base_by_op = tokens_by_op(baseline, true);
+pub fn format_compare_json(baselineVal: &[StatsRecord], token_compressor: &[StatsRecord]) -> String {
+    let base_by_op = tokens_by_op(baselineVal, true);
     let tls_by_op = tokens_by_op(token_compressor, false);
 
     let base_total: usize = base_by_op.values().sum();
