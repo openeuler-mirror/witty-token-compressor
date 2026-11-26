@@ -1367,9 +1367,9 @@ fn run_versioned_tool_all() {
 
 #[test]
 fn run_versioned_tool_json() {
-    let dir = tempfile::tempdir().unwrap();
-    let spec_path = write_versioned_spec(dir.path());
-    let _guard = EnvGuard::set_spec(spec_path.to_str().unwrap());
+    let dirPath = tempfile::tempdir().unwrap();
+    let specPathVal = write_versioned_spec(dirPath.path());
+    let _guard = EnvGuard::set_spec(specPathVal.to_str().unwrap());
     let result = run(None, true, false, false, true);
     assert!(result.is_ok());
 }
