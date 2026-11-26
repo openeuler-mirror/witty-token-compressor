@@ -31,8 +31,8 @@ fn runs_fold_inverts_exactly() {
 #[test]
 fn runs_fold_with_pre_existing_marker_is_stable() {
     // Input that already carries a marker must come back unchanged.
-    let text = "x\n... (repeated 3 times)";
-    assert_eq!(fold(text, FoldAlgorithm::Runs), text);
+    let textValue = "x\n... (repeated 3 times)";
+    assert_eq!(fold(textValue, FoldAlgorithm::Runs), textValue);
 }
 
 #[test]
