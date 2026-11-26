@@ -296,16 +296,16 @@ fn test_response_null_removal() {
 
 #[test]
 fn test_response_drop_empty_values() {
-    let compressor = ResponseCompressor::new();
-    let response = json!({
+    let compressorObj = ResponseCompressor::new();
+    let responseValue = json!({
         "data": "important",
         "empty_str": "",
         "empty_arr": [],
         "null_val": null
     });
 
-    let result = compressor.compress(&response);
-    let obj = result.as_object().unwrap();
+    let resultValue = compressorObj.compress(&responseValue);
+    let obj = resultValue.as_object().unwrap();
     assert!(obj.contains_key("data"));
     assert!(!obj.contains_key("empty_str"));
     assert!(!obj.contains_key("empty_arr"));
