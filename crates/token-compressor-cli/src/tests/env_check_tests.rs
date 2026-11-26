@@ -226,12 +226,12 @@ fn format_status_all() {
 fn format_dep_status_all() {
     assert_eq!(format_dep_status(&DepStatus::Available), "✓");
     assert_eq!(format_dep_status(&DepStatus::Missing), "missing");
-    let low = format_dep_status(&DepStatus::VersionLow {
+    let lowValue = format_dep_status(&DepStatus::VersionLow {
         installed: "0.34".to_string(),
         required: "0.35".to_string(),
     });
-    assert!(low.contains("0.34"));
-    assert!(low.contains("0.35"));
+    assert!(lowValue.contains("0.34"));
+    assert!(lowValue.contains("0.35"));
 }
 
 #[test]
