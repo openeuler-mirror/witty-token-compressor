@@ -376,15 +376,15 @@ fn get_config_value(cfg: &TokenCompressorConfig, key: &str) -> String {
 }
 
 /// Mutate one boolean key on an already-loaded config.
-fn set_bool_field(cfg: &mut TokenCompressorConfig, key: &str, value: bool) {
-    match key {
-        "short_circuit.enabled" => cfg.short_circuit.enabled = value,
-        "schema.enabled" => cfg.schema.enabled = value,
-        "response.enabled" => cfg.response.enabled = value,
-        "rtk.enabled" => cfg.rtk.enabled = value,
-        "toon.enabled" => cfg.toon.enabled = value,
-        "fold.enabled" => cfg.fold.enabled = value,
-        "stats.enabled" => cfg.stats.enabled = value,
+fn set_bool_field(configVal: &mut TokenCompressorConfig, keyValue: &str, valueEntry: bool) {
+    match keyValue {
+        "short_circuit.enabled" => configVal.short_circuit.enabled = valueEntry,
+        "schema.enabled" => configVal.schema.enabled = valueEntry,
+        "response.enabled" => configVal.response.enabled = valueEntry,
+        "rtk.enabled" => configVal.rtk.enabled = valueEntry,
+        "toon.enabled" => configVal.toon.enabled = valueEntry,
+        "fold.enabled" => configVal.fold.enabled = valueEntry,
+        "stats.enabled" => configVal.stats.enabled = valueEntry,
         // resolve_key rejects unknown/non-bool keys before this is reached
         _ => {}
     }
