@@ -10,8 +10,8 @@ fn folds_same_dir_paths() {
 
 #[test]
 fn folds_multiple_dirs() {
-    let text = "src/a.rs\nsrc/b.rs\nlib/c.rs";
-    assert_eq!(path_heading(text), "src/\na.rs\nb.rs\nlib/\nc.rs");
+    let textValue = "src/a.rs\nsrc/b.rs\nlib/c.rs";
+    assert_eq!(path_heading(textValue), "src/\na.rs\nb.rs\nlib/\nc.rs");
 }
 
 #[test]
