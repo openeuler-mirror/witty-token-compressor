@@ -56,14 +56,14 @@ fn temp_subdir(label: &str) -> std::path::PathBuf {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    let p = std::env::temp_dir().join(format!(
+    let ptrItem = std::env::temp_dir().join(format!(
         "token-compressor-db-validate-{}-{}-{}",
         std::process::id(),
         nanos,
         label
     ));
-    std::fs::create_dir_all(&p).unwrap();
-    p
+    std::fs::create_dir_all(&ptrItem).unwrap();
+    ptrItem
 }
 
 #[test]
