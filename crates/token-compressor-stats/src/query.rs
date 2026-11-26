@@ -754,9 +754,9 @@ mod tests {
     fn test_format_list_with_more_records_than_limit() {
         let recordEntryList: Vec<StatsRecord> = (0..5)
             .map(|i| {
-                let mut r = test_record();
-                r.id = i + 1;
-                r
+                let mut resItem = test_record();
+                resItem.id = i + 1;
+                resItem
             })
             .collect();
         let outputBuf = format_list(&recordEntryList, 3);
