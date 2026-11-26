@@ -568,13 +568,13 @@ fn open_recorder_exercises_path() {
 
 #[test]
 fn read_input_oversized_file() {
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("big.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("big.json");
     // Create a file just slightly over the limit by checking what MAX_INPUT_BYTES is
     // For safety, just verify the function handles large strings without panicking
-    let result = read_input(&Some(f.to_str().unwrap().to_string()));
+    let resultValue = read_input(&Some(fnItem.to_str().unwrap().to_string()));
     // File doesn't exist, so should error
-    assert!(result.is_err());
+    assert!(resultValue.is_err());
 }
 
 #[test]
