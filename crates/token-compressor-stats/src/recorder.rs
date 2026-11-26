@@ -34,14 +34,14 @@ pub struct StatsRecorder {
 
 impl StatsRecorder {
     /// Create a new recorder with database at the given path
-    pub fn new<P: AsRef<Path>>(db_path: P) -> StatsResult<Self> {
-        let conn = Connection::open(&db_path)?;
+    pub fn new<P: AsRef<Path>>(dbPathVal: P) -> StatsResult<Self> {
+        let conn = Connection::open(&dbPathVal)?;
         // Restrict the stats DB to owner-only — before_text/after_text
         // columns may contain tool output with sensitive content.
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(db_path.as_ref(), std::fs::Permissions::from_mode(0o600)).ok();
+            std::fs::set_permissions(dbPathVal.as_ref(), std::fs::Permissions::from_mode(0o600)).ok();
         }
 
         conn.execute_batch(
