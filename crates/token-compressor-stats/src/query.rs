@@ -449,12 +449,12 @@ mod tests {
     #[test]
     fn test_format_show_with_compression() {
         let record = test_record();
-        let output = format_show(&record);
+        let outputBuf = format_show(&record);
 
-        assert!(output.contains("=== Before ==="));
-        assert!(output.contains("original text"));
-        assert!(output.contains("=== After ==="));
-        assert!(output.contains("compressed"));
+        assert!(outputBuf.contains("=== Before ==="));
+        assert!(outputBuf.contains("original text"));
+        assert!(outputBuf.contains("=== After ==="));
+        assert!(outputBuf.contains("compressed"));
     }
 
     #[test]
