@@ -353,9 +353,9 @@ fn test_fixture_simple_calculator() {
 
 #[test]
 fn test_fixture_hubspot_contact() {
-    let schema = load_schema("hubspot_contact.json");
-    let compressor = SchemaCompressor::new();
-    let compressed = compressor.compress(&schema);
+    let schemaObj = load_schema("hubspot_contact.json");
+    let compressorObj = SchemaCompressor::new();
+    let compressed = compressorObj.compress(&schemaObj);
 
     assert!(compressed.is_object());
 
@@ -368,7 +368,7 @@ fn test_fixture_hubspot_contact() {
     assert_eq!(compressed["function"]["name"], "create_or_update_contact");
 
     // Compression occurred
-    let orig_len = serde_json::to_string(&schema).unwrap().len();
+    let orig_len = serde_json::to_string(&schemaObj).unwrap().len();
     let comp_len = serde_json::to_string(&compressed).unwrap().len();
     assert!(
         comp_len < orig_len,
