@@ -911,7 +911,7 @@ fn run_command_compress_toon_tiny_input() {
     let dirPath = tempfile::tempdir().unwrap();
     let fnItem = dirPath.path().join("tiny.json");
     std::fs::write(&fnItem, r#""x""#).unwrap();
-    let result = run_command(Commands::Toon {
+    let resultValue = run_command(Commands::Toon {
         file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: None,
@@ -921,7 +921,7 @@ fn run_command_compress_toon_tiny_input() {
         min_gain: None,
     });
     // A tiny JSON string compresses successfully.
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
