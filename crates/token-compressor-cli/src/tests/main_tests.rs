@@ -1025,25 +1025,25 @@ fn parse_unified_flags() {
 
 #[test]
 fn renamed_command_notice_detects_old_names() {
-    let s = |x: &str| x.to_string();
+    let textItem = |x: &str| x.to_string();
     assert_eq!(
-        renamed_command_notice(&[s("compress-schema")]),
+        renamed_command_notice(&[textItem("compress-schema")]),
         Some(("compress-schema", "schema-compress"))
     );
     assert_eq!(
-        renamed_command_notice(&[s("compress-response"), s("--file")]),
+        renamed_command_notice(&[textItem("compress-response"), textItem("--file")]),
         Some(("compress-response", "response-compress"))
     );
     assert_eq!(
-        renamed_command_notice(&[s("compress-toon")]),
+        renamed_command_notice(&[textItem("compress-toon")]),
         Some(("compress-toon", "toon"))
     );
     // New names and unrelated subcommands produce no notice.
-    assert_eq!(renamed_command_notice(&[s("schema-compress")]), None);
-    assert_eq!(renamed_command_notice(&[s("toon")]), None);
-    assert_eq!(renamed_command_notice(&[s("stats"), s("list")]), None);
+    assert_eq!(renamed_command_notice(&[textItem("schema-compress")]), None);
+    assert_eq!(renamed_command_notice(&[textItem("toon")]), None);
+    assert_eq!(renamed_command_notice(&[textItem("stats"), textItem("list")]), None);
     // Leading flags never mask the subcommand slot lookup.
-    assert_eq!(renamed_command_notice(&[s("--version")]), None);
+    assert_eq!(renamed_command_notice(&[textItem("--version")]), None);
     assert_eq!(renamed_command_notice(&[]), None);
 }
 
