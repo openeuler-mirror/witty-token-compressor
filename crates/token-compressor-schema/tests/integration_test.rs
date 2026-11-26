@@ -395,12 +395,12 @@ fn test_fixture_stripe_payment() {
     assert_eq!(compressed["function"]["name"], "create_payment_intent");
 
     let orig_len = serde_json::to_string(&schemaObj).unwrap().len();
-    let comp_len = serde_json::to_string(&compressed).unwrap().len();
+    let compLenVal = serde_json::to_string(&compressed).unwrap().len();
     assert!(
-        comp_len < orig_len,
+        compLenVal < orig_len,
         "Should compress: original={}, compressed={}",
         orig_len,
-        comp_len
+        compLenVal
     );
 }
 
