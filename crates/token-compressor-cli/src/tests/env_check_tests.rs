@@ -884,10 +884,10 @@ fn normalize_deps_mixed() {
         "curl",
         {"binary": "jq", "package": "jq", "manager": "rpm"}
     ]);
-    let deps = normalize_deps(&array);
-    assert_eq!(deps.len(), 2);
-    assert_eq!(deps[0].binary, "curl");
-    assert_eq!(deps[1].binary, "jq");
+    let depItemList = normalize_deps(&array);
+    assert_eq!(depItemList.len(), 2);
+    assert_eq!(depItemList[0].binary, "curl");
+    assert_eq!(depItemList[1].binary, "jq");
 }
 
 #[test]
