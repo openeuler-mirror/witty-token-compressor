@@ -481,15 +481,15 @@ impl TokenCompressorConfig {
     pub fn load_with_sources(
         envs: EnvOverrides,
         toml_path: Option<&Path>,
-        json_path: Option<&Path>,
+        jsonPathVal: Option<&Path>,
     ) -> (Self, ConfigSources) {
         let envs = envs.normalized();
         let default_toml = Self::toml_path();
         let default_json = Self::legacy_json_path();
         let toml_path = toml_path.unwrap_or(&default_toml);
-        let json_path = json_path.unwrap_or(&default_json);
+        let jsonPathVal = jsonPathVal.unwrap_or(&default_json);
 
-        let (mut cfg, file_kind) = Self::load_file_layer(toml_path, json_path);
+        let (mut cfg, file_kind) = Self::load_file_layer(toml_path, jsonPathVal);
         let file_src = file_value_source(file_kind);
 
         let (schema_on, schema_src) = resolve_section_enabled(
