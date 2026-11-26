@@ -470,12 +470,12 @@ fn test_is_compression_enabled_conjunction() {
 
 #[test]
 fn test_min_gain_pct_gated_by_short_circuit_enabled() {
-    let mut cfg = TokenCompressorConfig::default();
-    assert_eq!(cfg.min_gain_pct(), Some(5));
-    cfg.short_circuit.enabled = false;
+    let mut configVal = TokenCompressorConfig::default();
+    assert_eq!(configVal.min_gain_pct(), Some(5));
+    configVal.short_circuit.enabled = false;
     // field value stays 5, but the accessor returns None → never short-circuit
-    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
-    assert_eq!(cfg.min_gain_pct(), None);
+    assert_eq!(configVal.short_circuit.min_gain_pct, 5);
+    assert_eq!(configVal.min_gain_pct(), None);
 }
 
 // ---------------------------------------------------------------------------
