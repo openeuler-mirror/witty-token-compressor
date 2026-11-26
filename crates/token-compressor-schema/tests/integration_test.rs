@@ -158,8 +158,8 @@ fn test_description_removal() {
 
 #[test]
 fn test_titles_removed() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "test",
             "title": "Should Go",
@@ -176,12 +176,12 @@ fn test_titles_removed() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
 
-    assert!(result["function"].get("title").is_none());
-    assert!(result["function"]["parameters"].get("title").is_none());
+    assert!(resultValue["function"].get("title").is_none());
+    assert!(resultValue["function"]["parameters"].get("title").is_none());
     assert!(
-        result["function"]["parameters"]["properties"]["x"]
+        resultValue["function"]["parameters"]["properties"]["x"]
             .get("title")
             .is_none()
     );
