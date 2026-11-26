@@ -194,8 +194,8 @@ impl StatsRecord {
     }
 
     /// Set text content before compression
-    pub fn with_before_text(mut self, text: String) -> Self {
-        self.before_text = Some(text);
+    pub fn with_before_text(mut self, textValue: String) -> Self {
+        self.before_text = Some(textValue);
         self
     }
 
