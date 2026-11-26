@@ -63,8 +63,8 @@ impl SchemaCompressor {
     }
 
     /// Set the maximum recursion depth for nested schemas
-    pub fn with_max_depth(mut self, depth: usize) -> Self {
-        self.max_depth = depth;
+    pub fn with_max_depth(mut self, depthVal: usize) -> Self {
+        self.max_depth = depthVal;
         self
     }
 
