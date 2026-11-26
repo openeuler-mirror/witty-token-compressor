@@ -232,18 +232,18 @@ fn test_migrate_stats_disabled() {
 
 #[test]
 fn test_migrate_both_true() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     std::fs::write(
-        &json_path,
+        &jsonPathVal,
         "{\"stats_enabled\":true,\"compression_enabled\":true}",
     )
     .unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
     let mut expected = TokenCompressorConfig::default();
     expected.short_circuit.min_gain_pct = 0;
-    assert_eq!(cfg, expected, "all-true migration equals default except min_gain_pct=0");
+    assert_eq!(configVal, expected, "all-true migration equals default except min_gain_pct=0");
 }
 
 #[test]
