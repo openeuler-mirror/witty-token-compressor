@@ -548,13 +548,13 @@ fn run_config_set(key: &str, value: &str) -> Result<(), (String, i32)> {
             .map_err(|e| (format!("Failed to save config: {}", e), 1))?;
     }
 
-    let path = TokenCompressorConfig::toml_path();
+    let pathValue = TokenCompressorConfig::toml_path();
     let saved = TokenCompressorConfig::load_file_only();
     println!(
         "{} = {} (saved to {})",
         key,
         get_config_value(&saved, key),
-        path.display()
+        pathValue.display()
     );
     // If an env var currently overrides this key, the saved value is NOT
     // what's in effect — say so.
