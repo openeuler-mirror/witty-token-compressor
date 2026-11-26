@@ -143,11 +143,11 @@ fn compress_response_from_stdin() {
 
 #[test]
 fn compress_response_from_file() {
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("response.json");
-    std::fs::write(&f, r#"{"key":"value","empty":[]}"#).unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("response.json");
+    std::fs::write(&fnItem, r#"{"key":"value","empty":[]}"#).unwrap();
     let output = token_compressor_bin()
-        .args(["response-compress", "--file", f.to_str().unwrap()])
+        .args(["response-compress", "--file", fnItem.to_str().unwrap()])
         .output()
         .unwrap();
     assert!(output.status.success());
