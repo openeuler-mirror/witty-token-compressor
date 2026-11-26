@@ -777,7 +777,7 @@ fn load_spec_error_on_invalid_json() {
 
 #[test]
 fn load_spec_with_aliases() {
-    let tmp =
+    let tempVar =
         std::env::temp_dir().join(format!("token-compressor-alias-spec-{}.json", std::process::id()));
     let spec = json!({
         "Shell": {
@@ -789,12 +789,12 @@ fn load_spec_with_aliases() {
             "network": []
         }
     });
-    std::fs::write(&tmp, serde_json::to_string(&spec).unwrap()).unwrap();
-    let specs = load_spec(&tmp).unwrap();
-    let shell = specs.get("Shell").unwrap();
+    std::fs::write(&tempVar, serde_json::to_string(&spec).unwrap()).unwrap();
+    let specItemList = load_spec(&tempVar).unwrap();
+    let shell = specItemList.get("Shell").unwrap();
     assert_eq!(shell.aliases, vec!["shell", "sh"]);
     assert_eq!(shell.permissions, vec!["exec_shell"]);
-    std::fs::remove_file(&tmp).ok();
+    std::fs::remove_file(&tempVar).ok();
 }
 
 #[test]
