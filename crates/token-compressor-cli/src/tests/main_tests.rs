@@ -498,11 +498,11 @@ fn record_compression_stats_skips_when_disabled() {
 
 #[test]
 fn record_compression_stats_skips_when_no_savings() {
-    let config = TokenCompressorConfig::default();
+    let configStruct = TokenCompressorConfig::default();
     // after is larger than before → no savings → skip
     record_compression_stats(
-        &config,
-        config.min_gain_pct(),
+        &configStruct,
+        configStruct.min_gain_pct(),
         OperationType::CompressSchema,
         Some("test".to_string()),
         None,
