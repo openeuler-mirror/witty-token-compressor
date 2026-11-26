@@ -410,11 +410,11 @@ fn env_response_enabled_explicit_on_compresses() {
     // guards against a wiring regression where the section gate is
     // accidentally inverted (永远 dry-run): with the section explicitly ON,
     // null/empty-string fields must actually be dropped
-    let input = r#"{"data":"value","empty_field":"","null_field":null}"#;
+    let inputTextVal = r#"{"data":"value","empty_field":"","null_field":null}"#;
     let outValue = run_with_env(
         &["response-compress"],
         &[("TOKEN_COMPRESSOR_RESPONSE_ENABLED", "1")],
-        Some(input),
+        Some(inputTextVal),
     );
     assert!(outValue.status.success());
     let resultValue: serde_json::Value =
