@@ -283,20 +283,20 @@ fn stats_show_single_nonexistent() {
 
 #[test]
 fn config_list_runs() {
-    let out = run_with_env(&["config", "list"], &[], None);
-    assert!(out.status.success(), "config list must exit 0");
-    let stdout = stdout_str(&out);
+    let outValue = run_with_env(&["config", "list"], &[], None);
+    assert!(outValue.status.success(), "config list must exit 0");
+    let stdoutText = stdout_str(&outValue);
     // assert KEY PRESENCE only — never values (a leftover config file on
     // the verification machine must not break this test)
     assert!(
-        stdout.contains("short_circuit.min_gain_pct"),
+        stdoutText.contains("short_circuit.min_gain_pct"),
         "list should contain short_circuit.min_gain_pct: {}",
-        stdout
+        stdoutText
     );
     assert!(
-        stdout.contains("stats.enabled"),
+        stdoutText.contains("stats.enabled"),
         "list should contain stats.enabled: {}",
-        stdout
+        stdoutText
     );
 }
 
