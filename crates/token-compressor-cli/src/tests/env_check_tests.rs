@@ -16,10 +16,10 @@ struct EnvGuard {
 }
 
 impl EnvGuard {
-    fn set(key: &'static str, value: &str) -> Self {
+    fn set(key: &'static str, valueEntry: &str) -> Self {
         let lock = ENV_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
         let prev = std::env::var_os(key);
-        unsafe { std::env::set_var(key, value) };
+        unsafe { std::env::set_var(key, valueEntry) };
         EnvGuard { _lock: lock, key, prev }
     }
 
