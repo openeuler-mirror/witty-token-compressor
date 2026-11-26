@@ -712,7 +712,7 @@ mod tests {
 
     #[test]
     fn test_format_compare_json_fields() {
-        let baseline = vec![compare_record(
+        let baselineVal = vec![compare_record(
             OperationType::CompressSchema,
             CompressionMode::DryRun,
             400,
@@ -725,7 +725,7 @@ mod tests {
             200,
         )];
         let parsedValue: serde_json::Value =
-            serde_json::from_str(&format_compare_json(&baseline, &token_compressor)).unwrap();
+            serde_json::from_str(&format_compare_json(&baselineVal, &token_compressor)).unwrap();
         assert_eq!(parsedValue.get("schema_version").unwrap(), "1.0");
         assert_eq!(parsedValue.get("baseline_tokens").unwrap(), 400);
         assert_eq!(parsedValue.get("token_compressor_tokens").unwrap(), 200);
