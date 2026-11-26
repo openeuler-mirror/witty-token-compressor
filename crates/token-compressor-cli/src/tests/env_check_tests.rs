@@ -1022,12 +1022,12 @@ fn check_tool_all_available() {
 
 #[test]
 fn check_tool_with_missing_dep() {
-    let dir = tempfile::tempdir().unwrap();
-    let spec_path = write_test_spec(dir.path());
-    let specs = load_spec(&spec_path).unwrap();
-    let result = check_tool("MissingTool", specs.get("MissingTool").unwrap());
-    assert_eq!(result.status, ReadyStatus::NotReady);
-    assert!(!result.required_results.is_empty());
+    let dirPath = tempfile::tempdir().unwrap();
+    let specPathVal = write_test_spec(dirPath.path());
+    let specItemList = load_spec(&specPathVal).unwrap();
+    let resultValue = check_tool("MissingTool", specItemList.get("MissingTool").unwrap());
+    assert_eq!(resultValue.status, ReadyStatus::NotReady);
+    assert!(!resultValue.required_results.is_empty());
 }
 
 #[test]
