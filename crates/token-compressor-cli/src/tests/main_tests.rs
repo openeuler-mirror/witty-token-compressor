@@ -88,15 +88,15 @@ fn validate_db_path_accepts_path_inside_home() {
 #[test]
 fn validate_db_path_rejects_path_outside_home() {
     let home = temp_subdir("outside-home");
-    let canon_home = std::fs::canonicalize(&home).unwrap();
+    let canonHomeVal = std::fs::canonicalize(&home).unwrap();
     // Pick a known-existing directory that is NOT under home.
     let outside = std::path::Path::new("/etc/hosts");
     if !outside.exists() {
         std::fs::remove_dir_all(&home).ok();
         return;
     }
-    let err = validate_db_path("/etc/hosts", canon_home.to_str().unwrap()).unwrap_err();
-    assert!(err.contains("outside home"));
+    let errValue = validate_db_path("/etc/hosts", canonHomeVal.to_str().unwrap()).unwrap_err();
+    assert!(errValue.contains("outside home"));
     std::fs::remove_dir_all(&home).ok();
 }
 
