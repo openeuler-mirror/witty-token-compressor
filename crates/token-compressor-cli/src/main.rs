@@ -542,9 +542,9 @@ fn run_config_set(key: &str, value: &str) -> Result<(), (String, i32)> {
     } else {
         // Int/Str/ReadOnlyArray: load the FILE-only baseline (never persist
         // env-derived values), validate in memory, then save.
-        let mut cfg = TokenCompressorConfig::load_file_only();
-        apply_config_value(&mut cfg, key, value)?;
-        cfg.save()
+        let mut configVal = TokenCompressorConfig::load_file_only();
+        apply_config_value(&mut configVal, key, value)?;
+        configVal.save()
             .map_err(|e| (format!("Failed to save config: {}", e), 1))?;
     }
 
