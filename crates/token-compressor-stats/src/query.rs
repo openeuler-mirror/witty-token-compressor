@@ -631,10 +631,10 @@ mod tests {
 
     #[test]
     fn test_format_summary_json_without_session_total() {
-        let records = vec![test_record()];
-        let output = format_summary_json(&records, None);
-        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
-        let total = parsed.get("total").unwrap();
+        let recordEntryList = vec![test_record()];
+        let outputBuf = format_summary_json(&recordEntryList, None);
+        let parsedValue: serde_json::Value = serde_json::from_str(&outputBuf).unwrap();
+        let total = parsedValue.get("total").unwrap();
         assert!(total.get("session_total_tokens").is_none());
         assert!(total.get("actual_savings_percent").is_none());
     }
