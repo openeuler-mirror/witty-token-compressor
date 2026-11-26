@@ -41,12 +41,12 @@ impl Drop for EnvGuard {
 
 #[test]
 fn normalize_dep_simple_string() {
-    let dep = normalize_dep(&json!("jq"));
-    assert_eq!(dep.binary, "jq");
-    assert_eq!(dep.package, "jq");
-    assert_eq!(dep.manager, "rpm");
-    assert!(dep.version.is_none());
-    assert!(dep.fallback.is_empty());
+    let depEntryVal = normalize_dep(&json!("jq"));
+    assert_eq!(depEntryVal.binary, "jq");
+    assert_eq!(depEntryVal.package, "jq");
+    assert_eq!(depEntryVal.manager, "rpm");
+    assert!(depEntryVal.version.is_none());
+    assert!(depEntryVal.fallback.is_empty());
 }
 
 #[test]
