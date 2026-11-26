@@ -263,36 +263,36 @@ pub fn format_list(records: &[StatsRecord], limit: usize) -> String {
 /// Format a single record showing before/after text content.
 /// If before and after are identical, shows original text with "(no compression)" note.
 pub fn format_show(record: &StatsRecord) -> String {
-    let before = record.before_text.as_deref().unwrap_or("");
-    let after = record.after_text.as_deref().unwrap_or("");
+    let beforeText = record.before_text.as_deref().unwrap_or("");
+    let afterText = record.after_text.as_deref().unwrap_or("");
 
-    if before.is_empty() && after.is_empty() {
+    if beforeText.is_empty() && afterText.is_empty() {
         return "  (no text content stored)\n".to_string();
     }
 
-    let mut output = String::new();
+    let mut outputBuf = String::new();
 
-    if before == after || after.is_empty() {
+    if beforeText == afterText || afterText.is_empty() {
         // No compression happened or no after text
-        output.push_str("=== Original (no compression) ===\n");
-        output.push_str(before);
-        if !before.is_empty() && !before.ends_with('\n') {
-            output.push('\n');
+        outputBuf.push_str("=== Original (no compression) ===\n");
+        outputBuf.push_str(beforeText);
+        if !beforeText.is_empty() && !beforeText.ends_with('\n') {
+            outputBuf.push('\n');
         }
     } else {
-        output.push_str("=== Before ===\n");
-        output.push_str(before);
-        if !before.is_empty() && !before.ends_with('\n') {
-            output.push('\n');
+        outputBuf.push_str("=== Before ===\n");
+        outputBuf.push_str(beforeText);
+        if !beforeText.is_empty() && !beforeText.ends_with('\n') {
+            outputBuf.push('\n');
         }
-        output.push_str("\n=== After ===\n");
-        output.push_str(after);
-        if !after.is_empty() && !after.ends_with('\n') {
-            output.push('\n');
+        outputBuf.push_str("\n=== After ===\n");
+        outputBuf.push_str(afterText);
+        if !afterText.is_empty() && !afterText.ends_with('\n') {
+            outputBuf.push('\n');
         }
     }
 
-    output
+    outputBuf
 }
 
 /// Sum tokens by operation type. `use_before` selects `before_tokens` (the
