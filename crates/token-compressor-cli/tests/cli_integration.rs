@@ -81,8 +81,8 @@ fn compress_schema_from_stdin() {
 
 #[test]
 fn compress_schema_from_file() {
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("schema.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let f = dirPath.path().join("schema.json");
     std::fs::write(
         &f,
         r#"{"function":{"name":"f","description":"desc","parameters":{"type":"object","properties":{}}}}"#,
