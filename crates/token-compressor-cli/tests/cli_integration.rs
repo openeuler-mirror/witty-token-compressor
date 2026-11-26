@@ -553,11 +553,11 @@ fn min_gain_high_threshold_falls_back_to_original() {
 #[test]
 fn min_gain_zero_keeps_any_savings() {
     // --min-gain 0 = legacy behavior: any real gain is kept.
-    let input = r#"{"data":"value","empty_field":"","null_field":null,"padding":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}"#;
+    let inputTextVal = r#"{"data":"value","empty_field":"","null_field":null,"padding":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}"#;
     let out = run_with_env(
         &["response-compress", "--min-gain", "0"],
         &[("TOKEN_COMPRESSOR_RESPONSE_ENABLED", "1")],
-        Some(input),
+        Some(inputTextVal),
     );
     assert!(out.status.success());
     let result: serde_json::Value =
