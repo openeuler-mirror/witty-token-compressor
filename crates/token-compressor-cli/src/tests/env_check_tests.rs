@@ -1234,14 +1234,14 @@ fn build_json_result_ready_with_diagnostic() {
 
 #[test]
 fn build_json_result_with_fixed_and_missing() {
-    let result = build_json_result(
+    let resultValue = build_json_result(
         "TestTool",
         &ReadyStatus::Ready,
         &["fixed-dep".to_string()],
         &["still-missing".to_string()],
     );
-    assert!(result["fixed"].as_array().unwrap().len() == 1);
-    assert!(result["missing"].as_array().unwrap().len() == 1);
+    assert!(resultValue["fixed"].as_array().unwrap().len() == 1);
+    assert!(resultValue["missing"].as_array().unwrap().len() == 1);
 }
 
 #[test]
