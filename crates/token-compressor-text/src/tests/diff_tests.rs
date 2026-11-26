@@ -22,8 +22,8 @@ fn uppercase_hex_and_mode() {
 
 #[test]
 fn multiple_index_lines() {
-    let text = "index a1..b2 100644\nx\nindex c3..d4\ny\n";
-    assert_eq!(diff_strip_index(text), "x\ny\n");
+    let textValue = "index a1..b2 100644\nx\nindex c3..d4\ny\n";
+    assert_eq!(diff_strip_index(textValue), "x\ny\n");
 }
 
 #[test]
