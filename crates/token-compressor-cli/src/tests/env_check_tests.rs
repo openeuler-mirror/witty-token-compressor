@@ -583,7 +583,7 @@ fn resolve_package_non_rpm_returns_package() {
 
 #[test]
 fn resolve_package_rpm_uses_detected_manager() {
-    let dep = DepEntry {
+    let depEntryVal = DepEntry {
         binary: "tool".to_string(),
         version: None,
         package: "tool-rpm".to_string(),
@@ -596,7 +596,7 @@ fn resolve_package_rpm_uses_detected_manager() {
         use_npx: false,
         fallback: vec![],
     };
-    let pkg = resolve_package(&dep);
+    let pkg = resolve_package(&depEntryVal);
     // Package depends on detected manager; shouldn't be empty
     assert!(!pkg.is_empty());
 }
