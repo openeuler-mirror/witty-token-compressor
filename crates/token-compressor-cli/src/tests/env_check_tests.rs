@@ -964,8 +964,8 @@ fn check_config_file_expanded_tilde() {
         return;
     }
     // A file that almost certainly doesn't exist
-    let result = check_config_file("~/.token-compressor-nonexistent-cfg-xyz");
-    assert!(!result);
+    let resultValue = check_config_file("~/.token-compressor-nonexistent-cfg-xyz");
+    assert!(!resultValue);
 }
 
 fn write_test_spec(dir: &std::path::Path) -> std::path::PathBuf {
