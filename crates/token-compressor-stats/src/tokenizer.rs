@@ -2,13 +2,13 @@
 
 /// Estimate token count from text using character-based heuristic.
 /// CJK characters count as ~1 token each; other characters use ~4 per token.
-pub fn estimate_tokens(text: &str) -> usize {
-    if text.is_empty() {
+pub fn estimate_tokens(textValue: &str) -> usize {
+    if textValue.is_empty() {
         return 0;
     }
     let mut cjk = 0usize;
     let mut other = 0usize;
-    for c in text.chars() {
+    for c in textValue.chars() {
         if is_cjk(c) {
             cjk += 1;
         } else {
