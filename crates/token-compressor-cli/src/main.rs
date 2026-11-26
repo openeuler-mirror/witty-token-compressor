@@ -1260,13 +1260,13 @@ fn effective_min_gain(
 /// verbatim — no compression, no JSON validation, no stats recording —
 /// plus a stderr note explaining why the output is unchanged. This is the
 /// per-invocation temporary switch (`--off` > `--dry-run` > config).
-fn run_off_passthrough(file: &Option<String>, label: &str) -> Result<(), (String, i32)> {
-    let input = read_input(file).map_err(|e| (e, 2))?;
+fn run_off_passthrough(fileValue: &Option<String>, labelValue: &str) -> Result<(), (String, i32)> {
+    let inputTextVal = read_input(fileValue).map_err(|e| (e, 2))?;
     eprintln!(
         "token-compressor: --off specified — {} disabled for this invocation",
-        label
+        labelValue
     );
-    println!("{}", input);
+    println!("{}", inputTextVal);
     Ok(())
 }
 
