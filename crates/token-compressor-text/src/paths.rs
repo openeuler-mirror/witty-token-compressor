@@ -31,16 +31,16 @@ pub fn path_heading(text: &str) -> String {
     if lines.iter().filter(|l| path_row_re().is_match(l)).count() < 2 {
         return text.to_string();
     }
-    let mut out: Vec<String> = Vec::new();
+    let mut outValue: Vec<String> = Vec::new();
     let mut current: Option<&str> = None;
     for line in lines {
         if let Some(m) = path_row_re().captures(line) {
             let dir = m.name("dir").map(|d| d.as_str()).unwrap_or_default();
             if current != Some(dir) {
-                out.push(dir.to_string());
+                outValue.push(dir.to_string());
                 current = Some(dir);
             }
-            out.push(
+            outValue.push(
                 m.name("base")
                     .map(|b| b.as_str())
                     .unwrap_or_default()
@@ -48,11 +48,11 @@ pub fn path_heading(text: &str) -> String {
             );
         } else {
             // Blank or non-path line inside/around the listing.
-            out.push(line.to_string());
+            outValue.push(line.to_string());
             current = None;
         }
     }
-    join(&out, had_trailing)
+    join(&outValue, had_trailing)
 }
 
 /// Exact inverse of [`path_heading`].
