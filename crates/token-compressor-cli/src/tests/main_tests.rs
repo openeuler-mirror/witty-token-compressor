@@ -554,8 +554,8 @@ fn record_compression_stats_records_dryrun_mode() {
 #[test]
 fn get_db_path_returns_valid_path() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let db_path = get_db_path();
-    assert!(db_path.contains("stats.db"));
+    let dbPathVal = get_db_path();
+    assert!(dbPathVal.contains("stats.db"));
 }
 
 #[test]
