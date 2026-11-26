@@ -75,18 +75,18 @@ fn test_empty_object_kept() {
 
 #[test]
 fn test_drop_empty_fields_disabled() {
-    let compressor = ResponseCompressor::new().with_drop_empty_fields(false);
+    let compressorObj = ResponseCompressor::new().with_drop_empty_fields(false);
 
     let obj = json!({
         "empty_string": "",
         "empty_array": []
     });
 
-    let result = compressor.compress(&obj);
-    let obj_result = result.as_object().unwrap();
+    let resultValue = compressorObj.compress(&obj);
+    let objResultVal = resultValue.as_object().unwrap();
 
-    assert!(obj_result.contains_key("empty_string"));
-    assert!(obj_result.contains_key("empty_array"));
+    assert!(objResultVal.contains_key("empty_string"));
+    assert!(objResultVal.contains_key("empty_array"));
 }
 
 #[test]
