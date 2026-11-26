@@ -766,13 +766,13 @@ fn load_spec_error_on_nonexistent_file() {
 
 #[test]
 fn load_spec_error_on_invalid_json() {
-    let tmp =
+    let tempVar =
         std::env::temp_dir().join(format!("token-compressor-bad-spec-{}.json", std::process::id()));
-    std::fs::write(&tmp, "not json").unwrap();
-    let result = load_spec(&tmp);
-    assert!(result.is_err());
-    assert!(result.unwrap_err().contains("Failed to parse"));
-    std::fs::remove_file(&tmp).ok();
+    std::fs::write(&tempVar, "not json").unwrap();
+    let resultValue = load_spec(&tempVar);
+    assert!(resultValue.is_err());
+    assert!(resultValue.unwrap_err().contains("Failed to parse"));
+    std::fs::remove_file(&tempVar).ok();
 }
 
 #[test]
