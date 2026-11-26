@@ -64,11 +64,11 @@ fn test_default_config_sections() {
 
 #[test]
 fn test_toml_full_parse() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     std::fs::write(
-        &toml_path,
+        &tomlPathVal,
         r#"
 [short_circuit]
 enabled = false
@@ -101,22 +101,22 @@ enabled = false
 "#,
     )
     .unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    assert!(!cfg.short_circuit.enabled);
-    assert_eq!(cfg.short_circuit.min_gain_pct, 12);
-    assert!(!cfg.schema.enabled);
-    assert_eq!(cfg.schema.mode, "full");
-    assert!(!cfg.response.enabled);
-    assert_eq!(cfg.response.mode, "truncate");
-    assert_eq!(cfg.response.max_len, 1024);
-    assert!(!cfg.rtk.enabled);
-    assert_eq!(cfg.rtk.scenes, vec!["build"]);
-    assert_eq!(cfg.rtk.exclude, vec!["^git push"]);
-    assert!(!cfg.toon.enabled);
-    assert_eq!(cfg.toon.mode, "compact");
-    assert_eq!(cfg.toon.order, "sorted");
-    assert!(!cfg.fold.enabled);
-    assert!(!cfg.stats.enabled);
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
+    assert!(!configVal.short_circuit.enabled);
+    assert_eq!(configVal.short_circuit.min_gain_pct, 12);
+    assert!(!configVal.schema.enabled);
+    assert_eq!(configVal.schema.mode, "full");
+    assert!(!configVal.response.enabled);
+    assert_eq!(configVal.response.mode, "truncate");
+    assert_eq!(configVal.response.max_len, 1024);
+    assert!(!configVal.rtk.enabled);
+    assert_eq!(configVal.rtk.scenes, vec!["build"]);
+    assert_eq!(configVal.rtk.exclude, vec!["^git push"]);
+    assert!(!configVal.toon.enabled);
+    assert_eq!(configVal.toon.mode, "compact");
+    assert_eq!(configVal.toon.order, "sorted");
+    assert!(!configVal.fold.enabled);
+    assert!(!configVal.stats.enabled);
 }
 
 #[test]
