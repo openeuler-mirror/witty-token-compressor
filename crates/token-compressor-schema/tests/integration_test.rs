@@ -387,14 +387,14 @@ fn test_fixture_hubspot_contact() {
 
 #[test]
 fn test_fixture_stripe_payment() {
-    let schema = load_schema("stripe_payment.json");
-    let compressor = SchemaCompressor::new();
-    let compressed = compressor.compress(&schema);
+    let schemaObj = load_schema("stripe_payment.json");
+    let compressorObj = SchemaCompressor::new();
+    let compressed = compressorObj.compress(&schemaObj);
 
     assert!(compressed.is_object());
     assert_eq!(compressed["function"]["name"], "create_payment_intent");
 
-    let orig_len = serde_json::to_string(&schema).unwrap().len();
+    let orig_len = serde_json::to_string(&schemaObj).unwrap().len();
     let comp_len = serde_json::to_string(&compressed).unwrap().len();
     assert!(
         comp_len < orig_len,
