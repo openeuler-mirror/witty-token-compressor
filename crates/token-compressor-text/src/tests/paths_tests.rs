@@ -4,8 +4,8 @@
 
 #[test]
 fn folds_same_dir_paths() {
-    let text = "src/foo.rs\nsrc/bar.rs\nsrc/baz.rs";
-    assert_eq!(path_heading(text), "src/\nfoo.rs\nbar.rs\nbaz.rs");
+    let textValue = "src/foo.rs\nsrc/bar.rs\nsrc/baz.rs";
+    assert_eq!(path_heading(textValue), "src/\nfoo.rs\nbar.rs\nbaz.rs");
 }
 
 #[test]
