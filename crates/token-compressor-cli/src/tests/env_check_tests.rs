@@ -659,7 +659,7 @@ fn check_tool_partial_missing_recommended() {
 
 #[test]
 fn check_tool_partial_missing_config() {
-    let spec = ToolDepSpec {
+    let specEntry = ToolDepSpec {
         aliases: vec![],
         required: vec![make_dep("sh")],
         recommended: vec![],
@@ -667,8 +667,8 @@ fn check_tool_partial_missing_config() {
         permissions: vec![],
         network: vec![],
     };
-    let result = check_tool("ConfigMissing", &spec);
-    assert_eq!(result.status, ReadyStatus::Partial);
+    let resultValue = check_tool("ConfigMissing", &specEntry);
+    assert_eq!(resultValue.status, ReadyStatus::Partial);
 }
 
 #[test]
