@@ -855,7 +855,7 @@ fn run_command_compress_schema_no_savings() {
 
 #[test]
 fn run_command_compress_response_file_not_found() {
-    let result = run_command(Commands::ResponseCompress {
+    let resultValue = run_command(Commands::ResponseCompress {
         file: Some("/nonexistent/path.json".to_string()),
         agent_id: None,
         session_id: None,
@@ -864,7 +864,7 @@ fn run_command_compress_response_file_not_found() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_err());
+    assert!(resultValue.is_err());
 }
 
 #[test]
