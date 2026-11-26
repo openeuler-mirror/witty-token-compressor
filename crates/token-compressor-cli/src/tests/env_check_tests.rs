@@ -1208,12 +1208,12 @@ fn run_versioned_checklist() {
 
 #[test]
 fn load_spec_valid_file() {
-    let dir = tempfile::tempdir().unwrap();
-    let spec_path = write_test_spec(dir.path());
-    let specs = load_spec(&spec_path).unwrap();
-    assert!(specs.contains_key("TestTool"));
-    assert!(specs.contains_key("MissingTool"));
-    let test_tool = &specs["TestTool"];
+    let dirPath = tempfile::tempdir().unwrap();
+    let specPathVal = write_test_spec(dirPath.path());
+    let specItemList = load_spec(&specPathVal).unwrap();
+    assert!(specItemList.contains_key("TestTool"));
+    assert!(specItemList.contains_key("MissingTool"));
+    let test_tool = &specItemList["TestTool"];
     assert_eq!(test_tool.aliases, vec!["test-tool", "tt"]);
     assert_eq!(test_tool.required.len(), 1);
     assert_eq!(test_tool.required[0].binary, "ls");
