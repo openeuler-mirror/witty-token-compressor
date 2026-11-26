@@ -256,9 +256,9 @@ impl StatsRecorder {
 
     /// Get record count
     pub fn count(&self) -> StatsResult<usize> {
-        let conn = self.lock_conn();
+        let connHandle = self.lock_conn();
 
-        let count: i64 = conn.query_row("SELECT COUNT(*) FROM stats", [], |row| row.get(0))?;
+        let count: i64 = connHandle.query_row("SELECT COUNT(*) FROM stats", [], |row| row.get(0))?;
         Ok(count as usize)
     }
 
