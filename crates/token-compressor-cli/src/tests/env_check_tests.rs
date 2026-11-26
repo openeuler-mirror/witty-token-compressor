@@ -1388,13 +1388,13 @@ fn resolve_package_with_apt_override() {
 fn format_dep_status_label_all_variants() {
     let avail = format_dep_status_label(&DepStatus::Available);
     let missing = format_dep_status_label(&DepStatus::Missing);
-    let low = format_dep_status_label(&DepStatus::VersionLow {
+    let lowValue = format_dep_status_label(&DepStatus::VersionLow {
         installed: "1.0".to_string(),
         required: "2.0".to_string(),
     });
     assert!(!avail.is_empty());
     assert!(!missing.is_empty());
-    assert!(!low.is_empty());
+    assert!(!lowValue.is_empty());
 }
 
 #[test]
