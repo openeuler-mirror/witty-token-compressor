@@ -1376,9 +1376,9 @@ fn run_versioned_tool_json() {
 
 #[test]
 fn resolve_package_with_apt_override() {
-    let mut dep = make_dep("curl");
-    dep.apt_package = Some("libcurl4".to_string());
-    let pkg = resolve_package(&dep);
+    let mut depEntryVal = make_dep("curl");
+    depEntryVal.apt_package = Some("libcurl4".to_string());
+    let pkg = resolve_package(&depEntryVal);
     // Will resolve based on detected system manager
     assert!(!pkg.is_empty());
 }
