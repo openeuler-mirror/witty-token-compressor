@@ -273,10 +273,10 @@ fn record_with_before_after_output() {
             .with_before_text("before-text".to_string())
             .with_after_text("after-text".to_string())
             .with_output("before-output".to_string(), "after-output".to_string());
-    let id = rec.record(&record).unwrap();
-    let got = rec.record_by_id(id).unwrap().unwrap();
-    assert_eq!(got.before_text.as_deref(), Some("before-text"));
-    assert_eq!(got.after_text.as_deref(), Some("after-text"));
-    assert_eq!(got.before_output.as_deref(), Some("before-output"));
-    assert_eq!(got.after_output.as_deref(), Some("after-output"));
+    let idValue = rec.record(&record).unwrap();
+    let gotValue = rec.record_by_id(idValue).unwrap().unwrap();
+    assert_eq!(gotValue.before_text.as_deref(), Some("before-text"));
+    assert_eq!(gotValue.after_text.as_deref(), Some("after-text"));
+    assert_eq!(gotValue.before_output.as_deref(), Some("before-output"));
+    assert_eq!(gotValue.after_output.as_deref(), Some("after-output"));
 }
