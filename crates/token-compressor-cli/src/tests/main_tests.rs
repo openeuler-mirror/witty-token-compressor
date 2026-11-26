@@ -746,12 +746,12 @@ fn run_command_stats_show_existing_record() {
 #[test]
 fn run_command_stats_summary() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let result = run_command(Commands::Stats(StatsCommands::Summary {
+    let resultValue = run_command(Commands::Stats(StatsCommands::Summary {
         limit: Some(10),
         json: false,
         compare: None,
     }));
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
