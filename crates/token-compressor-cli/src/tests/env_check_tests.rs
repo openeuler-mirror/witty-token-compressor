@@ -236,9 +236,9 @@ fn format_dep_status_all() {
 
 #[test]
 fn expand_path_home() {
-    let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".to_string());
-    let expanded = expand_path("~/.token-compressor/config.toml");
-    assert_eq!(expanded, format!("{}/.token-compressor/config.toml", home));
+    let homeDirVal = std::env::var("HOME").unwrap_or_else(|_| "/tmp".to_string());
+    let expandedText = expand_path("~/.token-compressor/config.toml");
+    assert_eq!(expandedText, format!("{}/.token-compressor/config.toml", homeDirVal));
 }
 
 #[test]
