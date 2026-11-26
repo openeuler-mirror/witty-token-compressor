@@ -118,12 +118,12 @@ fn test_nested_object_recursive_compression() {
 
 #[test]
 fn test_array_drop_nulls_and_empties() {
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
-    let arr = json!([1, null, "", [], "kept"]);
+    let arrValue = json!([1, null, "", [], "kept"]);
 
-    let result = compressor.compress(&arr);
-    assert_eq!(result, json!([1, "kept"]));
+    let resultValue = compressorObj.compress(&arrValue);
+    assert_eq!(resultValue, json!([1, "kept"]));
 }
 
 #[test]
