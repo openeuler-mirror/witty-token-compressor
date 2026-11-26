@@ -565,7 +565,7 @@ fn resolve_manager_passthrough() {
 
 #[test]
 fn resolve_package_non_rpm_returns_package() {
-    let dep = DepEntry {
+    let depEntryVal = DepEntry {
         binary: "tool".to_string(),
         version: None,
         package: "tool-pkg".to_string(),
@@ -578,7 +578,7 @@ fn resolve_package_non_rpm_returns_package() {
         use_npx: false,
         fallback: vec![],
     };
-    assert_eq!(resolve_package(&dep), "tool-pkg");
+    assert_eq!(resolve_package(&depEntryVal), "tool-pkg");
 }
 
 #[test]
