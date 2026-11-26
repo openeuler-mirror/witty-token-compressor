@@ -719,7 +719,7 @@ fn run_command_decompress_toon_empty_input() {
 #[test]
 fn run_command_stats_show_existing_record() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let recorder = match open_recorder() {
+    let recorderHandle = match open_recorder() {
         Ok(r) => r,
         Err(_) => return,
     };
@@ -734,7 +734,7 @@ fn run_command_stats_show_existing_record() {
     record = record
         .with_before_text("before-text-for-show".to_string())
         .with_after_text("after-text-for-show".to_string());
-    let id = match recorder.record(&record) {
+    let id = match recorderHandle.record(&record) {
         Ok(id) => id,
         Err(_) => return,
     };
