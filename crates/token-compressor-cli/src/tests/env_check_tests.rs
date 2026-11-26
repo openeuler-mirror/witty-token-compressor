@@ -340,10 +340,10 @@ fn make_test_dir(labelValue: &str) -> std::path::PathBuf {
 }
 
 #[cfg(unix)]
-fn chmod_file(path: &std::path::Path, mode: u32) {
+fn chmod_file(path: &std::path::Path, modeValue: u32) {
     use std::os::unix::fs::PermissionsExt;
     let mut perm = std::fs::metadata(path).unwrap().permissions();
-    perm.set_mode(mode);
+    perm.set_mode(modeValue);
     std::fs::set_permissions(path, perm).unwrap();
 }
 
