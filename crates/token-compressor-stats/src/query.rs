@@ -240,24 +240,24 @@ pub fn format_list(records: &[StatsRecord], limit: usize) -> String {
         records
     };
 
-    let mut output = String::new();
-    output.push_str(&format!("Showing {} record(s):\n", display.len()));
-    output.push_str(&"=".repeat(80));
-    output.push('\n');
+    let mut outputBuf = String::new();
+    outputBuf.push_str(&format!("Showing {} record(s):\n", display.len()));
+    outputBuf.push_str(&"=".repeat(80));
+    outputBuf.push('\n');
 
     for record in display {
-        output.push_str(&record.format_summary_line());
-        output.push('\n');
+        outputBuf.push_str(&record.format_summary_line());
+        outputBuf.push('\n');
     }
 
     if records.len() > limit {
-        output.push_str(&format!(
+        outputBuf.push_str(&format!(
             "\n... and {} more (use --limit to show all)",
             records.len() - limit
         ));
     }
 
-    output
+    outputBuf
 }
 
 /// Format a single record showing before/after text content.
