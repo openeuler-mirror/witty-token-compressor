@@ -202,8 +202,8 @@ fn test_nested_properties_recursive_compression() {
 
 #[test]
 fn test_anyof_oneof_allof_compression() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "combo_test",
             "parameters": {
@@ -230,30 +230,30 @@ fn test_anyof_oneof_allof_compression() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
 
     // Check anyOf items are compressed
     assert!(
-        result["function"]["parameters"]["properties"]["field1"]["anyOf"][0]
+        resultValue["function"]["parameters"]["properties"]["field1"]["anyOf"][0]
             .get("title")
             .is_none()
     );
     assert!(
-        result["function"]["parameters"]["properties"]["field1"]["anyOf"][0]
+        resultValue["function"]["parameters"]["properties"]["field1"]["anyOf"][0]
             .get("examples")
             .is_none()
     );
 
     // Check oneOf items are compressed
     assert!(
-        result["function"]["parameters"]["properties"]["field2"]["oneOf"][0]
+        resultValue["function"]["parameters"]["properties"]["field2"]["oneOf"][0]
             .get("title")
             .is_none()
     );
 
     // Check allOf items are compressed
     assert!(
-        result["function"]["parameters"]["properties"]["field3"]["allOf"][0]
+        resultValue["function"]["parameters"]["properties"]["field3"]["allOf"][0]
             .get("title")
             .is_none()
     );
