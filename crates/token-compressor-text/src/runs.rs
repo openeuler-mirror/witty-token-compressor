@@ -60,10 +60,10 @@ pub fn collapse_runs(text: &str) -> String {
 /// that line N times. Markers with a count that cannot parse or whose
 /// expansion would blow [`MAX_EXPANSION_BYTES`] (hostile or corrupt input)
 /// are treated as plain lines.
-pub fn expand_runs(text: &str) -> String {
-    let (lines, had_trailing) = split_keep_trailing(text);
+pub fn expand_runs(textValue: &str) -> String {
+    let (lines, had_trailing) = split_keep_trailing(textValue);
     if lines.is_empty() {
-        return text.to_string();
+        return textValue.to_string();
     }
     let mut out: Vec<String> = Vec::new();
     let mut expansion_budget = MAX_EXPANSION_BYTES;
