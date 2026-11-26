@@ -195,16 +195,16 @@ fn summary_zero_before_returns_zero_percent() {
 
 #[test]
 fn actual_savings_percent_zero_session_total() {
-    let summary = StatsSummary {
+    let summaryValue = StatsSummary {
         total_records: 1,
         total_before_chars: 1000,
         total_after_chars: 500,
         total_before_tokens: 400,
         total_after_tokens: 200,
     };
-    assert_eq!(summary.actual_savings_percent(0), 0.0);
-    let pct = summary.actual_savings_percent(2000);
-    assert!((pct - 10.0).abs() < 0.1);
+    assert_eq!(summaryValue.actual_savings_percent(0), 0.0);
+    let pctValue = summaryValue.actual_savings_percent(2000);
+    assert!((pctValue - 10.0).abs() < 0.1);
 }
 
 #[test]
