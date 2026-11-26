@@ -74,9 +74,9 @@ fn compress_schema_from_stdin() {
         })
         .unwrap();
     assert!(output.status.success(), "schema-compress should succeed");
-    let result: serde_json::Value =
+    let resultValue: serde_json::Value =
         serde_json::from_slice(&output.stdout).expect("output should be valid JSON");
-    assert!(result["function"]["name"].is_string());
+    assert!(resultValue["function"]["name"].is_string());
 }
 
 #[test]
