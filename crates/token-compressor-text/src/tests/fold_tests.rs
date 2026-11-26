@@ -4,8 +4,8 @@
 
 #[test]
 fn ansi_fold_strips_color_when_smaller() {
-    let text = "\u{1b}[31mError\u{1b}[0m message";
-    assert_eq!(fold(text, FoldAlgorithm::Ansi), "Error message");
+    let textValue = "\u{1b}[31mError\u{1b}[0m message";
+    assert_eq!(fold(textValue, FoldAlgorithm::Ansi), "Error message");
 }
 
 #[test]
