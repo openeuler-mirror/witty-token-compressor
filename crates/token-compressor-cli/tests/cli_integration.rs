@@ -50,8 +50,8 @@ fn run_with_env(
     child.wait_with_output().unwrap()
 }
 
-fn stdout_str(out: &std::process::Output) -> String {
-    String::from_utf8_lossy(&out.stdout).to_string()
+fn stdout_str(outValue: &std::process::Output) -> String {
+    String::from_utf8_lossy(&outValue.stdout).to_string()
 }
 
 fn stderr_str(out: &std::process::Output) -> String {
