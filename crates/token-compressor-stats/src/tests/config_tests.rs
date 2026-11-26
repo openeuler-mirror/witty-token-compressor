@@ -551,14 +551,14 @@ fn test_legacy_env_stats_overrides_file() {
 #[test]
 fn test_legacy_empty_env_stats_treated_as_unset() {
     // old: test_empty_env_treated_as_unset — file true, env Some("") → true
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&toml_path, "[stats]\nenabled = true\n").unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&tomlPathVal, "[stats]\nenabled = true\n").unwrap();
     let cfg = TokenCompressorConfig::load_with(
         envs_with(Some(""), None, None),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     assert!(cfg.is_stats_enabled());
 }
