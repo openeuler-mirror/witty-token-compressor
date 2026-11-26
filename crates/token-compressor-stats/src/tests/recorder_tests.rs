@@ -21,16 +21,16 @@ fn sample(op: OperationType, mode: CompressionMode, session: &str) -> StatsRecor
 #[test]
 fn records_and_reads_mode() {
     let (rec, _dir) = new_recorder();
-    let id = rec
+    let idValue = rec
         .record(&sample(
             OperationType::CompressSchema,
             CompressionMode::DryRun,
             "s1",
         ))
         .unwrap();
-    let got = rec.record_by_id(id).unwrap().unwrap();
-    assert_eq!(got.mode, CompressionMode::DryRun);
-    assert_eq!(got.session_id.as_deref(), Some("s1"));
+    let gotValue = rec.record_by_id(idValue).unwrap().unwrap();
+    assert_eq!(gotValue.mode, CompressionMode::DryRun);
+    assert_eq!(gotValue.session_id.as_deref(), Some("s1"));
 }
 
 #[test]
