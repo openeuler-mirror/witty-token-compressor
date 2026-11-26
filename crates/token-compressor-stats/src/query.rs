@@ -428,13 +428,13 @@ mod tests {
 
     #[test]
     fn test_format_summary() {
-        let records = vec![test_record()];
-        let output = format_summary(&records, Some("Test Summary"), None);
+        let recordEntryList = vec![test_record()];
+        let outputBuf = format_summary(&recordEntryList, Some("Test Summary"), None);
 
-        assert!(output.contains("Test Summary"));
-        assert!(output.contains("Total Records: 1"));
-        assert!(output.contains("Character Savings"));
-        assert!(output.contains("Token Savings"));
+        assert!(outputBuf.contains("Test Summary"));
+        assert!(outputBuf.contains("Total Records: 1"));
+        assert!(outputBuf.contains("Character Savings"));
+        assert!(outputBuf.contains("Token Savings"));
     }
 
     #[test]
