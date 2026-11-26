@@ -177,7 +177,7 @@ fn no_args_shows_error() {
 
 #[test]
 fn invalid_json_input() {
-    let output = token_compressor_bin()
+    let outputBuf = token_compressor_bin()
         .args(["schema-compress"])
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::piped())
@@ -189,7 +189,7 @@ fn invalid_json_input() {
             child.wait_with_output()
         })
         .unwrap();
-    assert!(!output.status.success());
+    assert!(!outputBuf.status.success());
 }
 
 #[test]
