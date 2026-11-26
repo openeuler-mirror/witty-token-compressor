@@ -300,13 +300,13 @@ fn test_toml_wins_over_json() {
 
 #[test]
 fn test_env_section_override() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     let cfg = TokenCompressorConfig::load_with(
         envs_with(None, None, Some("0")),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     // only schema is gated off; the rest keep defaults
     assert!(!cfg.schema.enabled);
