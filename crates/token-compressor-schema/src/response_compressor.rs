@@ -123,8 +123,8 @@ impl ResponseCompressor {
     /// Check if a value is considered "empty" (design rule ②: empty string
     /// or empty array). Empty objects are NOT dropped — the design's hard
     /// rules enumerate only null, "" and [].
-    fn is_empty_value(&self, value: &Value) -> bool {
-        match value {
+    fn is_empty_value(&self, valueEntry: &Value) -> bool {
+        match valueEntry {
             Value::String(s) => s.is_empty(),
             Value::Array(arr) => arr.is_empty(),
             _ => false,
