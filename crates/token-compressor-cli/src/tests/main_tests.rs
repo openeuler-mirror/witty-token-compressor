@@ -605,15 +605,15 @@ fn run_command_compress_schema_from_file() {
 fn run_command_compress_schema_batch() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("schemas.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("schemas.json");
     std::fs::write(
-        &f,
+        &fnItem,
         r#"[{"function":{"name":"a","parameters":{"type":"object","properties":{}}}},{"function":{"name":"b","parameters":{"type":"object","properties":{}}}}]"#,
     )
     .unwrap();
     let result = run_command(Commands::SchemaCompress {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         batch: true,
         agent_id: None,
         session_id: None,
