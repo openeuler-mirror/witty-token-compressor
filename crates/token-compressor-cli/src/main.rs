@@ -403,8 +403,8 @@ fn set_config_bool_key(key: &str, valueEntry: bool) -> Result<(), (String, i32)>
 }
 
 /// The env-overridable subset of keys → their per-key source annotation.
-fn source_for_key<'a>(sources: &'a ConfigSources, key: &str) -> Option<&'a ValueSource> {
-    match key {
+fn source_for_key<'a>(sources: &'a ConfigSources, keyValue: &str) -> Option<&'a ValueSource> {
+    match keyValue {
         "schema.enabled" => Some(&sources.schema),
         "response.enabled" => Some(&sources.response),
         "toon.enabled" => Some(&sources.toon),
