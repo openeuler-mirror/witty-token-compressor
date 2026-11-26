@@ -140,12 +140,12 @@ fn test_long_string_preserved() {
 #[test]
 fn test_long_array_preserved() {
     // No truncation: arbitrarily long arrays pass through unchanged.
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
-    let arr: Vec<i32> = (1..=1000).collect();
-    let result = compressor.compress(&json!(arr));
+    let arrValue: Vec<i32> = (1..=1000).collect();
+    let resultValue = compressorObj.compress(&json!(arrValue));
 
-    assert_eq!(result.as_array().unwrap().len(), 1000);
+    assert_eq!(resultValue.as_array().unwrap().len(), 1000);
 }
 
 #[test]
