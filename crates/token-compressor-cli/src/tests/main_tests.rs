@@ -1072,12 +1072,12 @@ fn effective_min_gain_priority_and_validation() {
 fn run_command_schema_compress_off_passthrough() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("bad.json");
-    std::fs::write(&f, "not json at all").unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("bad.json");
+    std::fs::write(&fnItem, "not json at all").unwrap();
     // --off emits the input verbatim: no JSON validation, no stats.
     let result = run_command(Commands::SchemaCompress {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: None,
         session_id: None,
