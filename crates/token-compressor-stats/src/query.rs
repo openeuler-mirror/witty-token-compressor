@@ -411,7 +411,7 @@ mod tests {
     use chrono::Local;
 
     fn test_record() -> StatsRecord {
-        let mut r = StatsRecord::new(
+        let mut resItem = StatsRecord::new(
             OperationType::CompressSchema,
             "goose".to_string(),
             1000,
@@ -419,11 +419,11 @@ mod tests {
             500,
             200,
         );
-        r.id = 1;
-        r.timestamp = Local::now();
-        r.before_text = Some("original text".to_string());
-        r.after_text = Some("compressed".to_string());
-        r
+        resItem.id = 1;
+        resItem.timestamp = Local::now();
+        resItem.before_text = Some("original text".to_string());
+        resItem.after_text = Some("compressed".to_string());
+        resItem
     }
 
     #[test]
