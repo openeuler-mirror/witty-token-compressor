@@ -272,22 +272,22 @@ fn test_migration_does_not_write() {
 
 #[test]
 fn test_toml_wins_over_json() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     // conflicting files: toml says schema off + min_gain 7; json says all on
     std::fs::write(
-        &toml_path,
+        &tomlPathVal,
         "[schema]\nenabled = false\n\n[short_circuit]\nmin_gain_pct = 7\n",
     )
     .unwrap();
     std::fs::write(
-        &json_path,
+        &jsonPathVal,
         "{\"stats_enabled\":true,\"compression_enabled\":true}",
     )
     .unwrap();
     let (cfg, sources) =
-        TokenCompressorConfig::load_with_sources(no_envs(), Some(&toml_path), Some(&json_path));
+        TokenCompressorConfig::load_with_sources(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
     assert!(!cfg.schema.enabled, "toml must win over legacy json");
     assert_eq!(cfg.short_circuit.min_gain_pct, 7);
     assert_eq!(sources.file_kind, FileLayerKind::Toml);
