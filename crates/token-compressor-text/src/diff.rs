@@ -19,10 +19,10 @@ fn diff_index_re() -> &'static Regex {
 /// Purely subtractive of non-semantic bookkeeping lines; the remaining
 /// hunks still apply. No inverse exists (nothing semantic is removed), so
 /// only the "strictly smaller" guard in [`crate::fold`] applies.
-pub fn diff_strip_index(text: &str) -> String {
-    let (lines, had_trailing) = split_keep_trailing(text);
+pub fn diff_strip_index(textValue: &str) -> String {
+    let (lines, had_trailing) = split_keep_trailing(textValue);
     if lines.is_empty() {
-        return text.to_string();
+        return textValue.to_string();
     }
     let out: Vec<String> = lines
         .iter()
