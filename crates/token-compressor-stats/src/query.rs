@@ -595,14 +595,14 @@ mod tests {
 
     #[test]
     fn test_format_summary_with_session_total() {
-        let records = vec![test_record()];
-        let output = format_summary(&records, Some("Test Summary"), Some(10_000));
-        assert!(output.contains("Overall Savings vs Total Consumption"));
-        assert!(output.contains("10,000 tokens"));
-        assert!(output.contains("Tool Response:"));
-        assert!(output.contains("Compression Rate:"));
-        assert!(output.contains("Actual Savings:"));
-        assert!(output.contains("within tool responses"));
+        let recordEntryList = vec![test_record()];
+        let outputBuf = format_summary(&recordEntryList, Some("Test Summary"), Some(10_000));
+        assert!(outputBuf.contains("Overall Savings vs Total Consumption"));
+        assert!(outputBuf.contains("10,000 tokens"));
+        assert!(outputBuf.contains("Tool Response:"));
+        assert!(outputBuf.contains("Compression Rate:"));
+        assert!(outputBuf.contains("Actual Savings:"));
+        assert!(outputBuf.contains("within tool responses"));
     }
 
     #[test]
