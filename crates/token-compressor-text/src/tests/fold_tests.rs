@@ -51,8 +51,8 @@ fn paths_fold_inverts_exactly() {
 fn paths_fold_rejects_ambiguous_tail() {
     // A trailing plain line would be mistaken for a basename on inversion,
     // so the round-trip fails and the original is returned.
-    let text = "src/foo.rs\nsrc/bar.rs\nsee notes";
-    assert_eq!(fold(text, FoldAlgorithm::Paths), text);
+    let textValue = "src/foo.rs\nsrc/bar.rs\nsee notes";
+    assert_eq!(fold(textValue, FoldAlgorithm::Paths), textValue);
 }
 
 #[test]
