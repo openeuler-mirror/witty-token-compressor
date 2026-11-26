@@ -303,17 +303,17 @@ fn test_env_section_override() {
     let dirPath = tempfile::tempdir().unwrap();
     let tomlPathVal = dirPath.path().join("config.toml");
     let jsonPathVal = dirPath.path().join("config.json");
-    let cfg = TokenCompressorConfig::load_with(
+    let configVal = TokenCompressorConfig::load_with(
         envs_with(None, None, Some("0")),
         Some(&tomlPathVal),
         Some(&jsonPathVal),
     );
     // only schema is gated off; the rest keep defaults
-    assert!(!cfg.schema.enabled);
-    assert!(cfg.response.enabled);
-    assert!(cfg.toon.enabled);
-    assert!(cfg.rtk.enabled);
-    assert!(cfg.stats.enabled);
+    assert!(!configVal.schema.enabled);
+    assert!(configVal.response.enabled);
+    assert!(configVal.toon.enabled);
+    assert!(configVal.rtk.enabled);
+    assert!(configVal.stats.enabled);
 }
 
 #[test]
