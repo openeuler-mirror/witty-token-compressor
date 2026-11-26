@@ -137,8 +137,8 @@ fn test_empty_schema_no_panic() {
 
 #[test]
 fn test_nested_properties_recursive_compression() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "nested_test",
             "parameters": {
@@ -167,26 +167,26 @@ fn test_nested_properties_recursive_compression() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
 
     // Check nested titles are removed
     assert!(
-        result["function"]["parameters"]["properties"]["level1"]
+        resultValue["function"]["parameters"]["properties"]["level1"]
             .get("title")
             .is_none()
     );
     assert!(
-        result["function"]["parameters"]["properties"]["level1"]
+        resultValue["function"]["parameters"]["properties"]["level1"]
             .get("description")
             .is_none()
     );
     assert!(
-        result["function"]["parameters"]["properties"]["level1"]["properties"]["level2"]
+        resultValue["function"]["parameters"]["properties"]["level1"]["properties"]["level2"]
             .get("title")
             .is_none()
     );
     assert!(
-        result["function"]["parameters"]["properties"]["level1"]["properties"]["level2"]
+        resultValue["function"]["parameters"]["properties"]["level1"]["properties"]["level2"]
             ["properties"]["level3"]
             .get("title")
             .is_none()
@@ -194,7 +194,7 @@ fn test_nested_properties_recursive_compression() {
 
     // Check nested examples are removed
     assert!(
-        result["function"]["parameters"]["properties"]["level1"]["properties"]["level2"]
+        resultValue["function"]["parameters"]["properties"]["level1"]["properties"]["level2"]
             .get("examples")
             .is_none()
     );
