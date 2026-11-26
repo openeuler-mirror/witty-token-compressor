@@ -120,17 +120,17 @@ impl SchemaCompressor {
     }
 
     /// Recursively compress a JSON Schema
-    pub fn compress_json_schema(&self, schema: &mut Value, depth: usize) {
+    pub fn compress_json_schema(&self, schemaObj: &mut Value, depthVal: usize) {
         // Stack-overflow guard for pathological schemas. Beyond max_depth we
         // stop descending — the deepest nodes keep their original shape, which
         // is acceptable since this path is best-effort token reduction.
         // Use `>` (not `>=`) so a node at depth==max_depth is still processed,
         // only its grandchildren (depth+1 > max_depth) are skipped.
-        if depth > self.max_depth {
+        if depthVal > self.max_depth {
             return;
         }
 
-        let Some(obj) = schema.as_object_mut() else {
+        let Some(obj) = schemaObj.as_object_mut() else {
             return;
         };
 
@@ -154,14 +154,14 @@ impl SchemaCompressor {
         if let Some(properties) = obj.get_mut("properties") {
             if let Some(props_obj) = properties.as_object_mut() {
                 for (_key, prop_schema) in props_obj.iter_mut() {
-                    self.compress_json_schema(prop_schema, depth + 1);
+                    self.compress_json_schema(prop_schema, depthVal + 1);
                 }
             }
         }
 
         // Recursively compress items (for array types)
         if let Some(items) = obj.get_mut("items") {
-            self.compress_json_schema(items, depth + 1);
+            self.compress_json_schema(items, depthVal + 1);
         }
 
         // Handle anyOf
@@ -169,7 +169,7 @@ impl SchemaCompressor {
         if let Some(any_of) = obj.get_mut("anyOf") {
             if let Some(arr) = any_of.as_array_mut() {
                 for item in arr.iter_mut() {
-                    self.compress_json_schema(item, depth + 1);
+                    self.compress_json_schema(item, depthVal + 1);
                 }
             }
         }
@@ -179,7 +179,7 @@ impl SchemaCompressor {
         if let Some(one_of) = obj.get_mut("oneOf") {
             if let Some(arr) = one_of.as_array_mut() {
                 for item in arr.iter_mut() {
-                    self.compress_json_schema(item, depth + 1);
+                    self.compress_json_schema(item, depthVal + 1);
                 }
             }
         }
@@ -189,7 +189,7 @@ impl SchemaCompressor {
         if let Some(all_of) = obj.get_mut("allOf") {
             if let Some(arr) = all_of.as_array_mut() {
                 for item in arr.iter_mut() {
-                    self.compress_json_schema(item, depth + 1);
+                    self.compress_json_schema(item, depthVal + 1);
                 }
             }
         }
