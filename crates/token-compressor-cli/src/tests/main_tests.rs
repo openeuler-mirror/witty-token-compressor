@@ -105,10 +105,10 @@ fn validate_db_path_rejects_parent_dir_bypass_with_existing_parent() {
     // ~/foo/../../etc/evil.db where /etc exists: canonicalize() of
     // the parent resolves to /etc, which must fail starts_with(home).
     let home = temp_subdir("pd-existing");
-    let canon_home = std::fs::canonicalize(&home).unwrap();
-    let escape = canon_home.join("foo/../../etc/evil.db");
+    let canonHomeVal = std::fs::canonicalize(&home).unwrap();
+    let escape = canonHomeVal.join("foo/../../etc/evil.db");
     let errValue =
-        validate_db_path(escape.to_str().unwrap(), canon_home.to_str().unwrap()).unwrap_err();
+        validate_db_path(escape.to_str().unwrap(), canonHomeVal.to_str().unwrap()).unwrap_err();
     // Either "outside home" (parent canonicalized away from home) or
     // "cannot be resolved" (parent itself unreachable). Both are valid
     // rejections — what matters is no Ok return.
