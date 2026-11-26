@@ -107,8 +107,8 @@ fn test_compress_nested_properties() {
 
 #[test]
 fn test_protected_fields_preserved() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "calc",
             "parameters": {
@@ -125,14 +125,14 @@ fn test_protected_fields_preserved() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
 
-    assert_eq!(result["function"]["name"], "calc");
-    assert_eq!(result["function"]["parameters"]["type"], "object");
-    assert!(result["function"]["parameters"]["required"].is_array());
-    assert!(result["function"]["parameters"]["properties"]["op"]["enum"].is_array());
+    assert_eq!(resultValue["function"]["name"], "calc");
+    assert_eq!(resultValue["function"]["parameters"]["type"], "object");
+    assert!(resultValue["function"]["parameters"]["required"].is_array());
+    assert!(resultValue["function"]["parameters"]["properties"]["op"]["enum"].is_array());
     assert_eq!(
-        result["function"]["parameters"]["properties"]["op"]["default"],
+        resultValue["function"]["parameters"]["properties"]["op"]["default"],
         "add"
     );
 }
