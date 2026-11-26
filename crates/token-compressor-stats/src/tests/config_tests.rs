@@ -566,12 +566,12 @@ fn test_legacy_empty_env_stats_treated_as_unset() {
 #[test]
 fn test_legacy_compression_file_config_honored() {
     // old: test_compression_file_config_honored — migrated json false → off
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&json_path, "{\"compression_enabled\":false}").unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&jsonPathVal, "{\"compression_enabled\":false}").unwrap();
     let (cfg, sources) =
-        TokenCompressorConfig::load_with_sources(no_envs(), Some(&toml_path), Some(&json_path));
+        TokenCompressorConfig::load_with_sources(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
     assert!(!cfg.is_compression_enabled());
     assert_eq!(sources.file_kind, FileLayerKind::LegacyJson);
     assert_eq!(sources.schema, ValueSource::Migrated);
