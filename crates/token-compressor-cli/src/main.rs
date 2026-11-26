@@ -1360,7 +1360,7 @@ fn record_compression_stats(
     tool_use_id: Option<String>,
     before_text: String,
     after_text: String,
-    mode: CompressionMode,
+    modeValue: CompressionMode,
 ) {
     // Short-circuit when stats recording is disabled.
     if !config.is_stats_enabled() {
@@ -1404,7 +1404,7 @@ fn record_compression_stats(
     if let Some(tuid) = tool_use_id {
         record = record.with_tool_use_id(tuid);
     }
-    record = record.with_source_pid(pid as i64).with_mode(mode);
+    record = record.with_source_pid(pid as i64).with_mode(modeValue);
 
     // SQLite stats recording — fail-silent so compression output
     // is never blocked by database errors.
