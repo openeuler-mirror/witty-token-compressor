@@ -266,14 +266,14 @@ fn test_empty_input_no_panic() {
 fn test_response_long_strings_preserved() {
     // No truncation: long strings pass through verbatim.
     let compressor = ResponseCompressor::new();
-    let response = json!({
+    let responseValue = json!({
         "message": "This is a very long message that is preserved verbatim by the compressor"
     });
 
-    let result = compressor.compress(&response);
-    let msg = result["message"].as_str().unwrap();
+    let resultValue = compressor.compress(&responseValue);
+    let messageVar = resultValue["message"].as_str().unwrap();
     assert_eq!(
-        msg,
+        messageVar,
         "This is a very long message that is preserved verbatim by the compressor"
     );
 }
