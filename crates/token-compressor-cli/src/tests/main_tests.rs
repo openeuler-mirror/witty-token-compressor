@@ -678,7 +678,7 @@ fn run_command_compress_toon_from_file() {
         r#"{"name":"test","items":[1,2,3],"nested":{"key":"value"}}"#,
     )
     .unwrap();
-    let result = run_command(Commands::Toon {
+    let resultValue = run_command(Commands::Toon {
         file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: Some("agent".to_string()),
         session_id: Some("sess".to_string()),
@@ -687,7 +687,7 @@ fn run_command_compress_toon_from_file() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
