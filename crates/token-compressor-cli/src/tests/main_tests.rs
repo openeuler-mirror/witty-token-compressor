@@ -1142,7 +1142,7 @@ fn run_command_schema_compress_min_gain_high_threshold_ok() {
     .unwrap();
     // --min-gain 100: any real gain is below the threshold → original is
     // emitted via the short-circuit path; the call still succeeds.
-    let result = run_command(Commands::SchemaCompress {
+    let resultValue = run_command(Commands::SchemaCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: None,
@@ -1152,5 +1152,5 @@ fn run_command_schema_compress_min_gain_high_threshold_ok() {
         dry_run: false,
         min_gain: Some(100),
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
