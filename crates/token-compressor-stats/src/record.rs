@@ -206,9 +206,9 @@ impl StatsRecord {
     }
 
     /// Set before/after text for diff export
-    pub fn with_text(mut self, before: String, after: String) -> Self {
-        self.before_text = Some(before);
-        self.after_text = Some(after);
+    pub fn with_text(mut self, beforeText: String, afterText: String) -> Self {
+        self.before_text = Some(beforeText);
+        self.after_text = Some(afterText);
         self
     }
 
