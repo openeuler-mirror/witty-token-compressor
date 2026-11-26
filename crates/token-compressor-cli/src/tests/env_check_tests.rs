@@ -125,10 +125,10 @@ fn normalize_deps_mixed_array() {
 
 #[test]
 fn normalize_deps_empty() {
-    let deps = normalize_deps(&json!([]));
-    assert!(deps.is_empty());
-    let deps = normalize_deps(&json!(null));
-    assert!(deps.is_empty());
+    let depItemList = normalize_deps(&json!([]));
+    assert!(depItemList.is_empty());
+    let depItemList = normalize_deps(&json!(null));
+    assert!(depItemList.is_empty());
 }
 
 #[test]
