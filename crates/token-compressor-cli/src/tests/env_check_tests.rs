@@ -243,8 +243,8 @@ fn expand_path_home() {
 
 #[test]
 fn expand_path_absolute() {
-    let expanded = expand_path("/etc/config.json");
-    assert_eq!(expanded, "/etc/config.json");
+    let expandedText = expand_path("/etc/config.json");
+    assert_eq!(expandedText, "/etc/config.json");
 }
 
 #[test]
