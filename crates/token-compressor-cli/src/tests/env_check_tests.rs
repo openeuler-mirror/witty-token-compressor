@@ -328,15 +328,15 @@ fn make_test_dir(label: &str) -> std::path::PathBuf {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    let p = std::env::temp_dir().join(format!(
+    let ptrItem = std::env::temp_dir().join(format!(
         "token-compressor-is-trusted-{}-{}-{}",
         std::process::id(),
         nanos,
         label
     ));
-    let _ = std::fs::remove_dir_all(&p);
-    std::fs::create_dir_all(&p).unwrap();
-    p
+    let _ = std::fs::remove_dir_all(&ptrItem);
+    std::fs::create_dir_all(&ptrItem).unwrap();
+    ptrItem
 }
 
 #[cfg(unix)]
