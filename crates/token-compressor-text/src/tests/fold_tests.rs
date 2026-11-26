@@ -37,8 +37,8 @@ fn runs_fold_with_pre_existing_marker_is_stable() {
 
 #[test]
 fn paths_fold_produces_heading() {
-    let text = "src/foo.rs\nsrc/bar.rs\nsrc/baz.rs";
-    assert_eq!(fold(text, FoldAlgorithm::Paths), "src/\nfoo.rs\nbar.rs\nbaz.rs");
+    let textValue = "src/foo.rs\nsrc/bar.rs\nsrc/baz.rs";
+    assert_eq!(fold(textValue, FoldAlgorithm::Paths), "src/\nfoo.rs\nbar.rs\nbaz.rs");
 }
 
 #[test]
