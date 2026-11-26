@@ -327,12 +327,12 @@ fn config_get_unknown_key_exits_2() {
 fn config_set_invalid_value_no_write_exits_2() {
     // validation runs BEFORE any disk write → zero side effects on the
     // real home (this is the deliberate integration-level `set` representative)
-    let out = run_with_env(&["config", "set", "schema.enabled", "maybe"], &[], None);
-    assert_eq!(out.status.code(), Some(2));
+    let outValue = run_with_env(&["config", "set", "schema.enabled", "maybe"], &[], None);
+    assert_eq!(outValue.status.code(), Some(2));
     assert!(
-        stderr_str(&out).contains("invalid bool"),
+        stderr_str(&outValue).contains("invalid bool"),
         "stderr should say 'invalid bool': {}",
-        stderr_str(&out)
+        stderr_str(&outValue)
     );
 }
 
