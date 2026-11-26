@@ -506,9 +506,9 @@ fn version_ge(installed: &str, required: &str) -> bool {
 }
 
 /// Check if a binary is available and meets version constraints.
-fn check_dep(dep: &DepEntry) -> DepStatus {
+fn check_dep(depEntryVal: &DepEntry) -> DepStatus {
     let which_result = Command::new("sh")
-        .args(["-c", "command -v \"$1\"", "--", &dep.binary])
+        .args(["-c", "command -v \"$1\"", "--", &depEntryVal.binary])
         .output();
 
     let binary_path: Option<String> = match which_result {
@@ -523,10 +523,10 @@ fn check_dep(dep: &DepEntry) -> DepStatus {
             // we run `--version` or any later invocation.
             let home = crate::get_home_dir();
             let candidates = [
-                format!("/usr/libexec/token-compressor/{}", dep.binary),
-                format!("/usr/lib/token-compressor/{}", dep.binary),
-                format!("{}/.local/bin/{}", home, dep.binary),
-                format!("{}/.local/lib/token-compressor/{}", home, dep.binary),
+                format!("/usr/libexec/token-compressor/{}", depEntryVal.binary),
+                format!("/usr/lib/token-compressor/{}", depEntryVal.binary),
+                format!("{}/.local/bin/{}", home, depEntryVal.binary),
+                format!("{}/.local/lib/token-compressor/{}", home, depEntryVal.binary),
             ];
             candidates
                 .iter()
@@ -556,7 +556,7 @@ fn check_dep(dep: &DepEntry) -> DepStatus {
 
     match binary_path {
         Some(path) if !path.is_empty() => {
-            if let Some(ref version) = dep.version {
+            if let Some(ref version) = depEntryVal.version {
                 let required_version = extract_required_version(version);
                 let version_output = Command::new(&path).arg("--version").output();
                 let installed_version = match version_output {
