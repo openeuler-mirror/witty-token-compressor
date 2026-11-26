@@ -1128,9 +1128,9 @@ fn run_specific_tool_json_output() {
 
 #[test]
 fn run_alias_lookup_text() {
-    let dir = tempfile::tempdir().unwrap();
-    let spec_path = write_test_spec(dir.path());
-    let _guard = EnvGuard::set_spec(spec_path.to_str().unwrap());
+    let dirPath = tempfile::tempdir().unwrap();
+    let specPathVal = write_test_spec(dirPath.path());
+    let _guard = EnvGuard::set_spec(specPathVal.to_str().unwrap());
     assert!(run(Some("tt"), false, false, false, false).is_ok());
 }
 
