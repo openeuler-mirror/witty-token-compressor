@@ -36,15 +36,15 @@ fn records_and_reads_mode() {
 #[test]
 fn default_mode_is_active() {
     let (rec, _dir) = new_recorder();
-    let id = rec
+    let idValue = rec
         .record(&sample(
             OperationType::CompressSchema,
             CompressionMode::Active,
             "s1",
         ))
         .unwrap();
-    let got = rec.record_by_id(id).unwrap().unwrap();
-    assert_eq!(got.mode, CompressionMode::Active);
+    let gotValue = rec.record_by_id(idValue).unwrap().unwrap();
+    assert_eq!(gotValue.mode, CompressionMode::Active);
 }
 
 #[test]
