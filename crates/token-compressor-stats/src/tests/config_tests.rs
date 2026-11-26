@@ -121,23 +121,23 @@ enabled = false
 
 #[test]
 fn test_toml_partial_sections_default() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&toml_path, "[schema]\nenabled = false\n").unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    assert!(!cfg.schema.enabled);
-    assert_eq!(cfg.schema.mode, "short"); // section default fills missing key
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&tomlPathVal, "[schema]\nenabled = false\n").unwrap();
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
+    assert!(!configVal.schema.enabled);
+    assert_eq!(configVal.schema.mode, "short"); // section default fills missing key
     // the other six sections keep built-in defaults
-    assert!(cfg.short_circuit.enabled);
-    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
-    assert!(cfg.response.enabled);
-    assert_eq!(cfg.response.max_len, 4096);
-    assert!(cfg.rtk.enabled);
-    assert_eq!(cfg.rtk.scenes, vec!["build", "test", "pkg"]);
-    assert!(cfg.toon.enabled);
-    assert!(cfg.fold.enabled);
-    assert!(cfg.stats.enabled);
+    assert!(configVal.short_circuit.enabled);
+    assert_eq!(configVal.short_circuit.min_gain_pct, 5);
+    assert!(configVal.response.enabled);
+    assert_eq!(configVal.response.max_len, 4096);
+    assert!(configVal.rtk.enabled);
+    assert_eq!(configVal.rtk.scenes, vec!["build", "test", "pkg"]);
+    assert!(configVal.toon.enabled);
+    assert!(configVal.fold.enabled);
+    assert!(configVal.stats.enabled);
 }
 
 #[test]
