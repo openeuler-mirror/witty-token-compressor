@@ -499,9 +499,9 @@ fn test_legacy_load_missing_files_defaults() {
 #[test]
 fn test_legacy_env_stats_variants() {
     // old: test_env_override_enabled/disabled/true_string/yes_variant/false_string
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     for (val, expected) in [
         ("1", true),
         ("0", false),
@@ -513,8 +513,8 @@ fn test_legacy_env_stats_variants() {
     ] {
         let cfg = TokenCompressorConfig::load_with(
             envs_with(Some(val), None, None),
-            Some(&toml_path),
-            Some(&json_path),
+            Some(&tomlPathVal),
+            Some(&jsonPathVal),
         );
         assert_eq!(
             cfg.is_stats_enabled(),
