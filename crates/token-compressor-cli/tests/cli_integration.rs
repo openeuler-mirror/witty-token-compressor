@@ -532,21 +532,21 @@ fn min_gain_high_threshold_falls_back_to_original() {
     // Gain below the CLI threshold → short-circuit back to the original,
     // even with compression explicitly enabled via env.
     let input = r#"{"data":"value","empty_field":"","null_field":null}"#;
-    let out = run_with_env(
+    let outValue = run_with_env(
         &["response-compress", "--min-gain", "100"],
         &[("TOKEN_COMPRESSOR_RESPONSE_ENABLED", "1")],
         Some(input),
     );
-    assert!(out.status.success());
+    assert!(outValue.status.success());
     assert_eq!(
-        stdout_str(&out).trim(),
+        stdout_str(&outValue).trim(),
         input,
         "gain < --min-gain 100 → original expected"
     );
     assert!(
-        stderr_str(&out).contains("outputting original"),
+        stderr_str(&outValue).contains("outputting original"),
         "stderr should announce the short-circuit: {}",
-        stderr_str(&out)
+        stderr_str(&outValue)
     );
 }
 
