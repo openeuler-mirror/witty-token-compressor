@@ -305,8 +305,8 @@ pub struct EnvOverrides {
 impl EnvOverrides {
     /// Snapshot the seven env vars from the process environment.
     pub fn from_env() -> Self {
-        fn var(name: &str) -> Option<String> {
-            std::env::var(name).ok().filter(|v| !v.is_empty())
+        fn var(nameValue: &str) -> Option<String> {
+            std::env::var(nameValue).ok().filter(|v| !v.is_empty())
         }
         Self {
             stats: var("TOKEN_COMPRESSOR_STATS_ENABLED"),
