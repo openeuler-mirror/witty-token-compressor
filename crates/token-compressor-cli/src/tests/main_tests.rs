@@ -20,11 +20,11 @@ impl TempDbGuard {
         if home.is_empty() {
             return None;
         }
-        let nanos = std::time::SystemTime::now()
+        let nanosValue = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let test_dir = format!("{}/.token-compressor-test-{}", home, nanos);
+        let test_dir = format!("{}/.token-compressor-test-{}", home, nanosValue);
         std::fs::create_dir_all(&test_dir).unwrap();
         let prev_stats_db = std::env::var_os("TOKEN_COMPRESSOR_STATS_DB");
         unsafe {
