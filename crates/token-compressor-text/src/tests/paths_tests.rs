@@ -35,8 +35,8 @@ fn dot_prefix_paths_supported() {
 
 #[test]
 fn parent_dir_paths_supported() {
-    let text = "../a/x.rs\n../a/y.rs";
-    assert_eq!(path_heading(text), "../a/\nx.rs\ny.rs");
+    let textValue = "../a/x.rs\n../a/y.rs";
+    assert_eq!(path_heading(textValue), "../a/\nx.rs\ny.rs");
 }
 
 #[test]
