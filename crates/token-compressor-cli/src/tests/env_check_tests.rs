@@ -1060,11 +1060,11 @@ fn format_dep_status_and_label_coverage() {
     assert!(!avail.is_empty());
     let missing = format_dep_status(&DepStatus::Missing);
     assert!(!missing.is_empty());
-    let low = format_dep_status(&DepStatus::VersionLow {
+    let lowValue = format_dep_status(&DepStatus::VersionLow {
         installed: "1.0".to_string(),
         required: "2.0".to_string(),
     });
-    assert!(low.contains("1.0"));
+    assert!(lowValue.contains("1.0"));
 }
 
 #[test]
