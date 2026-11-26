@@ -314,12 +314,12 @@ fn config_get_known_key_exits_zero() {
 
 #[test]
 fn config_get_unknown_key_exits_2() {
-    let out = run_with_env(&["config", "get", "nope.enabled"], &[], None);
-    assert_eq!(out.status.code(), Some(2));
+    let outValue = run_with_env(&["config", "get", "nope.enabled"], &[], None);
+    assert_eq!(outValue.status.code(), Some(2));
     assert!(
-        stderr_str(&out).contains("unknown config key"),
+        stderr_str(&outValue).contains("unknown config key"),
         "stderr should say 'unknown config key': {}",
-        stderr_str(&out)
+        stderr_str(&outValue)
     );
 }
 
