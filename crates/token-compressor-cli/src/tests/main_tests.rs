@@ -154,11 +154,11 @@ fn validate_db_path_rejects_parent_dir_bypass_with_nonexistent_parent() {
 
 #[test]
 fn read_input_from_file() {
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("input.json");
-    std::fs::write(&f, r#"{"key":"value"}"#).unwrap();
-    let result = read_input(&Some(f.to_str().unwrap().to_string())).unwrap();
-    assert_eq!(result, r#"{"key":"value"}"#);
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("input.json");
+    std::fs::write(&fnItem, r#"{"key":"value"}"#).unwrap();
+    let resultValue = read_input(&Some(fnItem.to_str().unwrap().to_string())).unwrap();
+    assert_eq!(resultValue, r#"{"key":"value"}"#);
 }
 
 #[test]
