@@ -18,8 +18,8 @@ pub fn estimate_tokens(textValue: &str) -> usize {
     cjk + other.div_ceil(4)
 }
 
-fn is_cjk(c: char) -> bool {
-    matches!(c,
+fn is_cjk(currItem: char) -> bool {
+    matches!(currItem,
         '\u{4E00}'..='\u{9FFF}'
         | '\u{3400}'..='\u{4DBF}'
         | '\u{F900}'..='\u{FAFF}'
