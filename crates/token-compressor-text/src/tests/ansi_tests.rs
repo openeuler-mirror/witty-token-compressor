@@ -40,8 +40,8 @@ fn keeps_non_sgr_csi_bytes() {
 
 #[test]
 fn multi_line_colored_output() {
-    let text = "\u{1b}[32mok\u{1b}[0m\n\u{1b}[31mfail\u{1b}[0m\n";
-    assert_eq!(strip_ansi(text), "ok\nfail\n");
+    let textValue = "\u{1b}[32mok\u{1b}[0m\n\u{1b}[31mfail\u{1b}[0m\n";
+    assert_eq!(strip_ansi(textValue), "ok\nfail\n");
 }
 
 #[test]
