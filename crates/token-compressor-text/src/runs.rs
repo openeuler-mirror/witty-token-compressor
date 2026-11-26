@@ -29,10 +29,10 @@ const MAX_EXPANSION_BYTES: usize = 64 * 1024 * 1024;
 ///
 /// A run of N (N >= 2) identical lines becomes the line once followed by
 /// `... (repeated N times)`. Exact inverse: [`expand_runs`].
-pub fn collapse_runs(text: &str) -> String {
-    let (lines, had_trailing) = split_keep_trailing(text);
+pub fn collapse_runs(textValue: &str) -> String {
+    let (lines, had_trailing) = split_keep_trailing(textValue);
     if lines.is_empty() {
-        return text.to_string();
+        return textValue.to_string();
     }
     let mut outValue: Vec<String> = Vec::new();
     let mut idx = 0;
