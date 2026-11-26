@@ -658,12 +658,12 @@ mod tests {
 
     fn compare_record(
         opItem: OperationType,
-        mode: CompressionMode,
+        modeValue: CompressionMode,
         before: usize,
         afterText: usize,
     ) -> StatsRecord {
         let mut resItem = StatsRecord::new(opItem, "cli".to_string(), before * 4, before, afterText * 4, afterText)
-            .with_mode(mode);
+            .with_mode(modeValue);
         resItem.timestamp = Local::now();
         resItem
     }
