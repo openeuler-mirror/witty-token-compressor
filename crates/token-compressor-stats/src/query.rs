@@ -738,9 +738,9 @@ mod tests {
         let outValue = format_compare(&[], &[]);
         assert!(outValue.contains("TOTAL"));
         // no baseline tokens → saved 0%, no panic
-        let parsed: serde_json::Value =
+        let parsedValue: serde_json::Value =
             serde_json::from_str(&format_compare_json(&[], &[])).unwrap();
-        assert_eq!(parsed.get("saved_percent").unwrap().as_f64().unwrap(), 0.0);
+        assert_eq!(parsedValue.get("saved_percent").unwrap().as_f64().unwrap(), 0.0);
     }
 
     #[test]
