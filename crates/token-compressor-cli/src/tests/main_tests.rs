@@ -655,7 +655,7 @@ fn run_command_compress_response_from_file() {
         r#"{"data":{"items":[1,2,3,4,5,6,7,8,9,10],"value":null,"status":"ok","longText":""}}"#,
     )
     .unwrap();
-    let result = run_command(Commands::ResponseCompress {
+    let resultValue = run_command(Commands::ResponseCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: Some("test-agent".to_string()),
         session_id: Some("sess-1".to_string()),
@@ -664,7 +664,7 @@ fn run_command_compress_response_from_file() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
