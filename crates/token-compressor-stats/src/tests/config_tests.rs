@@ -321,19 +321,19 @@ fn test_env_master_off_beats_all() {
     let dirPath = tempfile::tempdir().unwrap();
     let tomlPathVal = dirPath.path().join("config.toml");
     let jsonPathVal = dirPath.path().join("config.json");
-    let cfg = TokenCompressorConfig::load_with(
+    let configVal = TokenCompressorConfig::load_with(
         envs_with(None, Some("0"), Some("1")),
         Some(&tomlPathVal),
         Some(&jsonPathVal),
     );
     // master=false hard-off; per-section env=true cannot revive it
-    assert!(!cfg.schema.enabled);
-    assert!(!cfg.response.enabled);
-    assert!(!cfg.toon.enabled);
-    assert!(!cfg.rtk.enabled);
-    assert!(!cfg.fold.enabled);
+    assert!(!configVal.schema.enabled);
+    assert!(!configVal.response.enabled);
+    assert!(!configVal.toon.enabled);
+    assert!(!configVal.rtk.enabled);
+    assert!(!configVal.fold.enabled);
     // stats is NOT affected by the compression master switch
-    assert!(cfg.stats.enabled);
+    assert!(configVal.stats.enabled);
 }
 
 #[test]
