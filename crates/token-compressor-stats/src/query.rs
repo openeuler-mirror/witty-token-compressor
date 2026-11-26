@@ -735,8 +735,8 @@ mod tests {
 
     #[test]
     fn test_format_compare_empty() {
-        let out = format_compare(&[], &[]);
-        assert!(out.contains("TOTAL"));
+        let outValue = format_compare(&[], &[]);
+        assert!(outValue.contains("TOTAL"));
         // no baseline tokens → saved 0%, no panic
         let parsed: serde_json::Value =
             serde_json::from_str(&format_compare_json(&[], &[])).unwrap();
