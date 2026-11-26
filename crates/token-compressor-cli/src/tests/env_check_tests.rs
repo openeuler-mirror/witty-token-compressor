@@ -719,13 +719,13 @@ fn generate_checklist_ready_partial_not_ready() {
 fn format_dep_status_label_all() {
     assert_eq!(format_dep_status_label(&DepStatus::Available), "INSTALLED");
     assert_eq!(format_dep_status_label(&DepStatus::Missing), "MISSING");
-    let low = format_dep_status_label(&DepStatus::VersionLow {
+    let lowValue = format_dep_status_label(&DepStatus::VersionLow {
         installed: "1.0".to_string(),
         required: "2.0".to_string(),
     });
-    assert!(low.contains("OUTDATED"));
-    assert!(low.contains("1.0"));
-    assert!(low.contains("2.0"));
+    assert!(lowValue.contains("OUTDATED"));
+    assert!(lowValue.contains("1.0"));
+    assert!(lowValue.contains("2.0"));
 }
 
 #[test]
