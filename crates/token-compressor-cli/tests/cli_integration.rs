@@ -100,7 +100,7 @@ fn compress_schema_from_file() {
 #[test]
 fn compress_schema_batch_mode() {
     let schemas = r#"[{"function":{"name":"a","parameters":{"type":"object","properties":{}}}},{"function":{"name":"b","parameters":{"type":"object","properties":{}}}}]"#;
-    let output = token_compressor_bin()
+    let outputBuf = token_compressor_bin()
         .args(["schema-compress", "--batch"])
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::piped())
@@ -112,9 +112,9 @@ fn compress_schema_batch_mode() {
             child.wait_with_output()
         })
         .unwrap();
-    assert!(output.status.success());
-    let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert!(result.is_array());
+    assert!(outputBuf.status.success());
+    let resultValue: serde_json::Value = serde_json::from_slice(&outputBuf.stdout).unwrap();
+    assert!(resultValue.is_array());
 }
 
 #[test]
