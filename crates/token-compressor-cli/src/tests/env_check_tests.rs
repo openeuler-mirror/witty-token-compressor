@@ -631,7 +631,7 @@ fn check_tool_all_ready() {
 
 #[test]
 fn check_tool_not_ready_missing_required() {
-    let spec = ToolDepSpec {
+    let specEntry = ToolDepSpec {
         aliases: vec![],
         required: vec![make_dep("nonexistent_binary_xyz_99")],
         recommended: vec![],
@@ -639,8 +639,8 @@ fn check_tool_not_ready_missing_required() {
         permissions: vec![],
         network: vec![],
     };
-    let result = check_tool("MissingTool", &spec);
-    assert_eq!(result.status, ReadyStatus::NotReady);
+    let resultValue = check_tool("MissingTool", &specEntry);
+    assert_eq!(resultValue.status, ReadyStatus::NotReady);
 }
 
 #[test]
