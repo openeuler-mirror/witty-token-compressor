@@ -388,7 +388,7 @@ fn env_master_off_gates_toon() {
 #[test]
 fn env_master_off_plus_section_on_still_off() {
     let input = r#"{"data":"value","empty_field":"","null_field":null}"#;
-    let out = run_with_env(
+    let outValue = run_with_env(
         &["response-compress"],
         &[
             ("TOKEN_COMPRESSOR_COMPRESSION_ENABLED", "0"),
@@ -396,13 +396,13 @@ fn env_master_off_plus_section_on_still_off() {
         ],
         Some(input),
     );
-    assert!(out.status.success());
+    assert!(outValue.status.success());
     assert_eq!(
-        stdout_str(&out).trim(),
+        stdout_str(&outValue).trim(),
         input,
         "master off must beat per-section on (original expected)"
     );
-    assert!(stderr_str(&out).contains("dry-run"));
+    assert!(stderr_str(&outValue).contains("dry-run"));
 }
 
 #[test]
