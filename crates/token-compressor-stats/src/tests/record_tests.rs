@@ -178,9 +178,9 @@ fn test_operation_type_as_str_roundtrip() {
         OperationType::CompressFoldDiff,
     ];
     for op in &opItemList {
-        let s = op.as_str();
-        let parsed = OperationType::from_str(s).unwrap();
-        assert_eq!(&parsed, op);
+        let textItem = op.as_str();
+        let parsedValue = OperationType::from_str(textItem).unwrap();
+        assert_eq!(&parsedValue, op);
     }
 }
 
