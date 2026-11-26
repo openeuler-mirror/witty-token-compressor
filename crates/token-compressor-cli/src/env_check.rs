@@ -655,10 +655,10 @@ fn check_network(net: &str) -> bool {
 
 /// Load tool-ready-spec.json with both string and object format support.
 fn load_spec(
-    spec_path: &PathBuf,
+    specPathVal: &PathBuf,
 ) -> Result<std::collections::HashMap<String, ToolDepSpec>, String> {
     let content =
-        fs::read_to_string(spec_path).map_err(|e| format!("Failed to read spec file: {}", e))?;
+        fs::read_to_string(specPathVal).map_err(|e| format!("Failed to read spec file: {}", e))?;
     let valueEntry: Value =
         serde_json::from_str(&content).map_err(|e| format!("Failed to parse spec JSON: {}", e))?;
 
