@@ -600,21 +600,21 @@ fn test_legacy_both_env_overrides() {
     let tomlPathVal = dirPath.path().join("config.toml");
     let jsonPathVal = dirPath.path().join("config.json");
 
-    let cfg = TokenCompressorConfig::load_with(
+    let configVal = TokenCompressorConfig::load_with(
         envs_with(Some("0"), Some("1"), None),
         Some(&tomlPathVal),
         Some(&jsonPathVal),
     );
-    assert!(!cfg.is_stats_enabled());
-    assert!(cfg.is_compression_enabled());
+    assert!(!configVal.is_stats_enabled());
+    assert!(configVal.is_compression_enabled());
 
-    let cfg = TokenCompressorConfig::load_with(
+    let configVal = TokenCompressorConfig::load_with(
         envs_with(Some("1"), Some("0"), None),
         Some(&tomlPathVal),
         Some(&jsonPathVal),
     );
-    assert!(cfg.is_stats_enabled());
-    assert!(!cfg.is_compression_enabled());
+    assert!(configVal.is_stats_enabled());
+    assert!(!configVal.is_compression_enabled());
 }
 
 #[test]
