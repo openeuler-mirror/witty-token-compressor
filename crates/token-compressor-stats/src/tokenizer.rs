@@ -49,8 +49,8 @@ pub fn estimate_tokens_from_bytes(bytes: usize) -> usize {
 }
 
 /// Count Unicode characters in text.
-pub fn count_chars(text: &str) -> usize {
-    text.chars().count()
+pub fn count_chars(textValue: &str) -> usize {
+    textValue.chars().count()
 }
 
 /// Backwards-compatible struct for existing code.
