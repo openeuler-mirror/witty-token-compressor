@@ -28,8 +28,8 @@ fn multiple_index_lines() {
 
 #[test]
 fn no_index_lines_untouched() {
-    let text = "--- a/x\n+++ b/x\n@@ -1,1 +1,1 @@\n old\n+new\n";
-    assert_eq!(diff_strip_index(text), text);
+    let textValue = "--- a/x\n+++ b/x\n@@ -1,1 +1,1 @@\n old\n+new\n";
+    assert_eq!(diff_strip_index(textValue), textValue);
 }
 
 #[test]
