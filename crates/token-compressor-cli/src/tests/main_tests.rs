@@ -475,7 +475,7 @@ fn ensure_db_dir_creates_parent() {
 
 #[test]
 fn record_compression_stats_skips_when_disabled() {
-    let config = TokenCompressorConfig {
+    let configStruct = TokenCompressorConfig {
         stats: token_compressor_stats::StatsSection {
             enabled: false,
             ..Default::default()
@@ -484,8 +484,8 @@ fn record_compression_stats_skips_when_disabled() {
     };
     // Should return immediately without touching DB
     record_compression_stats(
-        &config,
-        config.min_gain_pct(),
+        &configStruct,
+        configStruct.min_gain_pct(),
         OperationType::CompressSchema,
         Some("test".to_string()),
         None,
