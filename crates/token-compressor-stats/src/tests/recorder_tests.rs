@@ -140,12 +140,12 @@ fn record_by_id_missing_returns_none() {
 
 #[test]
 fn summary_from_empty_records() {
-    let summary = StatsSummary::from_records(&[]);
-    assert_eq!(summary.total_records, 0);
-    assert_eq!(summary.chars_saved(), 0);
-    assert_eq!(summary.tokens_saved(), 0);
-    assert_eq!(summary.chars_percent(), 0.0);
-    assert_eq!(summary.tokens_percent(), 0.0);
+    let summaryValue = StatsSummary::from_records(&[]);
+    assert_eq!(summaryValue.total_records, 0);
+    assert_eq!(summaryValue.chars_saved(), 0);
+    assert_eq!(summaryValue.tokens_saved(), 0);
+    assert_eq!(summaryValue.chars_percent(), 0.0);
+    assert_eq!(summaryValue.tokens_percent(), 0.0);
 }
 
 #[test]
