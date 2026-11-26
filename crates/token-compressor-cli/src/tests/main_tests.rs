@@ -840,7 +840,7 @@ fn run_command_compress_schema_no_savings() {
     let dirPath = tempfile::tempdir().unwrap();
     let fnItem = dirPath.path().join("small.json");
     std::fs::write(&fnItem, r#"{"function":{"name":"x","parameters":{"type":"object","properties":{}}}}"#).unwrap();
-    let result = run_command(Commands::SchemaCompress {
+    let resultValue = run_command(Commands::SchemaCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: None,
@@ -850,7 +850,7 @@ fn run_command_compress_schema_no_savings() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
