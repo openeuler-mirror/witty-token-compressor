@@ -99,25 +99,25 @@ impl ResponseCompressor {
 
     /// Compress an object, removing null/empty-valued keys and recursing
     fn compress_object(&self, obj: &Map<String, Value>) -> Value {
-        let mut result = Map::new();
+        let mut resultValue = Map::new();
 
         for (key, value) in obj {
-            let compressed = self.compress_value(value);
+            let compressedText = self.compress_value(value);
 
             // Skip null values if configured
-            if self.drop_nulls && compressed.is_null() {
+            if self.drop_nulls && compressedText.is_null() {
                 continue;
             }
 
             // Skip empty values if configured
-            if self.drop_empty_fields && self.is_empty_value(&compressed) {
+            if self.drop_empty_fields && self.is_empty_value(&compressedText) {
                 continue;
             }
 
-            result.insert(key.clone(), compressed);
+            resultValue.insert(key.clone(), compressedText);
         }
 
-        Value::Object(result)
+        Value::Object(resultValue)
     }
 
     /// Check if a value is considered "empty" (design rule ②: empty string
