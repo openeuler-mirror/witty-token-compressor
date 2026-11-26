@@ -621,12 +621,12 @@ fn test_legacy_both_env_overrides() {
 fn test_legacy_sls_enabled_field_ignored() {
     // old: test_legacy_sls_field_ignored — unknown fields in legacy JSON
     // (e.g. "sls_enabled") are ignored by the migration deserializer.
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&json_path, "{\"stats_enabled\":false,\"sls_enabled\":true}").unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    assert!(!cfg.is_stats_enabled());
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&jsonPathVal, "{\"stats_enabled\":false,\"sls_enabled\":true}").unwrap();
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
+    assert!(!configVal.is_stats_enabled());
 }
 
 #[test]
