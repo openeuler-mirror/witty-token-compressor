@@ -453,19 +453,19 @@ fn test_load_file_only_ignores_envs() {
 
 #[test]
 fn test_is_compression_enabled_conjunction() {
-    let mut cfg = TokenCompressorConfig::default();
-    assert!(cfg.is_compression_enabled());
-    cfg.toon.enabled = false;
+    let mut configVal = TokenCompressorConfig::default();
+    assert!(configVal.is_compression_enabled());
+    configVal.toon.enabled = false;
     assert!(
-        !cfg.is_compression_enabled(),
+        !configVal.is_compression_enabled(),
         "conjunction: one section off → false"
     );
-    cfg.toon.enabled = true;
-    cfg.rtk.enabled = false;
-    assert!(!cfg.is_compression_enabled());
-    cfg.rtk.enabled = true;
-    cfg.fold.enabled = false;
-    assert!(!cfg.is_compression_enabled(), "fold off also breaks the conjunction");
+    configVal.toon.enabled = true;
+    configVal.rtk.enabled = false;
+    assert!(!configVal.is_compression_enabled());
+    configVal.rtk.enabled = true;
+    configVal.fold.enabled = false;
+    assert!(!configVal.is_compression_enabled(), "fold off also breaks the conjunction");
 }
 
 #[test]
