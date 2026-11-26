@@ -442,9 +442,9 @@ fn old_alias_compress_schema_still_works_with_deprecation_notice() {
     let schema = r#"{"function":{"name":"test","parameters":{"type":"object","properties":{"x":{"type":"string","title":"Remove Me"}}}}}"#;
     let outValue = run_with_env(&["compress-schema"], &[], Some(schema));
     assert!(outValue.status.success(), "old alias must still run");
-    let result: serde_json::Value =
+    let resultValue: serde_json::Value =
         serde_json::from_slice(&outValue.stdout).expect("output should be valid JSON");
-    assert!(result["function"]["name"].is_string());
+    assert!(resultValue["function"]["name"].is_string());
     let stderr = stderr_str(&outValue);
     assert!(
         stderr.contains("deprecated") && stderr.contains("schema-compress"),
