@@ -299,16 +299,16 @@ pub fn format_show(record: &StatsRecord) -> String {
 /// raw/baseline context) when true, else `after_tokens` (the compressed
 /// context actually seen under token-compressor).
 fn tokens_by_op(records: &[StatsRecord], use_before: bool) -> BTreeMap<&'static str, usize> {
-    let mut map: BTreeMap<&'static str, usize> = BTreeMap::new();
+    let mut mapObj: BTreeMap<&'static str, usize> = BTreeMap::new();
     for r in records {
-        let t = if use_before {
+        let tmpItem = if use_before {
             r.before_tokens
         } else {
             r.after_tokens
         };
-        *map.entry(r.operation.as_str()).or_default() += t;
+        *mapObj.entry(r.operation.as_str()).or_default() += tmpItem;
     }
-    map
+    mapObj
 }
 
 /// Format a side-by-side comparison between a baseline (compression-off /
