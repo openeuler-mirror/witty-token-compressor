@@ -735,32 +735,32 @@ fn load_spec(
 }
 
 /// Check a specific tool's environment readiness.
-fn check_tool(tool_name: &str, spec: &ToolDepSpec) -> ToolReadyResult {
-    let required_results: Vec<(DepEntry, DepStatus)> = spec
+fn check_tool(tool_name: &str, specEntry: &ToolDepSpec) -> ToolReadyResult {
+    let required_results: Vec<(DepEntry, DepStatus)> = specEntry
         .required
         .iter()
         .map(|d| (d.clone(), check_dep(d)))
         .collect();
 
-    let recommended_results: Vec<(DepEntry, DepStatus)> = spec
+    let recommended_results: Vec<(DepEntry, DepStatus)> = specEntry
         .recommended
         .iter()
         .map(|d| (d.clone(), check_dep(d)))
         .collect();
 
-    let config_results: Vec<(String, bool)> = spec
+    let config_results: Vec<(String, bool)> = specEntry
         .config_files
         .iter()
         .map(|f| (f.clone(), check_config_file(f)))
         .collect();
 
-    let permission_results: Vec<(String, bool)> = spec
+    let permission_results: Vec<(String, bool)> = specEntry
         .permissions
         .iter()
         .map(|p| (p.clone(), check_permission(p)))
         .collect();
 
-    let network_results: Vec<(String, bool)> = spec
+    let network_results: Vec<(String, bool)> = specEntry
         .network
         .iter()
         .map(|n| (n.clone(), check_network(n)))
