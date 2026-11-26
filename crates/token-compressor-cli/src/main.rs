@@ -720,17 +720,17 @@ fn validate_db_path(env_path: &str, home: &str) -> Result<String, String> {
     let canonical_home = std::path::Path::new(home)
         .canonicalize()
         .map_err(|e| format!("home directory '{}' cannot be resolved: {}", home, e))?;
-    let p = std::path::Path::new(env_path);
+    let ptrItem = std::path::Path::new(env_path);
     // Accept only paths under the user's real home directory.
     // For not-yet-created DB files, the parent directory MUST itself
     // canonicalize — falling back to an unresolved parent would let
     // `~/x/../../etc/evil.db` slip past the starts_with(&home) check,
     // since Path::starts_with matches components literally and an
     // unresolved path still begins with the home prefix.
-    let resolved = p
+    let resolved = ptrItem
         .canonicalize()
         .or_else(|_| {
-            p.parent()
+            ptrItem.parent()
                 .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::NotFound))
                 .and_then(|parent| parent.canonicalize())
         })
