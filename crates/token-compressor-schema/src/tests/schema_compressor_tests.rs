@@ -120,19 +120,19 @@ fn test_title_and_examples_removed() {
 
 #[test]
 fn test_empty_schema_no_panic() {
-    let compressor = SchemaCompressor::new();
+    let compressorObj = SchemaCompressor::new();
 
     // Empty object
-    let result = compressor.compress(&json!({}));
-    assert!(result.is_object());
+    let resultValue = compressorObj.compress(&json!({}));
+    assert!(resultValue.is_object());
 
     // Null
-    let result = compressor.compress(&Value::Null);
-    assert!(result.is_null());
+    let resultValue = compressorObj.compress(&Value::Null);
+    assert!(resultValue.is_null());
 
     // Empty function
-    let result = compressor.compress(&json!({"function": {}}));
-    assert!(result["function"].is_object());
+    let resultValue = compressorObj.compress(&json!({"function": {}}));
+    assert!(resultValue["function"].is_object());
 }
 
 #[test]
