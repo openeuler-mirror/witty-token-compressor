@@ -42,8 +42,8 @@ fn test_descriptions_removed() {
 
 #[test]
 fn test_protected_fields_preserved() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "my_function",
             "parameters": {
@@ -61,19 +61,19 @@ fn test_protected_fields_preserved() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
 
     // Verify protected fields are preserved
-    assert_eq!(result["function"]["name"], "my_function");
-    assert_eq!(result["function"]["parameters"]["type"], "object");
-    assert!(result["function"]["parameters"]["required"].is_array());
-    assert!(result["function"]["parameters"]["properties"]["field1"]["enum"].is_array());
+    assert_eq!(resultValue["function"]["name"], "my_function");
+    assert_eq!(resultValue["function"]["parameters"]["type"], "object");
+    assert!(resultValue["function"]["parameters"]["required"].is_array());
+    assert!(resultValue["function"]["parameters"]["properties"]["field1"]["enum"].is_array());
     assert_eq!(
-        result["function"]["parameters"]["properties"]["field1"]["default"],
+        resultValue["function"]["parameters"]["properties"]["field1"]["default"],
         "a"
     );
     assert_eq!(
-        result["function"]["parameters"]["properties"]["field1"]["const"],
+        resultValue["function"]["parameters"]["properties"]["field1"]["const"],
         "fixed_value"
     );
 }
