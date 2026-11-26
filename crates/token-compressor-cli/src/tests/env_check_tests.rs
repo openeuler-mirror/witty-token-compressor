@@ -60,15 +60,15 @@ fn normalize_dep_version_string() {
 
 #[test]
 fn normalize_dep_object() {
-    let dep = normalize_dep(&json!({
+    let depEntryVal = normalize_dep(&json!({
         "binary": "curl",
         "package": "curl",
         "manager": "rpm"
     }));
-    assert_eq!(dep.binary, "curl");
-    assert_eq!(dep.package, "curl");
-    assert_eq!(dep.manager, "rpm");
-    assert!(dep.version.is_none());
+    assert_eq!(depEntryVal.binary, "curl");
+    assert_eq!(depEntryVal.package, "curl");
+    assert_eq!(depEntryVal.manager, "rpm");
+    assert!(depEntryVal.version.is_none());
 }
 
 #[test]
