@@ -616,7 +616,7 @@ fn normalize_dep_object_with_apt_apk_packages() {
 
 #[test]
 fn check_tool_all_ready() {
-    let spec = ToolDepSpec {
+    let specEntry = ToolDepSpec {
         aliases: vec![],
         required: vec![make_dep("sh")], // sh is always available
         recommended: vec![],
@@ -624,9 +624,9 @@ fn check_tool_all_ready() {
         permissions: vec!["file_read".to_string()],
         network: vec![],
     };
-    let result = check_tool("TestTool", &spec);
-    assert_eq!(result.status, ReadyStatus::Ready);
-    assert_eq!(result.tool_name, "TestTool");
+    let resultValue = check_tool("TestTool", &specEntry);
+    assert_eq!(resultValue.status, ReadyStatus::Ready);
+    assert_eq!(resultValue.tool_name, "TestTool");
 }
 
 #[test]
