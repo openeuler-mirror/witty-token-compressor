@@ -195,11 +195,11 @@ fn test_preserve_primitives() {
 
 #[test]
 fn test_no_change_returns_original() {
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
     let obj = json!({"a": 1, "b": "text"});
-    let result = compressor.compress(&obj);
-    assert_eq!(result, obj);
+    let resultValue = compressorObj.compress(&obj);
+    assert_eq!(resultValue, obj);
 }
 
 #[test]
