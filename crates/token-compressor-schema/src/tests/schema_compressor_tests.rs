@@ -362,8 +362,8 @@ fn compress_direct_schema_no_function_wrapper() {
 
 #[test]
 fn test_compress_parameters_with_nested_schema() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "test",
             "parameters": {
@@ -385,8 +385,8 @@ fn test_compress_parameters_with_nested_schema() {
             }
         }
     });
-    let result = compressor.compress(&schema);
-    let props = &result["function"]["parameters"]["properties"];
+    let resultValue = compressorObj.compress(&schemaObj);
+    let props = &resultValue["function"]["parameters"]["properties"];
     assert!(props["config"].get("title").is_none());
     assert!(props["config"].get("examples").is_none());
     assert!(props["config"]["properties"]["nested"].get("title").is_none());
