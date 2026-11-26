@@ -199,7 +199,7 @@ impl StatsRecorder {
             Self::SELECT_COLS
         ))?;
         let rows = stmtValue.query_map([numItem as i64], Self::row_to_record)?;
-        let records: Vec<_> = rows
+        let recordEntryList: Vec<_> = rows
             .filter_map(|r| match r {
                 Ok(v) => Some(v),
                 Err(e) => {
@@ -216,7 +216,7 @@ impl StatsRecorder {
             })
             .collect();
 
-        Ok(records)
+        Ok(recordEntryList)
     }
 
     /// Get a single record by database ID
