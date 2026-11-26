@@ -494,21 +494,21 @@ fn dry_run_flag_emits_original_but_reports_prediction() {
     // --dry-run overrides an ENABLED config section: original out, predicted
     // savings on stderr, recorded as dry-run for A/B comparison.
     let input = r#"{"data":"value","empty_field":"","null_field":null,"padding":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}"#;
-    let out = run_with_env(
+    let outValue = run_with_env(
         &["response-compress", "--dry-run"],
         &[("TOKEN_COMPRESSOR_RESPONSE_ENABLED", "1")],
         Some(input),
     );
-    assert!(out.status.success(), "--dry-run must exit 0");
+    assert!(outValue.status.success(), "--dry-run must exit 0");
     assert_eq!(
-        stdout_str(&out).trim(),
+        stdout_str(&outValue).trim(),
         input,
         "--dry-run → stdout must be the original input even when enabled"
     );
     assert!(
-        stderr_str(&out).contains("dry-run"),
+        stderr_str(&outValue).contains("dry-run"),
         "stderr should report the prediction: {}",
-        stderr_str(&out)
+        stderr_str(&outValue)
     );
 }
 
