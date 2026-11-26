@@ -524,8 +524,8 @@ fn apply_config_value(
 /// `token-compressor config set <key> <value>` — validate fully BEFORE touching
 /// disk (zero side effects on a rejected value), then persist TOML.
 fn run_config_set(key: &str, value: &str) -> Result<(), (String, i32)> {
-    let kind = resolve_key(key)?;
-    if kind == KeyKind::Bool {
+    let kindName = resolve_key(key)?;
+    if kindName == KeyKind::Bool {
         // Strict-parse first (zero side effects on a typo), then go through
         // the shared bool write path — the same one `stats enable|disable`
         // uses, so the two entry points can never drift.
