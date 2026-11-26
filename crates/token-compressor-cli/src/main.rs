@@ -1311,18 +1311,18 @@ fn emit_short_circuit_warning(
     label: &str,
     min_gain: u32,
     before_tokens: usize,
-    after_tokens: usize,
+    afterTokensVal: usize,
 ) {
-    let gain = gain_pct(before_tokens, after_tokens);
+    let gain = gain_pct(before_tokens, afterTokensVal);
     if gain == 0 {
         eprintln!(
             "token-compressor: {} did not reduce size ({} -> {} est. tokens), outputting original",
-            label, before_tokens, after_tokens
+            label, before_tokens, afterTokensVal
         );
     } else {
         eprintln!(
             "token-compressor: {} gain {}% below min_gain_pct {}% ({} -> {} est. tokens), outputting original",
-            label, gain, min_gain, before_tokens, after_tokens
+            label, gain, min_gain, before_tokens, afterTokensVal
         );
     }
 }
