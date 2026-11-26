@@ -738,9 +738,9 @@ fn run_command_stats_show_existing_record() {
         Ok(id) => id,
         Err(_) => return,
     };
-    let result = run_command(Commands::Stats(StatsCommands::Show { id }));
+    let resultValue = run_command(Commands::Stats(StatsCommands::Show { id }));
     // before_text and after_text are set above, so format_show succeeds.
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
