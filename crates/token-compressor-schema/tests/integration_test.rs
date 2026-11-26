@@ -53,8 +53,8 @@ fn test_compress_simple_schema() {
 
 #[test]
 fn test_compress_nested_properties() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "nested",
             "parameters": {
@@ -79,25 +79,25 @@ fn test_compress_nested_properties() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
 
     // Nested structure preserved
     assert!(
-        result
+        resultValue
             .pointer("/function/parameters/properties/address/properties/street")
             .is_some()
     );
 
     // Titles removed at all levels
     assert!(
-        result
+        resultValue
             .pointer("/function/parameters/properties/address")
             .unwrap()
             .get("title")
             .is_none()
     );
     assert!(
-        result
+        resultValue
             .pointer("/function/parameters/properties/address/properties/street")
             .unwrap()
             .get("title")
