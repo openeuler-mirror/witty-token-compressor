@@ -768,8 +768,8 @@ fn run_command_stats_summary_json() {
 #[test]
 fn run_command_stats_list() {
     let _guard = match TempDbGuard::new() { Some(g) => g, None => return };
-    let result = run_command(Commands::Stats(StatsCommands::List { limit: 5 }));
-    assert!(result.is_ok());
+    let resultValue = run_command(Commands::Stats(StatsCommands::List { limit: 5 }));
+    assert!(resultValue.is_ok());
 }
 
 #[test]
