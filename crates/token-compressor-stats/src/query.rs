@@ -35,30 +35,30 @@ pub fn format_summary(
 ) -> String {
     let total = StatsSummary::from_records(records);
 
-    let mut output = String::new();
+    let mut outputBuf = String::new();
 
     if let Some(t) = title {
-        output.push_str(t);
-        output.push('\n');
-        output.push_str(&"=".repeat(60));
-        output.push('\n');
+        outputBuf.push_str(t);
+        outputBuf.push('\n');
+        outputBuf.push_str(&"=".repeat(60));
+        outputBuf.push('\n');
     }
 
-    output.push_str(&format!("Total Records: {}\n\n", total.total_records));
+    outputBuf.push_str(&format!("Total Records: {}\n\n", total.total_records));
 
-    output.push_str("Character Savings:\n");
-    output.push_str(&format!("  Before: {} chars\n", total.total_before_chars));
-    output.push_str(&format!("  After:  {} chars\n", total.total_after_chars));
-    output.push_str(&format!(
+    outputBuf.push_str("Character Savings:\n");
+    outputBuf.push_str(&format!("  Before: {} chars\n", total.total_before_chars));
+    outputBuf.push_str(&format!("  After:  {} chars\n", total.total_after_chars));
+    outputBuf.push_str(&format!(
         "  Saved:  {} chars ({:.1}%)\n\n",
         total.chars_saved(),
         total.chars_percent()
     ));
 
-    output.push_str("Token Savings:\n");
-    output.push_str(&format!("  Before: {} tokens\n", total.total_before_tokens));
-    output.push_str(&format!("  After:  {} tokens\n", total.total_after_tokens));
-    output.push_str(&format!(
+    outputBuf.push_str("Token Savings:\n");
+    outputBuf.push_str(&format!("  Before: {} tokens\n", total.total_before_tokens));
+    outputBuf.push_str(&format!("  After:  {} tokens\n", total.total_after_tokens));
+    outputBuf.push_str(&format!(
         "  Saved:  {} tokens ({:.1}%)\n\n",
         total.tokens_saved(),
         total.tokens_percent()
@@ -76,22 +76,22 @@ pub fn format_summary(
         entry.total_after_tokens += r.after_tokens;
     }
 
-    output.push_str("Breakdown by Operation:\n");
-    output.push_str(&"-".repeat(40));
-    output.push('\n');
+    outputBuf.push_str("Breakdown by Operation:\n");
+    outputBuf.push_str(&"-".repeat(40));
+    outputBuf.push('\n');
 
     let mut ops: Vec<_> = by_op.iter().collect();
     ops.sort_by_key(|b| std::cmp::Reverse(b.1.total_records));
 
     for (op, s) in ops {
-        output.push_str(&format!("  {}: {} records\n", op, s.total_records));
-        output.push_str(&format!(
+        outputBuf.push_str(&format!("  {}: {} records\n", op, s.total_records));
+        outputBuf.push_str(&format!(
             "    Chars: {} -> {} (-{:.1}%)\n",
             s.total_before_chars,
             s.total_after_chars,
             s.chars_percent()
         ));
-        output.push_str(&format!(
+        outputBuf.push_str(&format!(
             "    Tokens: {} -> {} (-{:.1}%)\n",
             s.total_before_tokens,
             s.total_after_tokens,
@@ -107,27 +107,27 @@ pub fn format_summary(
             0.0
         };
 
-        output.push('\n');
-        output.push_str("Overall Savings vs Total Consumption:\n");
-        output.push_str(&format!(
+        outputBuf.push('\n');
+        outputBuf.push_str("Overall Savings vs Total Consumption:\n");
+        outputBuf.push_str(&format!(
             "  Session Total:      {} tokens\n",
             format_num(session_total)
         ));
-        output.push_str(&format!(
+        outputBuf.push_str(&format!(
             "  Tool Response:      {} tokens ({:.1}% of session)\n",
             format_num(total.total_before_tokens),
             tool_share,
         ));
-        output.push_str(&format!(
+        outputBuf.push_str(&format!(
             "  TokenCompressor Saved:    {} tokens\n",
             format_num(total.tokens_saved())
         ));
-        output.push('\n');
-        output.push_str(&format!(
+        outputBuf.push('\n');
+        outputBuf.push_str(&format!(
             "  Compression Rate:   {:.1}%  (within tool responses only)\n",
             total.tokens_percent()
         ));
-        output.push_str(&format!(
+        outputBuf.push_str(&format!(
             "  Actual Savings:     {:.1}%  ({:.1}% x {:.1}%) of total session\n",
             total.actual_savings_percent(session_total),
             total.tokens_percent(),
@@ -135,7 +135,7 @@ pub fn format_summary(
         ));
     }
 
-    output
+    outputBuf
 }
 
 /// Format summary as machine-readable JSON.
