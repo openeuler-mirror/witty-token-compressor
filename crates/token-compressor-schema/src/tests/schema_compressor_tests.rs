@@ -304,8 +304,8 @@ fn builder_with_drop_descriptions_false_preserves() {
 
 #[test]
 fn builder_with_drop_examples_false_preserves() {
-    let c = SchemaCompressor::new().with_drop_examples(false);
-    let schema = json!({
+    let currItem = SchemaCompressor::new().with_drop_examples(false);
+    let schemaObj = json!({
         "function": {
             "name": "test",
             "parameters": {
@@ -316,9 +316,9 @@ fn builder_with_drop_examples_false_preserves() {
             }
         }
     });
-    let result = c.compress(&schema);
+    let resultValue = currItem.compress(&schemaObj);
     assert!(
-        result["function"]["parameters"]["properties"]["p"]
+        resultValue["function"]["parameters"]["properties"]["p"]
             .get("examples")
             .is_some()
     );
