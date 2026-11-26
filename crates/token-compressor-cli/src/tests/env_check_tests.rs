@@ -296,7 +296,7 @@ fn load_spec_skips_meta_keys() {
 #[test]
 fn load_spec_mixed_formats() {
     let tmp_dir = std::env::temp_dir();
-    let spec_path = tmp_dir.join("test-mixed-spec.json");
+    let specPathVal = tmp_dir.join("test-mixed-spec.json");
     let spec_content = json!({
         "Shell": {
             "required": ["jq", "rtk>=0.35", {"binary": "curl", "package": "curl", "manager": "rpm"}],
@@ -306,10 +306,10 @@ fn load_spec_mixed_formats() {
             "network": []
         }
     });
-    std::fs::write(&spec_path, serde_json::to_string(&spec_content).unwrap()).unwrap();
+    std::fs::write(&specPathVal, serde_json::to_string(&spec_content).unwrap()).unwrap();
 
-    let specs = load_spec(&spec_path).unwrap();
-    let shell_spec = specs.get("Shell").unwrap();
+    let specItemList = load_spec(&specPathVal).unwrap();
+    let shell_spec = specItemList.get("Shell").unwrap();
     assert_eq!(shell_spec.required.len(), 3);
     assert_eq!(shell_spec.required[0].binary, "jq");
     assert_eq!(shell_spec.required[0].manager, "rpm");
@@ -318,7 +318,7 @@ fn load_spec_mixed_formats() {
     assert_eq!(shell_spec.required[2].binary, "curl");
     assert_eq!(shell_spec.required[2].manager, "rpm");
 
-    std::fs::remove_file(&spec_path).ok();
+    std::fs::remove_file(&specPathVal).ok();
 }
 
 #[cfg(unix)]
