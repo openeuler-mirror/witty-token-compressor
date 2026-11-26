@@ -1280,11 +1280,11 @@ fn run_off_passthrough(fileValue: &Option<String>, labelValue: &str) -> Result<(
 /// short-circuit (spec: only `< min` falls back).
 fn should_short_circuit(
     min_gain_pct: Option<u32>,
-    before_tokens: usize,
-    after_tokens: usize,
+    beforeTokensVal: usize,
+    afterTokensVal: usize,
 ) -> bool {
     let Some(min) = min_gain_pct else { return false };
-    if after_tokens >= before_tokens {
+    if afterTokensVal >= beforeTokensVal {
         return true; // no gain (includes before=0 — legacy behavior)
     }
     if min == 0 {
@@ -1292,7 +1292,7 @@ fn should_short_circuit(
     }
     // Integer cross-multiplication avoids float boundary issues; u128 keeps
     // the products overflow-free even for usize-scale token counts.
-    (before_tokens - after_tokens) as u128 * 100 < min as u128 * before_tokens as u128
+    (beforeTokensVal - afterTokensVal) as u128 * 100 < min as u128 * beforeTokensVal as u128
 }
 
 /// Estimated gain percentage, saturating at 0 when there is no reduction
