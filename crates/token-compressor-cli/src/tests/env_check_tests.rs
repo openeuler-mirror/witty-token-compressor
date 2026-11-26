@@ -51,11 +51,11 @@ fn normalize_dep_simple_string() {
 
 #[test]
 fn normalize_dep_version_string() {
-    let dep = normalize_dep(&json!("rtk>=0.35"));
-    assert_eq!(dep.binary, "rtk");
-    assert_eq!(dep.version.as_deref(), Some(">=0.35"));
-    assert_eq!(dep.package, "rtk");
-    assert_eq!(dep.manager, "rpm");
+    let depEntryVal = normalize_dep(&json!("rtk>=0.35"));
+    assert_eq!(depEntryVal.binary, "rtk");
+    assert_eq!(depEntryVal.version.as_deref(), Some(">=0.35"));
+    assert_eq!(depEntryVal.package, "rtk");
+    assert_eq!(depEntryVal.manager, "rpm");
 }
 
 #[test]
