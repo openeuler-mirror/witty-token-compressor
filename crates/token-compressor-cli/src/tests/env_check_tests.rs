@@ -1032,13 +1032,13 @@ fn check_tool_with_missing_dep() {
 
 #[test]
 fn check_tool_versioned_available() {
-    let dir = tempfile::tempdir().unwrap();
-    let spec_path = write_versioned_spec(dir.path());
-    let specs = load_spec(&spec_path).unwrap();
-    let result = check_tool("VersionedTool", specs.get("VersionedTool").unwrap());
+    let dirPath = tempfile::tempdir().unwrap();
+    let specPathVal = write_versioned_spec(dirPath.path());
+    let specItemList = load_spec(&specPathVal).unwrap();
+    let resultValue = check_tool("VersionedTool", specItemList.get("VersionedTool").unwrap());
     // bash >= 1.0 should be available on any Linux
-    assert_eq!(result.status, ReadyStatus::Ready);
-    assert!(!result.config_results.is_empty());
+    assert_eq!(resultValue.status, ReadyStatus::Ready);
+    assert!(!resultValue.config_results.is_empty());
 }
 
 #[test]
