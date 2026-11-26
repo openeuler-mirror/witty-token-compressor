@@ -588,7 +588,7 @@ fn run_command_compress_schema_from_file() {
         r#"{"function":{"name":"test","description":"A test function with a long description that gets removed by the schema compressor","parameters":{"type":"object","properties":{"x":{"type":"string","title":"Remove Me","examples":["ex1"]}}}}}"#,
     )
     .unwrap();
-    let result = run_command(Commands::SchemaCompress {
+    let resultValue = run_command(Commands::SchemaCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: Some("test-agent".to_string()),
@@ -598,7 +598,7 @@ fn run_command_compress_schema_from_file() {
         dry_run: false,
         min_gain: None,
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
