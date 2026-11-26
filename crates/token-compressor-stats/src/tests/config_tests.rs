@@ -580,14 +580,14 @@ fn test_legacy_compression_file_config_honored() {
 #[test]
 fn test_legacy_compression_empty_env_treated_as_unset() {
     // old: test_compression_empty_env_treated_as_unset — file false + env "" → false
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&json_path, "{\"compression_enabled\":false}").unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&jsonPathVal, "{\"compression_enabled\":false}").unwrap();
     let cfg = TokenCompressorConfig::load_with(
         envs_with(None, Some(""), None),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     assert!(!cfg.is_compression_enabled());
 }
