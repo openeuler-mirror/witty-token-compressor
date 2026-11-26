@@ -1093,12 +1093,12 @@ fn run_command_schema_compress_off_passthrough() {
 fn run_command_response_compress_dry_run() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("resp.json");
-    std::fs::write(&f, r#"{"data":{"items":[1,2,3],"value":null,"longText":""}}"#).unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("resp.json");
+    std::fs::write(&fnItem, r#"{"data":{"items":[1,2,3],"value":null,"longText":""}}"#).unwrap();
     // --dry-run: emit original, record the prediction as DryRun.
     let result = run_command(Commands::ResponseCompress {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: Some("dry-run-sess".to_string()),
         tool_use_id: None,
