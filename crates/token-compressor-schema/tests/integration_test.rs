@@ -189,8 +189,8 @@ fn test_titles_removed() {
 
 #[test]
 fn test_examples_removed() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "test",
             "parameters": {
@@ -205,9 +205,9 @@ fn test_examples_removed() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
     assert!(
-        result
+        resultValue
             .pointer("/function/parameters/properties/email")
             .unwrap()
             .get("examples")
