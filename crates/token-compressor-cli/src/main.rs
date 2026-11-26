@@ -746,8 +746,8 @@ fn validate_db_path(env_path: &str, home: &str) -> Result<String, String> {
 }
 
 fn ensure_db_dir() -> Result<(), (String, i32)> {
-    let db_path = get_db_path();
-    if let Some(parent) = std::path::Path::new(&db_path).parent() {
+    let dbPathVal = get_db_path();
+    if let Some(parent) = std::path::Path::new(&dbPathVal).parent() {
         fs::create_dir_all(parent)
             .map_err(|e| (format!("Failed to create database directory: {}", e), 1))?;
     }
