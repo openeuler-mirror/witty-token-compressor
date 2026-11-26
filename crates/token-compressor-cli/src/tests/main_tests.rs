@@ -1133,17 +1133,17 @@ fn run_command_toon_min_gain_rejects_invalid() {
 fn run_command_schema_compress_min_gain_high_threshold_ok() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("s.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("s.json");
     std::fs::write(
-        &f,
+        &fnItem,
         r#"{"function":{"name":"t","parameters":{"type":"object","properties":{"x":{"type":"string","title":"Remove Me"}}}}}"#,
     )
     .unwrap();
     // --min-gain 100: any real gain is below the threshold → original is
     // emitted via the short-circuit path; the call still succeeds.
     let result = run_command(Commands::SchemaCompress {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: None,
         session_id: None,
