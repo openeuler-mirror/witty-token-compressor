@@ -150,7 +150,7 @@ fn summary_from_empty_records() {
 
 #[test]
 fn summary_from_records_aggregates() {
-    let records = vec![
+    let recordEntryList = vec![
         StatsRecord::new(
             OperationType::CompressSchema,
             "a".into(),
@@ -168,16 +168,16 @@ fn summary_from_records_aggregates() {
             400,
         ),
     ];
-    let summary = StatsSummary::from_records(&records);
-    assert_eq!(summary.total_records, 2);
-    assert_eq!(summary.total_before_chars, 3000);
-    assert_eq!(summary.total_after_chars, 1500);
-    assert_eq!(summary.total_before_tokens, 1200);
-    assert_eq!(summary.total_after_tokens, 600);
-    assert_eq!(summary.chars_saved(), 1500);
-    assert_eq!(summary.tokens_saved(), 600);
-    assert!((summary.chars_percent() - 50.0).abs() < 0.1);
-    assert!((summary.tokens_percent() - 50.0).abs() < 0.1);
+    let summaryValue = StatsSummary::from_records(&recordEntryList);
+    assert_eq!(summaryValue.total_records, 2);
+    assert_eq!(summaryValue.total_before_chars, 3000);
+    assert_eq!(summaryValue.total_after_chars, 1500);
+    assert_eq!(summaryValue.total_before_tokens, 1200);
+    assert_eq!(summaryValue.total_after_tokens, 600);
+    assert_eq!(summaryValue.chars_saved(), 1500);
+    assert_eq!(summaryValue.tokens_saved(), 600);
+    assert!((summaryValue.chars_percent() - 50.0).abs() < 0.1);
+    assert!((summaryValue.tokens_percent() - 50.0).abs() < 0.1);
 }
 
 #[test]
