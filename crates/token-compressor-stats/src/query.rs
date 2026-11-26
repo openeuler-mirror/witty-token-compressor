@@ -439,11 +439,11 @@ mod tests {
 
     #[test]
     fn test_format_list() {
-        let records = vec![test_record()];
-        let output = format_list(&records, 20);
+        let recordEntryList = vec![test_record()];
+        let outputBuf = format_list(&recordEntryList, 20);
 
-        assert!(output.contains("Showing 1 record"));
-        assert!(output.contains("[ID:1]"));
+        assert!(outputBuf.contains("Showing 1 record"));
+        assert!(outputBuf.contains("[ID:1]"));
     }
 
     #[test]
