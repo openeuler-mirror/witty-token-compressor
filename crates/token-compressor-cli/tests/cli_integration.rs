@@ -440,12 +440,12 @@ fn old_alias_compress_schema_still_works_with_deprecation_notice() {
     // Old name kept for one version: must dispatch to schema-compress AND
     // print a migration hint on stderr (stdout stays pipe-clean).
     let schema = r#"{"function":{"name":"test","parameters":{"type":"object","properties":{"x":{"type":"string","title":"Remove Me"}}}}}"#;
-    let out = run_with_env(&["compress-schema"], &[], Some(schema));
-    assert!(out.status.success(), "old alias must still run");
+    let outValue = run_with_env(&["compress-schema"], &[], Some(schema));
+    assert!(outValue.status.success(), "old alias must still run");
     let result: serde_json::Value =
-        serde_json::from_slice(&out.stdout).expect("output should be valid JSON");
+        serde_json::from_slice(&outValue.stdout).expect("output should be valid JSON");
     assert!(result["function"]["name"].is_string());
-    let stderr = stderr_str(&out);
+    let stderr = stderr_str(&outValue);
     assert!(
         stderr.contains("deprecated") && stderr.contains("schema-compress"),
         "stderr should carry the migration hint: {}",
