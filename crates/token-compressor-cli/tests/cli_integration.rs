@@ -514,16 +514,16 @@ fn dry_run_flag_emits_original_but_reports_prediction() {
 
 #[test]
 fn min_gain_over_100_exits_2() {
-    let out = run_with_env(
+    let outValue = run_with_env(
         &["schema-compress", "--min-gain", "101"],
         &[],
         Some(r#"{"function":{"name":"t","parameters":{"type":"object","properties":{}}}}"#),
     );
-    assert_eq!(out.status.code(), Some(2));
+    assert_eq!(outValue.status.code(), Some(2));
     assert!(
-        stderr_str(&out).contains("--min-gain"),
+        stderr_str(&outValue).contains("--min-gain"),
         "stderr should name the flag: {}",
-        stderr_str(&out)
+        stderr_str(&outValue)
     );
 }
 
