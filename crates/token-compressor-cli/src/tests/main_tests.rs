@@ -1049,23 +1049,23 @@ fn renamed_command_notice_detects_old_names() {
 
 #[test]
 fn effective_min_gain_priority_and_validation() {
-    let config = TokenCompressorConfig::default();
+    let configStruct = TokenCompressorConfig::default();
     // CLI value wins over the config chain — even when [short_circuit] is
     // disabled in config (flag = highest-priority temporary override).
-    assert_eq!(effective_min_gain(Some(50), &config).unwrap(), Some(50));
+    assert_eq!(effective_min_gain(Some(50), &configStruct).unwrap(), Some(50));
     let mut disabled = TokenCompressorConfig::default();
     disabled.short_circuit.enabled = false;
     assert_eq!(effective_min_gain(Some(0), &disabled).unwrap(), Some(0));
     // No CLI flag → fall through to the config chain (env > file > default).
     assert_eq!(
-        effective_min_gain(None, &config).unwrap(),
-        config.min_gain_pct()
+        effective_min_gain(None, &configStruct).unwrap(),
+        configStruct.min_gain_pct()
     );
     assert_eq!(effective_min_gain(None, &disabled).unwrap(), None);
     // Same contract as `config set short_circuit.min_gain_pct`: >100 rejected.
-    let err = effective_min_gain(Some(101), &config).unwrap_err();
-    assert_eq!(err.1, 2);
-    assert!(err.0.contains("--min-gain"));
+    let errValue = effective_min_gain(Some(101), &configStruct).unwrap_err();
+    assert_eq!(errValue.1, 2);
+    assert!(errValue.0.contains("--min-gain"));
 }
 
 #[test]
