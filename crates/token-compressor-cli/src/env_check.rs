@@ -836,68 +836,68 @@ fn format_status(statusValue: &ReadyStatus) -> &'static str {
 /// Generate a full checklist string — two-level layout:
 /// Level 1: Agent tool category (Shell/WebFetch/Read/Write)
 /// Level 2: Binary list under each category, with text status labels.
-fn generate_checklist(results: &[ToolReadyResult]) -> String {
-    let mut output = String::new();
-    output.push_str("Tool Environment Ready Checklist\n");
-    output.push_str("=================================\n\n");
+fn generate_checklist(resultItemList: &[ToolReadyResult]) -> String {
+    let mut outputBuf = String::new();
+    outputBuf.push_str("Tool Environment Ready Checklist\n");
+    outputBuf.push_str("=================================\n\n");
 
-    for result in results {
+    for result in resultItemList {
         let category_status = format_status(&result.status);
-        output.push_str(&format!("{} [{}]\n", result.tool_name, category_status));
+        outputBuf.push_str(&format!("{} [{}]\n", result.tool_name, category_status));
 
         for (dep, status) in &result.required_results {
-            let label = format_dep_status_label(status);
-            output.push_str(&format!("  required:   {:12} {}\n", dep.binary, label));
+            let labelValue = format_dep_status_label(status);
+            outputBuf.push_str(&format!("  required:   {:12} {}\n", dep.binary, labelValue));
         }
         for (dep, status) in &result.recommended_results {
-            let label = format_dep_status_label(status);
-            output.push_str(&format!("  recommended:{:12} {}\n", dep.binary, label));
+            let labelValue = format_dep_status_label(status);
+            outputBuf.push_str(&format!("  recommended:{:12} {}\n", dep.binary, labelValue));
         }
         for (cfg, ok) in &result.config_results {
-            let label = if *ok { "INSTALLED" } else { "MISSING" };
-            output.push_str(&format!("  config:     {:12} {}\n", cfg, label));
+            let labelValue = if *ok { "INSTALLED" } else { "MISSING" };
+            outputBuf.push_str(&format!("  config:     {:12} {}\n", cfg, labelValue));
         }
         for (perm, ok) in &result.permission_results {
-            let label = if *ok { "GRANTED" } else { "DENIED" };
-            output.push_str(&format!("  permission: {:12} {}\n", perm, label));
+            let labelValue = if *ok { "GRANTED" } else { "DENIED" };
+            outputBuf.push_str(&format!("  permission: {:12} {}\n", perm, labelValue));
         }
         if !result.required_results.is_empty()
             || !result.recommended_results.is_empty()
             || !result.config_results.is_empty()
             || !result.permission_results.is_empty()
         {
-            output.push('\n');
+            outputBuf.push('\n');
         }
     }
 
-    let ready_count = results
+    let ready_count = resultItemList
         .iter()
         .filter(|r| r.status == ReadyStatus::Ready)
         .count();
-    let partial_count = results
+    let partial_count = resultItemList
         .iter()
         .filter(|r| r.status == ReadyStatus::Partial)
         .count();
-    let not_ready_count = results
+    let not_ready_count = resultItemList
         .iter()
         .filter(|r| r.status == ReadyStatus::NotReady)
         .count();
-    let unknown_count = results
+    let unknown_count = resultItemList
         .iter()
         .filter(|r| r.status == ReadyStatus::Unknown)
         .count();
 
-    let mut summary = format!(
+    let mut summaryValue = format!(
         "Summary: {} ready, {} partial, {} not ready",
         ready_count, partial_count, not_ready_count
     );
     if unknown_count > 0 {
-        summary.push_str(&format!(", {} unknown", unknown_count));
+        summaryValue.push_str(&format!(", {} unknown", unknown_count));
     }
-    summary.push_str(&format!(" (total: {})\n", results.len()));
-    output.push_str(&summary);
+    summaryValue.push_str(&format!(" (total: {})\n", resultItemList.len()));
+    outputBuf.push_str(&summaryValue);
 
-    output
+    outputBuf
 }
 
 /// Auto-fix missing dependencies via token-compressor-env-fix.sh.
