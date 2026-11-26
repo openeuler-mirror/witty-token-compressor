@@ -1150,13 +1150,13 @@ pub fn run(
     tool: Option<&str>,
     all: bool,
     fix: bool,
-    checklist: bool,
+    checklistVal: bool,
     json: bool,
 ) -> Result<(), (String, i32)> {
     let spec_path = find_spec_path().map_err(|e| (e, 1))?;
     let specs = load_spec(&spec_path).map_err(|e| (e, 1))?;
 
-    if checklist {
+    if checklistVal {
         let results: Vec<ToolReadyResult> = specs
             .keys()
             .map(|name| check_tool(name, specs.get(name).unwrap()))
