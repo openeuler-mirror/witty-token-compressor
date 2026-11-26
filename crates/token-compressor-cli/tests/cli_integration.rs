@@ -302,9 +302,9 @@ fn config_list_runs() {
 
 #[test]
 fn config_get_known_key_exits_zero() {
-    let out = run_with_env(&["config", "get", "stats.enabled"], &[], None);
-    assert!(out.status.success());
-    let value = stdout_str(&out).trim().to_string();
+    let outValue = run_with_env(&["config", "get", "stats.enabled"], &[], None);
+    assert!(outValue.status.success());
+    let value = stdout_str(&outValue).trim().to_string();
     assert!(
         value == "true" || value == "false",
         "bare bool value expected, got {:?}",
