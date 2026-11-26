@@ -698,10 +698,10 @@ fn run_command_decompress_toon_from_file() {
     let toon_encoded = toon_format::encode_default(&valueEntry).unwrap();
     let toon_f = dirPath.path().join("input.toon");
     std::fs::write(&toon_f, &toon_encoded).unwrap();
-    let result = run_command(Commands::DecompressToon {
+    let resultValue = run_command(Commands::DecompressToon {
         file: Some(toon_f.to_str().unwrap().to_string()),
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
