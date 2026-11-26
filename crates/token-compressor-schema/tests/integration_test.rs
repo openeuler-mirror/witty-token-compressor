@@ -243,19 +243,19 @@ fn test_enum_values_preserved() {
 
 #[test]
 fn test_empty_input_no_panic() {
-    let compressor = SchemaCompressor::new();
+    let compressorObj = SchemaCompressor::new();
 
     // Empty object
-    let r = compressor.compress(&json!({}));
-    assert!(r.is_object());
+    let resItem = compressorObj.compress(&json!({}));
+    assert!(resItem.is_object());
 
     // Null
-    let r = compressor.compress(&Value::Null);
-    assert!(r.is_null());
+    let resItem = compressorObj.compress(&Value::Null);
+    assert!(resItem.is_null());
 
     // Empty function wrapper
-    let r = compressor.compress(&json!({"function": {}}));
-    assert!(r["function"].is_object());
+    let resItem = compressorObj.compress(&json!({"function": {}}));
+    assert!(resItem["function"].is_object());
 }
 
 // ============================================================
