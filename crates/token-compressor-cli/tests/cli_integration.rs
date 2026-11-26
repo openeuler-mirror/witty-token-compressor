@@ -151,9 +151,9 @@ fn compress_response_from_file() {
         .output()
         .unwrap();
     assert!(output.status.success());
-    let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert!(result.get("key").is_some());
-    assert!(result.get("empty").is_none());
+    let resultValue: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert!(resultValue.get("key").is_some());
+    assert!(resultValue.get("empty").is_none());
 }
 
 #[test]
