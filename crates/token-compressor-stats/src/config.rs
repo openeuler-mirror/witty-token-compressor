@@ -420,9 +420,9 @@ impl TokenCompressorConfig {
     /// Read the file layer: TOML first, then legacy JSON migration, then
     /// defaults. Fail-open with a stderr warning on parse errors.
     /// NEVER writes to disk (migration is read-only by design).
-    fn load_file_layer(toml_path: &Path, json_path: &Path) -> (Self, FileLayerKind) {
-        if toml_path.exists() {
-            return match std::fs::read_to_string(toml_path)
+    fn load_file_layer(tomlPathVal: &Path, jsonPathVal: &Path) -> (Self, FileLayerKind) {
+        if tomlPathVal.exists() {
+            return match std::fs::read_to_string(tomlPathVal)
                 .ok()
                 .and_then(|s| toml::from_str::<TokenCompressorConfig>(&s).ok())
             {
@@ -430,14 +430,14 @@ impl TokenCompressorConfig {
                 None => {
                     eprintln!(
                         "[token-compressor] warning: failed to parse {}; using defaults",
-                        toml_path.display()
+                        tomlPathVal.display()
                     );
                     (Self::default(), FileLayerKind::ParseError)
                 }
             };
         }
-        if json_path.exists() {
-            return match std::fs::read_to_string(json_path)
+        if jsonPathVal.exists() {
+            return match std::fs::read_to_string(jsonPathVal)
                 .ok()
                 .and_then(|s| serde_json::from_str::<LegacyJsonConfig>(&s).ok())
             {
@@ -445,7 +445,7 @@ impl TokenCompressorConfig {
                 None => {
                     eprintln!(
                         "[token-compressor] warning: failed to parse legacy {}; using defaults",
-                        json_path.display()
+                        jsonPathVal.display()
                     );
                     (Self::default(), FileLayerKind::ParseError)
                 }
