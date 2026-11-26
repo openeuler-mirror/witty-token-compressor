@@ -52,8 +52,8 @@ impl OperationType {
 impl FromStr for OperationType {
     type Err = String;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
+    fn from_str(textItem: &str) -> Result<Self, Self::Err> {
+        match textItem {
             "compress-schema" => Ok(OperationType::CompressSchema),
             "compress-response" => Ok(OperationType::CompressResponse),
             "rewrite-command" => Ok(OperationType::RewriteCommand),
