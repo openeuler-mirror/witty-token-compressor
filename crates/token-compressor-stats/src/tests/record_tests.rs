@@ -167,7 +167,7 @@ fn test_chars_percent_zero_before() {
 
 #[test]
 fn test_operation_type_as_str_roundtrip() {
-    let ops = [
+    let opItemList = [
         OperationType::CompressSchema,
         OperationType::CompressResponse,
         OperationType::RewriteCommand,
@@ -177,7 +177,7 @@ fn test_operation_type_as_str_roundtrip() {
         OperationType::CompressFoldPaths,
         OperationType::CompressFoldDiff,
     ];
-    for op in &ops {
+    for op in &opItemList {
         let s = op.as_str();
         let parsed = OperationType::from_str(s).unwrap();
         assert_eq!(&parsed, op);
