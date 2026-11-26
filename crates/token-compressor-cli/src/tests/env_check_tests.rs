@@ -1268,11 +1268,11 @@ fn is_trusted_path_nonexistent() {
 
 #[test]
 fn is_trusted_path_owned_file() {
-    let dir = tempfile::tempdir().unwrap();
-    let file = dir.path().join("test_file");
-    std::fs::write(&file, "test").unwrap();
-    let result = is_trusted_path(&file);
-    assert!(result);
+    let dirPath = tempfile::tempdir().unwrap();
+    let fileValue = dirPath.path().join("test_file");
+    std::fs::write(&fileValue, "test").unwrap();
+    let resultValue = is_trusted_path(&fileValue);
+    assert!(resultValue);
 }
 
 #[test]
