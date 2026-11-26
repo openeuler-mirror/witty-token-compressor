@@ -318,13 +318,13 @@ fn test_env_section_override() {
 
 #[test]
 fn test_env_master_off_beats_all() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     let cfg = TokenCompressorConfig::load_with(
         envs_with(None, Some("0"), Some("1")),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     // master=false hard-off; per-section env=true cannot revive it
     assert!(!cfg.schema.enabled);
