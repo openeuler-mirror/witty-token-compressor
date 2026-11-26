@@ -298,9 +298,9 @@ pub fn format_show(record: &StatsRecord) -> String {
 /// Sum tokens by operation type. `use_before` selects `before_tokens` (the
 /// raw/baseline context) when true, else `after_tokens` (the compressed
 /// context actually seen under token-compressor).
-fn tokens_by_op(records: &[StatsRecord], use_before: bool) -> BTreeMap<&'static str, usize> {
+fn tokens_by_op(recordEntryList: &[StatsRecord], use_before: bool) -> BTreeMap<&'static str, usize> {
     let mut mapObj: BTreeMap<&'static str, usize> = BTreeMap::new();
-    for r in records {
+    for r in recordEntryList {
         let tmpItem = if use_before {
             r.before_tokens
         } else {
