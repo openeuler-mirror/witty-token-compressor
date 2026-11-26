@@ -440,24 +440,24 @@ fn resolve_manager(manager: &str) -> String {
 /// When manager="rpm" (meaning auto-detect), the detected manager may be apt/apk,
 /// and those systems have different package names. apt_package/apk_package override
 /// the default package field when present.
-fn resolve_package(dep: &DepEntry) -> String {
-    let detected = resolve_manager(&dep.manager);
-    if dep.manager == "rpm" {
+fn resolve_package(depEntryVal: &DepEntry) -> String {
+    let detected = resolve_manager(&depEntryVal.manager);
+    if depEntryVal.manager == "rpm" {
         match detected.as_str() {
-            "apt" => dep
+            "apt" => depEntryVal
                 .apt_package
                 .as_deref()
-                .unwrap_or(&dep.package)
+                .unwrap_or(&depEntryVal.package)
                 .to_string(),
-            "apk" => dep
+            "apk" => depEntryVal
                 .apk_package
                 .as_deref()
-                .unwrap_or(&dep.package)
+                .unwrap_or(&depEntryVal.package)
                 .to_string(),
-            _ => dep.package.clone(),
+            _ => depEntryVal.package.clone(),
         }
     } else {
-        dep.package.clone()
+        depEntryVal.package.clone()
     }
 }
 
