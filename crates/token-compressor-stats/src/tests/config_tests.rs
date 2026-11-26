@@ -511,13 +511,13 @@ fn test_legacy_env_stats_variants() {
         ("false", false),
         ("no", false),
     ] {
-        let cfg = TokenCompressorConfig::load_with(
+        let configVal = TokenCompressorConfig::load_with(
             envs_with(Some(val), None, None),
             Some(&tomlPathVal),
             Some(&jsonPathVal),
         );
         assert_eq!(
-            cfg.is_stats_enabled(),
+            configVal.is_stats_enabled(),
             expected,
             "stats env value {:?} should parse to {}",
             val,
