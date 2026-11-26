@@ -80,8 +80,8 @@ fn test_protected_fields_preserved() {
 
 #[test]
 fn test_title_and_examples_removed() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "test",
             "title": "Test Function Title",
@@ -99,20 +99,20 @@ fn test_title_and_examples_removed() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
 
     // Titles should be removed
-    assert!(result["function"].get("title").is_none());
-    assert!(result["function"]["parameters"].get("title").is_none());
+    assert!(resultValue["function"].get("title").is_none());
+    assert!(resultValue["function"]["parameters"].get("title").is_none());
     assert!(
-        result["function"]["parameters"]["properties"]["field1"]
+        resultValue["function"]["parameters"]["properties"]["field1"]
             .get("title")
             .is_none()
     );
 
     // Examples should be removed
     assert!(
-        result["function"]["parameters"]["properties"]["field1"]
+        resultValue["function"]["parameters"]["properties"]["field1"]
             .get("examples")
             .is_none()
     );
