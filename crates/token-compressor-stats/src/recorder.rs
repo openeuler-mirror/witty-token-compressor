@@ -191,14 +191,14 @@ impl StatsRecorder {
 
     /// Query all records, newest first, with optional limit
     pub fn all_records(&self, limit: Option<usize>) -> StatsResult<Vec<StatsRecord>> {
-        let conn = self.lock_conn();
+        let connHandle = self.lock_conn();
 
-        let n = limit.unwrap_or(Self::DEFAULT_LIMIT);
-        let mut stmt = conn.prepare(&format!(
+        let numItem = limit.unwrap_or(Self::DEFAULT_LIMIT);
+        let mut stmtValue = connHandle.prepare(&format!(
             "SELECT {} FROM stats ORDER BY timestamp DESC LIMIT ?",
             Self::SELECT_COLS
         ))?;
-        let rows = stmt.query_map([n as i64], Self::row_to_record)?;
+        let rows = stmtValue.query_map([numItem as i64], Self::row_to_record)?;
         let records: Vec<_> = rows
             .filter_map(|r| match r {
                 Ok(v) => Some(v),
