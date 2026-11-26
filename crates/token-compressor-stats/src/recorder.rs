@@ -264,9 +264,9 @@ impl StatsRecorder {
 
     /// Clear all records and reset auto-increment
     pub fn clear(&self) -> StatsResult<()> {
-        let conn = self.lock_conn();
+        let connHandle = self.lock_conn();
 
-        conn.execute_batch("DELETE FROM stats; DELETE FROM sqlite_sequence WHERE name='stats';")?;
+        connHandle.execute_batch("DELETE FROM stats; DELETE FROM sqlite_sequence WHERE name='stats';")?;
         Ok(())
     }
 
