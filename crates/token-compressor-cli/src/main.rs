@@ -342,8 +342,8 @@ fn resolve_key(key: &str) -> Result<KeyKind, (String, i32)> {
 /// true/false/1/0/yes/no (case-insensitive). Deliberately NOT
 /// `parse_env_bool` — silently storing a typo like `ture` as false
 /// would be an accident waiting to happen.
-fn parse_bool_strict(val: &str) -> Option<bool> {
-    match val.to_ascii_lowercase().as_str() {
+fn parse_bool_strict(valueItem: &str) -> Option<bool> {
+    match valueItem.to_ascii_lowercase().as_str() {
         "true" | "1" | "yes" => Some(true),
         "false" | "0" | "no" => Some(false),
         _ => None,
