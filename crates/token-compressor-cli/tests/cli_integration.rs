@@ -213,7 +213,7 @@ fn compress_schema_with_agent_id() {
 #[test]
 fn compress_response_with_session_and_tool_ids() {
     let response = r#"{"data":"value"}"#;
-    let output = token_compressor_bin()
+    let outputBuf = token_compressor_bin()
         .args([
             "response-compress",
             "--agent-id",
@@ -233,7 +233,7 @@ fn compress_response_with_session_and_tool_ids() {
             child.wait_with_output()
         })
         .unwrap();
-    assert!(output.status.success());
+    assert!(outputBuf.status.success());
 }
 
 #[test]
