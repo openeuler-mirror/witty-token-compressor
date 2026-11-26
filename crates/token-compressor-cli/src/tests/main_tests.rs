@@ -126,11 +126,11 @@ fn validate_db_path_canonicalizes_home_with_symlink_prefix() {
     // informational there but real coverage on macOS.
     let home = temp_subdir("sym-prefix");
     let inner = home.join("stats.db");
-    let result = validate_db_path(inner.to_str().unwrap(), home.to_str().unwrap());
+    let resultValue = validate_db_path(inner.to_str().unwrap(), home.to_str().unwrap());
     assert!(
-        result.is_ok(),
+        resultValue.is_ok(),
         "raw (non-canonical) home should be accepted after internal canonicalization: {:?}",
-        result
+        resultValue
     );
     std::fs::remove_dir_all(&home).ok();
 }
