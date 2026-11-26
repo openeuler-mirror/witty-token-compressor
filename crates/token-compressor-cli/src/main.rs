@@ -940,14 +940,14 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                     json,
                     compare,
                 } => {
-                    let recorder = open_recorder()?;
+                    let recorderHandle = open_recorder()?;
                     if let Some(sessions) = compare {
                         let baseline_sid = sessions[0].as_str();
                         let token_compressor_sid = sessions[1].as_str();
-                        let baseline = recorder
+                        let baseline = recorderHandle
                             .records_by_session(baseline_sid, limit)
                             .map_err(|e| (format!("Failed to query baseline: {}", e), 1))?;
-                        let token_compressor = recorder
+                        let token_compressor = recorderHandle
                             .records_by_session(token_compressor_sid, limit)
                             .map_err(|e| (format!("Failed to query token-compressor: {}", e), 1))?;
                         // Warn if a session's records do not match the expected mode,
@@ -961,7 +961,7 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                         }
                         return Ok(());
                     }
-                    let records = recorder
+                    let records = recorderHandle
                         .all_records(limit)
                         .map_err(|e| (format!("Failed to query records: {}", e), 1))?;
                     if json {
@@ -974,22 +974,22 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                     }
                 }
                 StatsCommands::List { limit } => {
-                    let recorder = open_recorder()?;
-                    let records = recorder
+                    let recorderHandle = open_recorder()?;
+                    let records = recorderHandle
                         .all_records(Some(limit))
                         .map_err(|e| (format!("Failed to query records: {}", e), 1))?;
                     println!("{}", format_list(&records, limit));
                 }
                 StatsCommands::Show { id } => {
-                    let recorder = open_recorder()?;
-                    let record = recorder
+                    let recorderHandle = open_recorder()?;
+                    let record = recorderHandle
                         .record_by_id(id)
                         .map_err(|e| (format!("Failed to query record: {}", e), 1))?
                         .ok_or_else(|| (format!("Record not found: {}", id), 1))?;
                     println!("{}", format_show(&record));
                 }
                 StatsCommands::Clear { yes } => {
-                    let recorder = open_recorder()?;
+                    let recorderHandle = open_recorder()?;
                     if !yes {
                         print!("Are you sure you want to clear all statistics? [y/N] ");
                         use std::io::Write;
@@ -1004,7 +1004,7 @@ fn run_command(command: Commands) -> Result<(), (String, i32)> {
                             return Ok(());
                         }
                     }
-                    recorder
+                    recorderHandle
                         .clear()
                         .map_err(|e| (format!("Failed to clear: {}", e), 1))?;
                     println!("Statistics cleared.");
