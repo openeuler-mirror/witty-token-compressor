@@ -170,8 +170,8 @@ fn read_input_file_not_found() {
 
 #[test]
 fn resolve_mode_active_when_on() {
-    let mode = resolve_mode(true, "schema", 100, 50);
-    assert_eq!(mode, CompressionMode::Active);
+    let modeValue = resolve_mode(true, "schema", 100, 50);
+    assert_eq!(modeValue, CompressionMode::Active);
 }
 
 #[test]
