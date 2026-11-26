@@ -66,30 +66,30 @@ impl FoldAlgorithm {
 /// algorithm is adopted only when the candidate is strictly smaller.
 /// Any failure — round-trip mismatch or no gain — returns the original
 /// unchanged. Never panics, never truncates.
-pub fn fold(text: &str, algorithm: FoldAlgorithm) -> String {
-    if text.is_empty() {
-        return text.to_string();
+pub fn fold(textValue: &str, algorithm: FoldAlgorithm) -> String {
+    if textValue.is_empty() {
+        return textValue.to_string();
     }
     let candidate = match algorithm {
-        FoldAlgorithm::Ansi => strip_ansi(text),
-        FoldAlgorithm::Runs => collapse_runs(text),
-        FoldAlgorithm::Paths => path_heading(text),
-        FoldAlgorithm::Diff => diff_strip_index(text),
+        FoldAlgorithm::Ansi => strip_ansi(textValue),
+        FoldAlgorithm::Runs => collapse_runs(textValue),
+        FoldAlgorithm::Paths => path_heading(textValue),
+        FoldAlgorithm::Diff => diff_strip_index(textValue),
     };
     // Round-trip self-check for the reversible folds: if the inverse does
     // not reproduce the original exactly, the fold is unsafe for this
     // input — discard the candidate.
     let round_trips = match algorithm {
-        FoldAlgorithm::Runs => expand_runs(&candidate) == text,
-        FoldAlgorithm::Paths => path_unheading(&candidate) == text,
+        FoldAlgorithm::Runs => expand_runs(&candidate) == textValue,
+        FoldAlgorithm::Paths => path_unheading(&candidate) == textValue,
         // Ansi/Diff intentionally drop non-semantic bits (color escapes,
         // blob-bookkeeping lines); no inverse exists.
         FoldAlgorithm::Ansi | FoldAlgorithm::Diff => true,
     };
-    if round_trips && candidate.len() < text.len() {
+    if round_trips && candidate.len() < textValue.len() {
         candidate
     } else {
-        text.to_string()
+        textValue.to_string()
     }
 }
 
