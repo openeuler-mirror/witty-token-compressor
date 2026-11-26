@@ -462,11 +462,11 @@ fn resolve_package(depEntryVal: &DepEntry) -> String {
 }
 
 /// Extract the required version from a constraint string like ">=0.35".
-fn extract_required_version(version: &str) -> &str {
-    version
+fn extract_required_version(versionValue: &str) -> &str {
+    versionValue
         .strip_prefix(">=")
-        .or_else(|| version.strip_prefix(">"))
-        .unwrap_or(version)
+        .or_else(|| versionValue.strip_prefix(">"))
+        .unwrap_or(versionValue)
 }
 
 /// Compare version strings (semver-like: major.minor.patch).
