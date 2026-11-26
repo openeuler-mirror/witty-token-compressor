@@ -1097,7 +1097,7 @@ fn run_command_response_compress_dry_run() {
     let fnItem = dirPath.path().join("resp.json");
     std::fs::write(&fnItem, r#"{"data":{"items":[1,2,3],"value":null,"longText":""}}"#).unwrap();
     // --dry-run: emit original, record the prediction as DryRun.
-    let result = run_command(Commands::ResponseCompress {
+    let resultValue = run_command(Commands::ResponseCompress {
         file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: Some("dry-run-sess".to_string()),
@@ -1106,7 +1106,7 @@ fn run_command_response_compress_dry_run() {
         dry_run: true,
         min_gain: None,
     });
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
