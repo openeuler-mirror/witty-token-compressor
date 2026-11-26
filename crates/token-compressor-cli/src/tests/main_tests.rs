@@ -837,11 +837,11 @@ fn run_command_env_check_without_spec() {
 fn run_command_compress_schema_no_savings() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("small.json");
-    std::fs::write(&f, r#"{"function":{"name":"x","parameters":{"type":"object","properties":{}}}}"#).unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("small.json");
+    std::fs::write(&fnItem, r#"{"function":{"name":"x","parameters":{"type":"object","properties":{}}}}"#).unwrap();
     let result = run_command(Commands::SchemaCompress {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         batch: false,
         agent_id: None,
         session_id: None,
