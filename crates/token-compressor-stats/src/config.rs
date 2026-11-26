@@ -564,9 +564,9 @@ impl TokenCompressorConfig {
     pub fn load_with(
         envs: EnvOverrides,
         toml_path: Option<&Path>,
-        json_path: Option<&Path>,
+        jsonPathVal: Option<&Path>,
     ) -> Self {
-        Self::load_with_sources(envs, toml_path, json_path).0
+        Self::load_with_sources(envs, toml_path, jsonPathVal).0
     }
 
     /// Load the effective config: env vars override the file layer, the
