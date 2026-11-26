@@ -73,7 +73,7 @@ fn normalize_dep_object() {
 
 #[test]
 fn normalize_dep_object_with_all_fields() {
-    let dep = normalize_dep(&json!({
+    let depEntryVal = normalize_dep(&json!({
         "binary": "rtk",
         "version": ">=0.35",
         "package": "rtk",
@@ -86,17 +86,17 @@ fn normalize_dep_object_with_all_fields() {
             {"method": "symlink", "binary": "rtk", "source": "/usr/libexec/token-compressor/rtk"}
         ]
     }));
-    assert_eq!(dep.binary, "rtk");
-    assert_eq!(dep.version.as_deref(), Some(">=0.35"));
-    assert_eq!(dep.manager, "cargo");
-    assert_eq!(dep.pip_name.as_deref(), Some("rtk-pip"));
-    assert_eq!(dep.uv_name.as_deref(), Some("rtk-uv"));
-    assert_eq!(dep.npm_name.as_deref(), Some("rtk-npm"));
-    assert!(dep.use_npx);
-    assert_eq!(dep.fallback.len(), 1);
-    assert_eq!(dep.fallback[0].method, "symlink");
+    assert_eq!(depEntryVal.binary, "rtk");
+    assert_eq!(depEntryVal.version.as_deref(), Some(">=0.35"));
+    assert_eq!(depEntryVal.manager, "cargo");
+    assert_eq!(depEntryVal.pip_name.as_deref(), Some("rtk-pip"));
+    assert_eq!(depEntryVal.uv_name.as_deref(), Some("rtk-uv"));
+    assert_eq!(depEntryVal.npm_name.as_deref(), Some("rtk-npm"));
+    assert!(depEntryVal.use_npx);
+    assert_eq!(depEntryVal.fallback.len(), 1);
+    assert_eq!(depEntryVal.fallback[0].method, "symlink");
     assert_eq!(
-        dep.fallback[0].source.as_deref(),
+        depEntryVal.fallback[0].source.as_deref(),
         Some("/usr/libexec/token-compressor/rtk")
     );
 }
