@@ -1361,8 +1361,8 @@ fn run_versioned_tool_all() {
     let dirPath = tempfile::tempdir().unwrap();
     let specPathVal = write_versioned_spec(dirPath.path());
     let _guard = EnvGuard::set_spec(specPathVal.to_str().unwrap());
-    let result = run(None, true, false, false, false);
-    assert!(result.is_ok());
+    let resultValue = run(None, true, false, false, false);
+    assert!(resultValue.is_ok());
 }
 
 #[test]
