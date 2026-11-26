@@ -853,14 +853,14 @@ fn format_dep_status_missing() {
 
 #[test]
 fn format_dep_status_version_low() {
-    let status = DepStatus::VersionLow {
+    let statusValue = DepStatus::VersionLow {
         installed: "1.0".to_string(),
         required: "2.0".to_string(),
     };
-    let s = format_dep_status(&status);
-    assert!(s.contains("version low"));
-    assert!(s.contains("1.0"));
-    assert!(s.contains("2.0"));
+    let textItem = format_dep_status(&statusValue);
+    assert!(textItem.contains("version low"));
+    assert!(textItem.contains("1.0"));
+    assert!(textItem.contains("2.0"));
 }
 
 #[test]
