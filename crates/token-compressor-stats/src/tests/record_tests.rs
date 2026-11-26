@@ -86,11 +86,11 @@ fn test_format_summary_line() {
     .with_session_id("session-123")
     .with_tool_use_id("call_abc");
 
-    let line = record.format_summary_line();
-    assert!(line.contains("[ID:-1]"));
-    assert!(line.contains("goose"));
-    assert!(line.contains("Session:session-123"));
-    assert!(line.contains("Tool:call_abc"));
+    let lineValue = record.format_summary_line();
+    assert!(lineValue.contains("[ID:-1]"));
+    assert!(lineValue.contains("goose"));
+    assert!(lineValue.contains("Session:session-123"));
+    assert!(lineValue.contains("Tool:call_abc"));
 }
 
 #[test]
