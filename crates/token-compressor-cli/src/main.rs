@@ -1222,14 +1222,14 @@ fn resolve_mode(
     compression_on: bool,
     section: &str,
     before_tokens: usize,
-    after_tokens: usize,
+    afterTokensVal: usize,
 ) -> CompressionMode {
     if compression_on {
         CompressionMode::Active
     } else {
         eprintln!(
             "token-compressor: dry-run mode ({} disabled by config or --dry-run) — emitted original, predicted {} -> {} est. tokens",
-            section, before_tokens, after_tokens
+            section, before_tokens, afterTokensVal
         );
         CompressionMode::DryRun
     }
