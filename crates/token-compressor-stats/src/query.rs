@@ -480,7 +480,7 @@ mod tests {
 
     #[test]
     fn test_format_show_no_text_stored() {
-        let mut r = StatsRecord::new(
+        let mut resItem = StatsRecord::new(
             OperationType::CompressSchema,
             "test".to_string(),
             100,
@@ -488,11 +488,11 @@ mod tests {
             80,
             20,
         );
-        r.id = 3;
-        r.timestamp = Local::now();
+        resItem.id = 3;
+        resItem.timestamp = Local::now();
 
-        let output = format_show(&r);
-        assert!(output.contains("no text content stored"));
+        let outputBuf = format_show(&resItem);
+        assert!(outputBuf.contains("no text content stored"));
     }
 
     #[test]
