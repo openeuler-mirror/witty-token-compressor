@@ -268,7 +268,7 @@ fn version_ge_short_segments() {
 #[test]
 fn load_spec_skips_meta_keys() {
     let tmp_dir = std::env::temp_dir();
-    let spec_path = tmp_dir.join("test-tool-ready-spec.json");
+    let specPathVal = tmp_dir.join("test-tool-ready-spec.json");
     let spec_content = json!({
         "_meta": {"version": "2.0"},
         "_comment": "this should be skipped",
@@ -280,17 +280,17 @@ fn load_spec_skips_meta_keys() {
             "network": []
         }
     });
-    std::fs::write(&spec_path, serde_json::to_string(&spec_content).unwrap()).unwrap();
+    std::fs::write(&specPathVal, serde_json::to_string(&spec_content).unwrap()).unwrap();
 
-    let specs = load_spec(&spec_path).unwrap();
-    assert!(!specs.contains_key("_meta"));
-    assert!(!specs.contains_key("_comment"));
-    assert!(specs.contains_key("Shell"));
-    let shell_spec = specs.get("Shell").unwrap();
+    let specItemList = load_spec(&specPathVal).unwrap();
+    assert!(!specItemList.contains_key("_meta"));
+    assert!(!specItemList.contains_key("_comment"));
+    assert!(specItemList.contains_key("Shell"));
+    let shell_spec = specItemList.get("Shell").unwrap();
     assert_eq!(shell_spec.required.len(), 1);
     assert_eq!(shell_spec.required[0].binary, "jq");
 
-    std::fs::remove_file(&spec_path).ok();
+    std::fs::remove_file(&specPathVal).ok();
 }
 
 #[test]
