@@ -380,14 +380,14 @@ fn test_env_master_off_ignores_file() {
 
 #[test]
 fn test_env_empty_string_unset() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&toml_path, "[schema]\nenabled = false\n").unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&tomlPathVal, "[schema]\nenabled = false\n").unwrap();
     let cfg = TokenCompressorConfig::load_with(
         envs_with(None, None, Some("")),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     // empty env = unset → file layer decides (false)
     assert!(!cfg.schema.enabled);
