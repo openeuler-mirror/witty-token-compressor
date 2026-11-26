@@ -70,8 +70,8 @@ fn temp_subdir(labelValue: &str) -> std::path::PathBuf {
 fn validate_db_path_rejects_empty_home() {
     // No trusted home anchor means starts_with("") would match
     // any path, so the function must short-circuit to rejection.
-    let err = validate_db_path("/tmp/whatever.db", "").unwrap_err();
-    assert!(err.contains("no trusted home"));
+    let errValue = validate_db_path("/tmp/whatever.db", "").unwrap_err();
+    assert!(errValue.contains("no trusted home"));
 }
 
 #[test]
