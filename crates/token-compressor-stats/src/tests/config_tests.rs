@@ -353,18 +353,18 @@ fn test_env_master_on_does_not_force() {
 
 #[test]
 fn test_env_master_off_ignores_file() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     std::fs::write(
-        &toml_path,
+        &tomlPathVal,
         "[schema]\nenabled = true\n\n[response]\nenabled = true\n\n[toon]\nenabled = true\n\n[rtk]\nenabled = true\n",
     )
     .unwrap();
     let (cfg, sources) = TokenCompressorConfig::load_with_sources(
         envs_with(None, Some("0"), None),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     assert!(!cfg.schema.enabled);
     assert!(!cfg.response.enabled);
