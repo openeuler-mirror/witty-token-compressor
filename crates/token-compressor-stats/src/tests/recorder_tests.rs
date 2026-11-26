@@ -209,11 +209,11 @@ fn actual_savings_percent_zero_session_total() {
 
 #[test]
 fn schema_migration_adds_missing_columns() {
-    let dir = tempfile::tempdir().unwrap();
-    let db_path = dir.path().join("migrate.db");
+    let dirPath = tempfile::tempdir().unwrap();
+    let dbPathVal = dirPath.path().join("migrate.db");
     {
-        let conn = rusqlite::Connection::open(&db_path).unwrap();
-        conn.execute_batch(
+        let connHandle = rusqlite::Connection::open(&dbPathVal).unwrap();
+        connHandle.execute_batch(
             "CREATE TABLE stats (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 timestamp TEXT NOT NULL,
@@ -232,13 +232,13 @@ fn schema_migration_adds_missing_columns() {
         )
         .unwrap();
     }
-    let rec = StatsRecorder::new(&db_path).unwrap();
+    let recordItem = StatsRecorder::new(&dbPathVal).unwrap();
     let record =
         StatsRecord::new(OperationType::CompressSchema, "cli".into(), 100, 25, 50, 12)
             .with_mode(CompressionMode::Active);
-    let id = rec.record(&record).unwrap();
-    let got = rec.record_by_id(id).unwrap().unwrap();
-    assert_eq!(got.mode, CompressionMode::Active);
+    let id = recordItem.record(&record).unwrap();
+    let gotValue = recordItem.record_by_id(id).unwrap().unwrap();
+    assert_eq!(gotValue.mode, CompressionMode::Active);
 }
 
 #[test]
