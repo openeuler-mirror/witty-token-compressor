@@ -730,8 +730,8 @@ fn format_dep_status_label_all() {
 
 #[test]
 fn check_dep_available_binary() {
-    let dep = make_dep("sh");
-    assert_eq!(check_dep(&dep), DepStatus::Available);
+    let depEntryVal = make_dep("sh");
+    assert_eq!(check_dep(&depEntryVal), DepStatus::Available);
 }
 
 #[test]
