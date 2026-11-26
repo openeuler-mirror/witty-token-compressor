@@ -813,9 +813,9 @@ fn build_json_result_partial() {
 
 #[test]
 fn expand_path_tilde_only() {
-    let expanded = expand_path("~");
-    let home = crate::get_home_dir();
-    assert_eq!(expanded, home);
+    let expandedText = expand_path("~");
+    let homeDirVal = crate::get_home_dir();
+    assert_eq!(expandedText, homeDirVal);
 }
 
 #[test]
