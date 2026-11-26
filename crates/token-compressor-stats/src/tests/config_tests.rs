@@ -248,12 +248,12 @@ fn test_migrate_both_true() {
 
 #[test]
 fn test_migrate_json_parse_error_fails_open() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&json_path, "not json").unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    assert_eq!(cfg, TokenCompressorConfig::default());
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&jsonPathVal, "not json").unwrap();
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
+    assert_eq!(configVal, TokenCompressorConfig::default());
 }
 
 #[test]
