@@ -139,9 +139,9 @@ fn test_protected_fields_preserved() {
 
 #[test]
 fn test_description_removal() {
-    let compressor = SchemaCompressor::new();
+    let compressorObj = SchemaCompressor::new();
     let long_desc = "A".repeat(500);
-    let schema = json!({
+    let schemaObj = json!({
         "function": {
             "name": "test",
             "description": long_desc,
@@ -149,9 +149,9 @@ fn test_description_removal() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
     assert!(
-        result["function"].get("description").is_none(),
+        resultValue["function"].get("description").is_none(),
         "Description should be removed entirely"
     );
 }
