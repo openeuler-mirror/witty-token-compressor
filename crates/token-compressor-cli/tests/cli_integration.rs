@@ -471,21 +471,21 @@ fn off_flag_emits_original_verbatim() {
     // --off = per-invocation temporary switch: original out, no compression
     // (null/empty fields survive), stderr explains why.
     let input = r#"{"data":"value","empty_field":"","null_field":null}"#;
-    let out = run_with_env(
+    let outValue = run_with_env(
         &["response-compress", "--off"],
         &[("TOKEN_COMPRESSOR_RESPONSE_ENABLED", "1")],
         Some(input),
     );
-    assert!(out.status.success(), "--off must exit 0");
+    assert!(outValue.status.success(), "--off must exit 0");
     assert_eq!(
-        stdout_str(&out).trim(),
+        stdout_str(&outValue).trim(),
         input,
         "--off → stdout must be the original input"
     );
     assert!(
-        stderr_str(&out).contains("--off"),
+        stderr_str(&outValue).contains("--off"),
         "stderr should mention --off: {}",
-        stderr_str(&out)
+        stderr_str(&outValue)
     );
 }
 
