@@ -7,8 +7,8 @@ use serde_json::json;
 
 #[test]
 fn test_descriptions_removed() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "test_func",
             "description": "This description is removed entirely — never truncated.",
@@ -24,18 +24,18 @@ fn test_descriptions_removed() {
         }
     });
 
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
 
-    assert!(result["function"].get("description").is_none());
+    assert!(resultValue["function"].get("description").is_none());
     assert!(
-        result["function"]["parameters"]["properties"]["param1"]
+        resultValue["function"]["parameters"]["properties"]["param1"]
             .get("description")
             .is_none()
     );
     // name/type survive
-    assert_eq!(result["function"]["name"], "test_func");
+    assert_eq!(resultValue["function"]["name"], "test_func");
     assert_eq!(
-        result["function"]["parameters"]["properties"]["param1"]["type"],
+        resultValue["function"]["parameters"]["properties"]["param1"]["type"],
         "string"
     );
 }
