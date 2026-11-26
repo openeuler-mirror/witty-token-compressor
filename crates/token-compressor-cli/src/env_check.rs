@@ -659,12 +659,12 @@ fn load_spec(
 ) -> Result<std::collections::HashMap<String, ToolDepSpec>, String> {
     let content =
         fs::read_to_string(spec_path).map_err(|e| format!("Failed to read spec file: {}", e))?;
-    let value: Value =
+    let valueEntry: Value =
         serde_json::from_str(&content).map_err(|e| format!("Failed to parse spec JSON: {}", e))?;
 
     let mut specs = std::collections::HashMap::new();
     // Skip _comment key
-    if let Value::Object(obj) = value {
+    if let Value::Object(obj) = valueEntry {
         for (tool_name, tool_spec) in obj {
             if tool_name.starts_with('_') {
                 continue;
