@@ -505,11 +505,11 @@ fn make_dep(name: &str) -> DepEntry {
 
 #[test]
 fn check_config_file_existing() {
-    let dir = std::env::temp_dir();
-    let f = dir.join(format!("token-compressor-cfg-test-{}", std::process::id()));
-    std::fs::write(&f, "{}").unwrap();
-    assert!(check_config_file(f.to_str().unwrap()));
-    std::fs::remove_file(&f).ok();
+    let dirPath = std::env::temp_dir();
+    let fnItem = dirPath.join(format!("token-compressor-cfg-test-{}", std::process::id()));
+    std::fs::write(&fnItem, "{}").unwrap();
+    assert!(check_config_file(fnItem.to_str().unwrap()));
+    std::fs::remove_file(&fnItem).ok();
 }
 
 #[test]
