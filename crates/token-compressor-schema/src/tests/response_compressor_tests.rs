@@ -91,7 +91,7 @@ fn test_drop_empty_fields_disabled() {
 
 #[test]
 fn test_nested_object_recursive_compression() {
-    let compressor = ResponseCompressor::new().with_drop_nulls(true);
+    let compressorObj = ResponseCompressor::new().with_drop_nulls(true);
 
     let nested = json!({
         "outer": {
@@ -103,17 +103,17 @@ fn test_nested_object_recursive_compression() {
         }
     });
 
-    let result = compressor.compress(&nested);
+    let resultValue = compressorObj.compress(&nested);
 
     // Strings are never truncated
-    let inner_text = result["outer"]["inner"]["long_text"].as_str().unwrap();
+    let inner_text = resultValue["outer"]["inner"]["long_text"].as_str().unwrap();
     assert_eq!(inner_text, "This text is preserved verbatim — no truncation");
 
     // Check nested null removal
-    assert!(result["outer"]["inner"].get("null_field").is_none());
+    assert!(resultValue["outer"]["inner"].get("null_field").is_none());
 
     // Check number preserved
-    assert_eq!(result["outer"]["inner"]["number"], 42);
+    assert_eq!(resultValue["outer"]["inner"]["number"], 42);
 }
 
 #[test]
