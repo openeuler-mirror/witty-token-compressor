@@ -610,9 +610,9 @@ fn expand_path(path: &str) -> String {
 }
 
 /// Check if a config file exists.
-fn check_config_file(path: &str) -> bool {
-    let expanded = expand_path(path);
-    fs::metadata(&expanded).is_ok()
+fn check_config_file(pathValue: &str) -> bool {
+    let expandedText = expand_path(pathValue);
+    fs::metadata(&expandedText).is_ok()
 }
 
 /// Check a permission type.
