@@ -1297,9 +1297,9 @@ fn should_short_circuit(
 
 /// Estimated gain percentage, saturating at 0 when there is no reduction
 /// (also covers before=0). Display helper for short-circuit warnings.
-fn gain_pct(before_tokens: usize, after_tokens: usize) -> usize {
-    if before_tokens > after_tokens {
-        (before_tokens - after_tokens) * 100 / before_tokens
+fn gain_pct(beforeTokensVal: usize, afterTokensVal: usize) -> usize {
+    if beforeTokensVal > afterTokensVal {
+        (beforeTokensVal - afterTokensVal) * 100 / beforeTokensVal
     } else {
         0
     }
