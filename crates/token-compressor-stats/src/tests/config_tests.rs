@@ -28,34 +28,34 @@ fn envs_with(stats: Option<&str>, master: Option<&str>, schema: Option<&str>) ->
 
 #[test]
 fn test_default_config_sections() {
-    let cfg = TokenCompressorConfig::default();
+    let configVal = TokenCompressorConfig::default();
     // short_circuit
-    assert!(cfg.short_circuit.enabled);
-    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
+    assert!(configVal.short_circuit.enabled);
+    assert_eq!(configVal.short_circuit.min_gain_pct, 5);
     // schema
-    assert!(cfg.schema.enabled);
-    assert_eq!(cfg.schema.mode, "short");
+    assert!(configVal.schema.enabled);
+    assert_eq!(configVal.schema.mode, "short");
     // response
-    assert!(cfg.response.enabled);
-    assert_eq!(cfg.response.mode, "trim");
-    assert_eq!(cfg.response.max_len, 4096);
+    assert!(configVal.response.enabled);
+    assert_eq!(configVal.response.mode, "trim");
+    assert_eq!(configVal.response.max_len, 4096);
     // rtk
-    assert!(cfg.rtk.enabled);
-    assert_eq!(cfg.rtk.scenes, vec!["build", "test", "pkg"]);
-    assert!(cfg.rtk.exclude.is_empty());
+    assert!(configVal.rtk.enabled);
+    assert_eq!(configVal.rtk.scenes, vec!["build", "test", "pkg"]);
+    assert!(configVal.rtk.exclude.is_empty());
     // toon
-    assert!(cfg.toon.enabled);
-    assert_eq!(cfg.toon.mode, "normalize");
-    assert_eq!(cfg.toon.order, "stable");
+    assert!(configVal.toon.enabled);
+    assert_eq!(configVal.toon.mode, "normalize");
+    assert_eq!(configVal.toon.order, "stable");
     // fold
-    assert!(cfg.fold.enabled);
-    assert!(cfg.is_fold_enabled());
+    assert!(configVal.fold.enabled);
+    assert!(configVal.is_fold_enabled());
     // stats
-    assert!(cfg.stats.enabled);
+    assert!(configVal.stats.enabled);
     // accessors agree
-    assert!(cfg.is_stats_enabled());
-    assert!(cfg.is_compression_enabled());
-    assert_eq!(cfg.min_gain_pct(), Some(5));
+    assert!(configVal.is_stats_enabled());
+    assert!(configVal.is_compression_enabled());
+    assert_eq!(configVal.min_gain_pct(), Some(5));
 }
 
 // ---------------------------------------------------------------------------
