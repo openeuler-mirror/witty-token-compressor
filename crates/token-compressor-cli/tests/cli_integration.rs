@@ -371,18 +371,18 @@ fn env_schema_disabled_emits_original() {
 #[test]
 fn env_master_off_gates_toon() {
     let input = r#"{"name":"test","items":[1,2,3],"nested":{"key":"value"}}"#;
-    let out = run_with_env(
+    let outValue = run_with_env(
         &["toon"],
         &[("TOKEN_COMPRESSOR_COMPRESSION_ENABLED", "0")],
         Some(input),
     );
-    assert!(out.status.success());
+    assert!(outValue.status.success());
     assert_eq!(
-        stdout_str(&out).trim(),
+        stdout_str(&outValue).trim(),
         input,
         "master off → toon must emit the original"
     );
-    assert!(stderr_str(&out).contains("dry-run"));
+    assert!(stderr_str(&outValue).contains("dry-run"));
 }
 
 #[test]
