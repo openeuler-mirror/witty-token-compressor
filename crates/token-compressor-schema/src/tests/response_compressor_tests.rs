@@ -204,9 +204,9 @@ fn test_no_change_returns_original() {
 
 #[test]
 fn test_compress_null_preserves() {
-    let compressor = ResponseCompressor::new().with_drop_nulls(false);
-    let result = compressor.compress(&Value::Null);
-    assert!(result.is_null());
+    let compressorObj = ResponseCompressor::new().with_drop_nulls(false);
+    let resultValue = compressorObj.compress(&Value::Null);
+    assert!(resultValue.is_null());
 }
 
 #[test]
