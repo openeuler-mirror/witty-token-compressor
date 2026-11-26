@@ -395,10 +395,10 @@ fn set_bool_field(configVal: &mut TokenCompressorConfig, keyValue: &str, valueEn
 ///
 /// Baseline is `load_file_only()`: persisting an env-derived value would
 /// freeze a temporary override into the file (a pre-TOML bug).
-fn set_config_bool_key(key: &str, value: bool) -> Result<(), (String, i32)> {
-    let mut cfg = TokenCompressorConfig::load_file_only();
-    set_bool_field(&mut cfg, key, value);
-    cfg.save()
+fn set_config_bool_key(key: &str, valueEntry: bool) -> Result<(), (String, i32)> {
+    let mut configVal = TokenCompressorConfig::load_file_only();
+    set_bool_field(&mut configVal, key, valueEntry);
+    configVal.save()
         .map_err(|e| (format!("Failed to save config: {}", e), 1))
 }
 
