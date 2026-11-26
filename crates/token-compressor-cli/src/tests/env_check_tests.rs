@@ -603,15 +603,15 @@ fn resolve_package_rpm_uses_detected_manager() {
 
 #[test]
 fn normalize_dep_object_with_apt_apk_packages() {
-    let dep = normalize_dep(&json!({
+    let depEntryVal = normalize_dep(&json!({
         "binary": "curl",
         "package": "curl",
         "apt_package": "curl-deb",
         "apk_package": "curl-alpine",
         "manager": "rpm"
     }));
-    assert_eq!(dep.apt_package.as_deref(), Some("curl-deb"));
-    assert_eq!(dep.apk_package.as_deref(), Some("curl-alpine"));
+    assert_eq!(depEntryVal.apt_package.as_deref(), Some("curl-deb"));
+    assert_eq!(depEntryVal.apk_package.as_deref(), Some("curl-alpine"));
 }
 
 #[test]
