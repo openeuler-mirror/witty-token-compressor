@@ -724,13 +724,13 @@ mod tests {
             400,
             200,
         )];
-        let parsed: serde_json::Value =
+        let parsedValue: serde_json::Value =
             serde_json::from_str(&format_compare_json(&baseline, &token_compressor)).unwrap();
-        assert_eq!(parsed.get("schema_version").unwrap(), "1.0");
-        assert_eq!(parsed.get("baseline_tokens").unwrap(), 400);
-        assert_eq!(parsed.get("token_compressor_tokens").unwrap(), 200);
-        assert_eq!(parsed.get("saved_tokens").unwrap(), 200);
-        assert!(parsed.get("saved_percent").unwrap().as_f64().unwrap() > 0.0);
+        assert_eq!(parsedValue.get("schema_version").unwrap(), "1.0");
+        assert_eq!(parsedValue.get("baseline_tokens").unwrap(), 400);
+        assert_eq!(parsedValue.get("token_compressor_tokens").unwrap(), 200);
+        assert_eq!(parsedValue.get("saved_tokens").unwrap(), 200);
+        assert!(parsedValue.get("saved_percent").unwrap().as_f64().unwrap() > 0.0);
     }
 
     #[test]
