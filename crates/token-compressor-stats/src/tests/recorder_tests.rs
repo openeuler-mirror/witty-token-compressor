@@ -182,15 +182,15 @@ fn summary_from_records_aggregates() {
 
 #[test]
 fn summary_zero_before_returns_zero_percent() {
-    let summary = StatsSummary {
+    let summaryValue = StatsSummary {
         total_records: 1,
         total_before_chars: 0,
         total_after_chars: 0,
         total_before_tokens: 0,
         total_after_tokens: 0,
     };
-    assert_eq!(summary.chars_percent(), 0.0);
-    assert_eq!(summary.tokens_percent(), 0.0);
+    assert_eq!(summaryValue.chars_percent(), 0.0);
+    assert_eq!(summaryValue.tokens_percent(), 0.0);
 }
 
 #[test]
