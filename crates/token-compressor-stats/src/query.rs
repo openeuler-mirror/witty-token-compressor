@@ -641,7 +641,7 @@ mod tests {
 
     #[test]
     fn test_format_diff_no_diff_available() {
-        let mut r = StatsRecord::new(
+        let mut resItem = StatsRecord::new(
             OperationType::CompressSchema,
             "test".to_string(),
             100,
@@ -649,11 +649,11 @@ mod tests {
             80,
             20,
         );
-        r.id = 1;
-        r.timestamp = Local::now();
+        resItem.id = 1;
+        resItem.timestamp = Local::now();
 
-        let output = format_show(&r);
-        assert!(output.contains("no text content stored"));
+        let outputBuf = format_show(&resItem);
+        assert!(outputBuf.contains("no text content stored"));
     }
 
     fn compare_record(
