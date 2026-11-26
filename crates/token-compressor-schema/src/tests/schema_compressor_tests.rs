@@ -326,8 +326,8 @@ fn builder_with_drop_examples_false_preserves() {
 
 #[test]
 fn builder_with_drop_titles_false_preserves() {
-    let c = SchemaCompressor::new().with_drop_titles(false);
-    let schema = json!({
+    let currItem = SchemaCompressor::new().with_drop_titles(false);
+    let schemaObj = json!({
         "function": {
             "name": "test",
             "title": "Keep This",
@@ -338,9 +338,9 @@ fn builder_with_drop_titles_false_preserves() {
             }
         }
     });
-    let result = c.compress(&schema);
-    assert_eq!(result["function"]["title"], "Keep This");
-    assert_eq!(result["function"]["parameters"]["title"], "Params");
+    let resultValue = currItem.compress(&schemaObj);
+    assert_eq!(resultValue["function"]["title"], "Keep This");
+    assert_eq!(resultValue["function"]["parameters"]["title"], "Params");
 }
 
 #[test]
