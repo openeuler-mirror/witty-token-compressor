@@ -335,16 +335,16 @@ pub fn format_compare(baseline: &[StatsRecord], token_compressor: &[StatsRecord]
         0.0
     };
 
-    let mut output = String::new();
-    output.push_str("TokenCompressor Comparison Report\n");
-    output.push_str(&"=".repeat(60));
-    output.push('\n');
-    output.push_str(&format!(
+    let mut outputBuf = String::new();
+    outputBuf.push_str("TokenCompressor Comparison Report\n");
+    outputBuf.push_str(&"=".repeat(60));
+    outputBuf.push('\n');
+    outputBuf.push_str(&format!(
         "{:<22}{:>12}{:>14}{:>10}{:>12}\n",
         "operation", "baseline", "token-compressor", "saved", "saved%"
     ));
-    output.push_str(&"-".repeat(68));
-    output.push('\n');
+    outputBuf.push_str(&"-".repeat(68));
+    outputBuf.push('\n');
 
     for op in ops {
         let b = *base_by_op.get(op).unwrap_or(&0);
@@ -355,20 +355,20 @@ pub fn format_compare(baseline: &[StatsRecord], token_compressor: &[StatsRecord]
         } else {
             0.0
         };
-        output.push_str(&format!(
+        outputBuf.push_str(&format!(
             "{:<22}{:>12}{:>14}{:>10}{:>11.1}%\n",
             op, b, t, saved, pct
         ));
     }
 
-    output.push_str(&"-".repeat(68));
-    output.push('\n');
-    output.push_str(&format!(
+    outputBuf.push_str(&"-".repeat(68));
+    outputBuf.push('\n');
+    outputBuf.push_str(&format!(
         "{:<22}{:>12}{:>14}{:>10}{:>11.1}%\n",
         "TOTAL", base_total, tls_total, saved_total, saved_pct
     ));
 
-    output
+    outputBuf
 }
 
 /// Format the comparison as machine-readable JSON.
