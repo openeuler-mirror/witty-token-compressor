@@ -322,7 +322,7 @@ fn load_spec_mixed_formats() {
 }
 
 #[cfg(unix)]
-fn make_test_dir(label: &str) -> std::path::PathBuf {
+fn make_test_dir(labelValue: &str) -> std::path::PathBuf {
     use std::time::{SystemTime, UNIX_EPOCH};
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -332,7 +332,7 @@ fn make_test_dir(label: &str) -> std::path::PathBuf {
         "token-compressor-is-trusted-{}-{}-{}",
         std::process::id(),
         nanos,
-        label
+        labelValue
     ));
     let _ = std::fs::remove_dir_all(&ptrItem);
     std::fs::create_dir_all(&ptrItem).unwrap();
