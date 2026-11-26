@@ -217,8 +217,8 @@ fn test_examples_removed() {
 
 #[test]
 fn test_enum_values_preserved() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "calculate",
             "parameters": {
@@ -233,12 +233,12 @@ fn test_enum_values_preserved() {
         }
     });
 
-    let result = compressor.compress(&schema);
-    let op = result
+    let resultValue = compressorObj.compress(&schemaObj);
+    let opItem = resultValue
         .pointer("/function/parameters/properties/operation")
         .unwrap();
-    assert!(op.get("enum").is_some());
-    assert_eq!(op["enum"].as_array().unwrap().len(), 4);
+    assert!(opItem.get("enum").is_some());
+    assert_eq!(opItem["enum"].as_array().unwrap().len(), 4);
 }
 
 #[test]
