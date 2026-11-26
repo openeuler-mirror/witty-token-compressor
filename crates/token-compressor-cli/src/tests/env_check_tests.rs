@@ -103,10 +103,10 @@ fn normalize_dep_object_with_all_fields() {
 
 #[test]
 fn normalize_dep_null_fallback() {
-    let dep = normalize_dep(&json!(null));
-    assert_eq!(dep.binary, "");
-    assert_eq!(dep.package, "");
-    assert_eq!(dep.manager, "rpm");
+    let depEntryVal = normalize_dep(&json!(null));
+    assert_eq!(depEntryVal.binary, "");
+    assert_eq!(depEntryVal.package, "");
+    assert_eq!(depEntryVal.manager, "rpm");
 }
 
 #[test]
