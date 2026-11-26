@@ -34,24 +34,24 @@ pub fn collapse_runs(text: &str) -> String {
     if lines.is_empty() {
         return text.to_string();
     }
-    let mut out: Vec<String> = Vec::new();
-    let mut i = 0;
-    let n = lines.len();
-    while i < n {
-        let mut j = i;
-        while j + 1 < n && lines[j + 1] == lines[i] {
-            j += 1;
+    let mut outValue: Vec<String> = Vec::new();
+    let mut idx = 0;
+    let numItem = lines.len();
+    while idx < numItem {
+        let mut jdx = idx;
+        while jdx + 1 < numItem && lines[jdx + 1] == lines[idx] {
+            jdx += 1;
         }
-        let run_len = j - i + 1;
+        let run_len = jdx - idx + 1;
         if run_len >= 2 {
-            out.push(lines[i].to_string());
-            out.push(format!("... (repeated {} times)", run_len));
+            outValue.push(lines[idx].to_string());
+            outValue.push(format!("... (repeated {} times)", run_len));
         } else {
-            out.push(lines[i].to_string());
+            outValue.push(lines[idx].to_string());
         }
-        i = j + 1;
+        idx = jdx + 1;
     }
-    join(&out, had_trailing)
+    join(&outValue, had_trailing)
 }
 
 /// Exact inverse of [`collapse_runs`].
