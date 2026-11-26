@@ -22,8 +22,8 @@ fn needs_two_path_rows_minimum() {
 
 #[test]
 fn non_path_line_resets_header() {
-    let text = "src/a.rs\n\nsrc/b.rs";
-    assert_eq!(path_heading(text), "src/\na.rs\n\nsrc/\nb.rs");
+    let textValue = "src/a.rs\n\nsrc/b.rs";
+    assert_eq!(path_heading(textValue), "src/\na.rs\n\nsrc/\nb.rs");
 }
 
 #[test]
