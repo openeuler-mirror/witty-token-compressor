@@ -417,15 +417,15 @@ fn env_response_enabled_explicit_on_compresses() {
         Some(input),
     );
     assert!(outValue.status.success());
-    let result: serde_json::Value =
+    let resultValue: serde_json::Value =
         serde_json::from_slice(&outValue.stdout).expect("output should be valid JSON");
-    assert!(result.get("data").is_some());
+    assert!(resultValue.get("data").is_some());
     assert!(
-        result.get("null_field").is_none(),
+        resultValue.get("null_field").is_none(),
         "null field must be dropped when response compression is on"
     );
     assert!(
-        result.get("empty_field").is_none(),
+        resultValue.get("empty_field").is_none(),
         "empty-string field must be dropped when response compression is on"
     );
 }
