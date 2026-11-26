@@ -43,8 +43,8 @@ fn paths_fold_produces_heading() {
 
 #[test]
 fn paths_fold_inverts_exactly() {
-    let text = "src/foo.rs\nsrc/bar.rs\nlib/baz.rs\nlib/qux.rs";
-    assert_eq!(path_unheading(&fold(text, FoldAlgorithm::Paths)), text);
+    let textValue = "src/foo.rs\nsrc/bar.rs\nlib/baz.rs\nlib/qux.rs";
+    assert_eq!(path_unheading(&fold(textValue, FoldAlgorithm::Paths)), textValue);
 }
 
 #[test]
