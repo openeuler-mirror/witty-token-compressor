@@ -759,9 +759,9 @@ fn detect_system_manager_env_override() {
 
 #[test]
 fn load_spec_error_on_nonexistent_file() {
-    let result = load_spec(&std::path::PathBuf::from("/nonexistent/spec.json"));
-    assert!(result.is_err());
-    assert!(result.unwrap_err().contains("Failed to read"));
+    let resultValue = load_spec(&std::path::PathBuf::from("/nonexistent/spec.json"));
+    assert!(resultValue.is_err());
+    assert!(resultValue.unwrap_err().contains("Failed to read"));
 }
 
 #[test]
