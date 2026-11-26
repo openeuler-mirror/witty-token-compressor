@@ -928,7 +928,7 @@ fn check_tool_with_permissions() {
 
 #[test]
 fn generate_checklist_with_network_results() {
-    let results = vec![ToolReadyResult {
+    let resultItemList = vec![ToolReadyResult {
         tool_name: "NetTool".to_string(),
         status: ReadyStatus::Ready,
         required_results: vec![],
@@ -937,9 +937,9 @@ fn generate_checklist_with_network_results() {
         permission_results: vec![],
         network_results: vec![("https_outbound".to_string(), true)],
     }];
-    let checklist = generate_checklist(&results);
-    assert!(checklist.contains("NetTool"));
-    assert!(checklist.contains("1 ready"));
+    let checklistVal = generate_checklist(&resultItemList);
+    assert!(checklistVal.contains("NetTool"));
+    assert!(checklistVal.contains("1 ready"));
 }
 
 #[test]
