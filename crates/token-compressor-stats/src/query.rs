@@ -784,7 +784,7 @@ mod tests {
 
     #[test]
     fn test_format_list_empty() {
-        let output = format_list(&[], 10);
-        assert!(output.contains("No records found"));
+        let outputBuf = format_list(&[], 10);
+        assert!(outputBuf.contains("No records found"));
     }
 }
