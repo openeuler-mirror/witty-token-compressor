@@ -1116,7 +1116,7 @@ fn run_command_toon_min_gain_rejects_invalid() {
     let dirPath = tempfile::tempdir().unwrap();
     let fnItem = dirPath.path().join("t.json");
     std::fs::write(&fnItem, r#"{"a":1}"#).unwrap();
-    let result = run_command(Commands::Toon {
+    let resultValue = run_command(Commands::Toon {
         file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: None,
@@ -1125,8 +1125,8 @@ fn run_command_toon_min_gain_rejects_invalid() {
         dry_run: false,
         min_gain: Some(101),
     });
-    assert!(result.is_err());
-    assert_eq!(result.unwrap_err().1, 2);
+    assert!(resultValue.is_err());
+    assert_eq!(resultValue.unwrap_err().1, 2);
 }
 
 #[test]
