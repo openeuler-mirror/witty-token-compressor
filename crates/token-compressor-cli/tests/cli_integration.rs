@@ -93,8 +93,8 @@ fn compress_schema_from_file() {
         .output()
         .unwrap();
     assert!(output.status.success());
-    let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert_eq!(result["function"]["name"], "f");
+    let resultValue: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(resultValue["function"]["name"], "f");
 }
 
 #[test]
