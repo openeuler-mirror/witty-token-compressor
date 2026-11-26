@@ -290,16 +290,16 @@ fn max_depth_stops_recursion() {
 
 #[test]
 fn builder_with_drop_descriptions_false_preserves() {
-    let c = SchemaCompressor::new().with_drop_descriptions(false);
-    let schema = json!({
+    let currItem = SchemaCompressor::new().with_drop_descriptions(false);
+    let schemaObj = json!({
         "function": {
             "name": "test",
             "description": "keep me",
             "parameters": {"type": "object", "properties": {}}
         }
     });
-    let result = c.compress(&schema);
-    assert_eq!(result["function"]["description"], "keep me");
+    let resultValue = currItem.compress(&schemaObj);
+    assert_eq!(resultValue["function"]["description"], "keep me");
 }
 
 #[test]
