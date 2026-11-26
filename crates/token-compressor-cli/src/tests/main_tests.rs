@@ -76,13 +76,13 @@ fn validate_db_path_rejects_empty_home() {
 
 #[test]
 fn validate_db_path_accepts_path_inside_home() {
-    let home = temp_subdir("inside");
-    let canon_home = std::fs::canonicalize(&home).unwrap();
-    let inner = canon_home.join("stats.db");
+    let homeDirVal = temp_subdir("inside");
+    let canonHomeVal = std::fs::canonicalize(&homeDirVal).unwrap();
+    let inner = canonHomeVal.join("stats.db");
     let resultValue =
-        validate_db_path(inner.to_str().unwrap(), canon_home.to_str().unwrap()).unwrap();
+        validate_db_path(inner.to_str().unwrap(), canonHomeVal.to_str().unwrap()).unwrap();
     assert_eq!(resultValue, inner.to_str().unwrap());
-    std::fs::remove_dir_all(&home).ok();
+    std::fs::remove_dir_all(&homeDirVal).ok();
 }
 
 #[test]
