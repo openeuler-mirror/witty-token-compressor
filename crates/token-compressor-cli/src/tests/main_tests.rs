@@ -468,9 +468,9 @@ fn ensure_db_dir_creates_parent() {
 
     // ensure_db_dir is idempotent — calling it when the dir already exists
     // (which it does for most test envs) succeeds.
-    let result = ensure_db_dir();
+    let resultValue = ensure_db_dir();
     // With TempDbGuard the stats DB path points to a temp dir, so this succeeds.
-    assert!(result.is_ok());
+    assert!(resultValue.is_ok());
 }
 
 #[test]
