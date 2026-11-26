@@ -314,8 +314,8 @@ fn test_response_drop_empty_values() {
 
 #[test]
 fn test_response_basic_object() {
-    let compressor = ResponseCompressor::new();
-    let response = json!({
+    let compressorObj = ResponseCompressor::new();
+    let responseValue = json!({
         "status": "success",
         "data": {
             "items": [
@@ -326,9 +326,9 @@ fn test_response_basic_object() {
         }
     });
 
-    let result = compressor.compress(&response);
-    assert!(result.is_object());
-    assert_eq!(result["status"], "success");
+    let resultValue = compressorObj.compress(&responseValue);
+    assert!(resultValue.is_object());
+    assert_eq!(resultValue["status"], "success");
 }
 
 // ============================================================
