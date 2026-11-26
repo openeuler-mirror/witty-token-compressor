@@ -384,13 +384,13 @@ fn test_env_empty_string_unset() {
     let tomlPathVal = dirPath.path().join("config.toml");
     let jsonPathVal = dirPath.path().join("config.json");
     std::fs::write(&tomlPathVal, "[schema]\nenabled = false\n").unwrap();
-    let cfg = TokenCompressorConfig::load_with(
+    let configVal = TokenCompressorConfig::load_with(
         envs_with(None, None, Some("")),
         Some(&tomlPathVal),
         Some(&jsonPathVal),
     );
     // empty env = unset → file layer decides (false)
-    assert!(!cfg.schema.enabled);
+    assert!(!configVal.schema.enabled);
 }
 
 #[test]
