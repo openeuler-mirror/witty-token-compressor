@@ -188,27 +188,27 @@ fn test_toml_negative_int_fails_open() {
 
 #[test]
 fn test_migrate_compression_disabled() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     std::fs::write(
-        &json_path,
+        &jsonPathVal,
         "{\"stats_enabled\":true,\"compression_enabled\":false}",
     )
     .unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
     // all five compression sections off
-    assert!(!cfg.schema.enabled);
-    assert!(!cfg.response.enabled);
-    assert!(!cfg.toon.enabled);
-    assert!(!cfg.rtk.enabled);
-    assert!(!cfg.fold.enabled);
-    assert!(!cfg.is_compression_enabled());
+    assert!(!configVal.schema.enabled);
+    assert!(!configVal.response.enabled);
+    assert!(!configVal.toon.enabled);
+    assert!(!configVal.rtk.enabled);
+    assert!(!configVal.fold.enabled);
+    assert!(!configVal.is_compression_enabled());
     // critical: migrated baseline keeps the legacy 0% threshold, NOT the new 5
-    assert_eq!(cfg.short_circuit.min_gain_pct, 0);
-    assert_eq!(cfg.min_gain_pct(), Some(0));
+    assert_eq!(configVal.short_circuit.min_gain_pct, 0);
+    assert_eq!(configVal.min_gain_pct(), Some(0));
     // stats mapped through
-    assert!(cfg.stats.enabled);
+    assert!(configVal.stats.enabled);
 }
 
 #[test]
