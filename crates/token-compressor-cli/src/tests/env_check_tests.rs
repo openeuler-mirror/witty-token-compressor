@@ -363,23 +363,23 @@ fn is_trusted_path_system_prefixes_unconditional() {
 #[test]
 fn is_trusted_path_rejects_world_writable_parent() {
     use std::os::unix::fs::MetadataExt;
-    let tmp = make_test_dir("ww-parent");
-    if std::fs::metadata(&tmp).unwrap().uid() != current_uid() {
+    let tempVar = make_test_dir("ww-parent");
+    if std::fs::metadata(&tempVar).unwrap().uid() != current_uid() {
         // /tmp on hardened multi-user systems may strip our ownership;
         // the world-writable check is moot in that case.
-        std::fs::remove_dir_all(&tmp).ok();
+        std::fs::remove_dir_all(&tempVar).ok();
         return;
     }
-    chmod_file(&tmp, 0o777);
-    let f = tmp.join("binary");
-    std::fs::write(&f, b"#!/bin/sh\n").unwrap();
-    chmod_file(&f, 0o755);
+    chmod_file(&tempVar, 0o777);
+    let fnItem = tempVar.join("binary");
+    std::fs::write(&fnItem, b"#!/bin/sh\n").unwrap();
+    chmod_file(&fnItem, 0o755);
     assert!(
-        !is_trusted_path(&f),
+        !is_trusted_path(&fnItem),
         "world-writable parent dir must be rejected"
     );
-    chmod_file(&tmp, 0o755);
-    std::fs::remove_dir_all(&tmp).ok();
+    chmod_file(&tempVar, 0o755);
+    std::fs::remove_dir_all(&tempVar).ok();
 }
 
 #[cfg(unix)]
