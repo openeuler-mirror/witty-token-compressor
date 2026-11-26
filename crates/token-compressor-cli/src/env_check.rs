@@ -810,8 +810,8 @@ fn format_dep_status(statusValue: &DepStatus) -> String {
 }
 
 /// Format a DepStatus as a text status label (no icon, no emoji).
-fn format_dep_status_label(status: &DepStatus) -> String {
-    match status {
+fn format_dep_status_label(statusValue: &DepStatus) -> String {
+    match statusValue {
         DepStatus::Available => "INSTALLED".to_string(),
         DepStatus::Missing => "MISSING".to_string(),
         DepStatus::VersionLow {
