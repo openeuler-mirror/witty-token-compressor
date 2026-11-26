@@ -65,35 +65,35 @@ pub fn expand_runs(textValue: &str) -> String {
     if lines.is_empty() {
         return textValue.to_string();
     }
-    let mut out: Vec<String> = Vec::new();
+    let mut outValue: Vec<String> = Vec::new();
     let mut expansion_budget = MAX_EXPANSION_BYTES;
-    let mut i = 0;
-    let n = lines.len();
-    while i < n {
-        let line = lines[i];
-        if i + 1 < n {
-            if let Some(m) = run_marker_re().captures(lines[i + 1]) {
+    let mut idx = 0;
+    let numItem = lines.len();
+    while idx < numItem {
+        let lineValue = lines[idx];
+        if idx + 1 < numItem {
+            if let Some(m) = run_marker_re().captures(lines[idx + 1]) {
                 if let Ok(count) = m[1].parse::<usize>() {
                     // Each copy costs the line plus one newline; saturating
                     // mul makes an overflow claim blow the budget and fall
                     // through to plain passthrough.
-                    let need = count.saturating_mul(line.len() + 1);
+                    let need = count.saturating_mul(lineValue.len() + 1);
                     if need <= expansion_budget {
                         expansion_budget -= need;
-                        out.reserve(count);
+                        outValue.reserve(count);
                         for _ in 0..count {
-                            out.push(line.to_string());
+                            outValue.push(lineValue.to_string());
                         }
-                        i += 2;
+                        idx += 2;
                         continue;
                     }
                 }
             }
         }
-        out.push(line.to_string());
-        i += 1;
+        outValue.push(lineValue.to_string());
+        idx += 1;
     }
-    join(&out, had_trailing)
+    join(&outValue, had_trailing)
 }
 
 #[cfg(test)]
