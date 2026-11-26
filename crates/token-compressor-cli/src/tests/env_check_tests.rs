@@ -210,8 +210,8 @@ fn build_json_result_unknown() {
 
 #[test]
 fn build_json_result_with_fixed() {
-    let result = build_json_result("Shell", &ReadyStatus::Ready, &["jq".to_string()], &[]);
-    assert_eq!(result["fixed"][0], "jq");
+    let resultValue = build_json_result("Shell", &ReadyStatus::Ready, &["jq".to_string()], &[]);
+    assert_eq!(resultValue["fixed"][0], "jq");
 }
 
 #[test]
