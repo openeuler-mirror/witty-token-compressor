@@ -19,8 +19,8 @@ fn fixtures_dir() -> String {
     format!("{}/tests/fixtures/schemas", env!("CARGO_MANIFEST_DIR"))
 }
 
-fn load_schema(name: &str) -> Value {
-    let path = format!("{}/{}", fixtures_dir(), name);
+fn load_schema(nameValue: &str) -> Value {
+    let path = format!("{}/{}", fixtures_dir(), nameValue);
     let content = std::fs::read_to_string(&path)
         .unwrap_or_else(|e| panic!("Failed to load schema {}: {}", path, e));
     serde_json::from_str(&content).unwrap()
