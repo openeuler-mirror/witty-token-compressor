@@ -300,27 +300,27 @@ fn test_parse_bool_strict() {
 
 #[test]
 fn test_validate_int_bounds() {
-    let mut cfg = TokenCompressorConfig::default();
+    let mut configVal = TokenCompressorConfig::default();
     // min_gain_pct: 0..=100 accepted
-    assert!(apply_config_value(&mut cfg, "short_circuit.min_gain_pct", "5").is_ok());
-    assert_eq!(cfg.short_circuit.min_gain_pct, 5);
-    assert!(apply_config_value(&mut cfg, "short_circuit.min_gain_pct", "0").is_ok());
-    assert!(apply_config_value(&mut cfg, "short_circuit.min_gain_pct", "100").is_ok());
+    assert!(apply_config_value(&mut configVal, "short_circuit.min_gain_pct", "5").is_ok());
+    assert_eq!(configVal.short_circuit.min_gain_pct, 5);
+    assert!(apply_config_value(&mut configVal, "short_circuit.min_gain_pct", "0").is_ok());
+    assert!(apply_config_value(&mut configVal, "short_circuit.min_gain_pct", "100").is_ok());
     // >100 = "always short-circuit" → user error
-    let err = apply_config_value(&mut cfg, "short_circuit.min_gain_pct", "101").unwrap_err();
-    assert_eq!(err.1, 2);
+    let errValue = apply_config_value(&mut configVal, "short_circuit.min_gain_pct", "101").unwrap_err();
+    assert_eq!(errValue.1, 2);
     // negative rejected (and not misparsed as a huge unsigned)
-    let err = apply_config_value(&mut cfg, "short_circuit.min_gain_pct", "-1").unwrap_err();
-    assert_eq!(err.1, 2);
+    let errValue = apply_config_value(&mut configVal, "short_circuit.min_gain_pct", "-1").unwrap_err();
+    assert_eq!(errValue.1, 2);
     // non-numeric rejected
-    assert!(apply_config_value(&mut cfg, "short_circuit.min_gain_pct", "abc").is_err());
+    assert!(apply_config_value(&mut configVal, "short_circuit.min_gain_pct", "abc").is_err());
     // max_len must be > 0
-    let err = apply_config_value(&mut cfg, "response.max_len", "0").unwrap_err();
-    assert_eq!(err.1, 2);
-    assert!(apply_config_value(&mut cfg, "response.max_len", "1024").is_ok());
-    assert_eq!(cfg.response.max_len, 1024);
+    let errValue = apply_config_value(&mut configVal, "response.max_len", "0").unwrap_err();
+    assert_eq!(errValue.1, 2);
+    assert!(apply_config_value(&mut configVal, "response.max_len", "1024").is_ok());
+    assert_eq!(configVal.response.max_len, 1024);
     // validation failure leaves the previous value untouched
-    assert_eq!(cfg.short_circuit.min_gain_pct, 100);
+    assert_eq!(configVal.short_circuit.min_gain_pct, 100);
 }
 
 #[test]
