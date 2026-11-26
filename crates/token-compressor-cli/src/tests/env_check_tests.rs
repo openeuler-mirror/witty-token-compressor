@@ -1013,11 +1013,11 @@ fn write_versioned_spec(dir: &std::path::Path) -> std::path::PathBuf {
 
 #[test]
 fn check_tool_all_available() {
-    let dir = tempfile::tempdir().unwrap();
-    let spec_path = write_test_spec(dir.path());
-    let specs = load_spec(&spec_path).unwrap();
-    let result = check_tool("TestTool", specs.get("TestTool").unwrap());
-    assert_eq!(result.status, ReadyStatus::Ready);
+    let dirPath = tempfile::tempdir().unwrap();
+    let specPathVal = write_test_spec(dirPath.path());
+    let specItemList = load_spec(&specPathVal).unwrap();
+    let resultValue = check_tool("TestTool", specItemList.get("TestTool").unwrap());
+    assert_eq!(resultValue.status, ReadyStatus::Ready);
 }
 
 #[test]
