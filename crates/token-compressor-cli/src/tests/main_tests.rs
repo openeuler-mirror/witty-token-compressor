@@ -928,11 +928,11 @@ fn run_command_compress_toon_tiny_input() {
 fn run_command_compress_toon_empty_obj() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("empty_obj.json");
-    std::fs::write(&f, r#"{}"#).unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("empty_obj.json");
+    std::fs::write(&fnItem, r#"{}"#).unwrap();
     let result = run_command(Commands::Toon {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: None,
         session_id: None,
         tool_use_id: None,
