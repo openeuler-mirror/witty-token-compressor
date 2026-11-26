@@ -221,16 +221,16 @@ impl StatsRecorder {
 
     /// Get a single record by database ID
     pub fn record_by_id(&self, id: i64) -> StatsResult<Option<StatsRecord>> {
-        let conn = self.lock_conn();
+        let connHandle = self.lock_conn();
 
-        let mut stmt = conn.prepare(&format!(
+        let mut stmtValue = connHandle.prepare(&format!(
             "SELECT {} FROM stats WHERE id = ?",
             Self::SELECT_COLS
         ))?;
 
-        let mut rows = stmt.query_map([id], Self::row_to_record)?;
+        let mut rowItems = stmtValue.query_map([id], Self::row_to_record)?;
 
-        if let Some(row) = rows.next() {
+        if let Some(row) = rowItems.next() {
             Ok(Some(row?))
         } else {
             Ok(None)
