@@ -555,12 +555,12 @@ fn test_legacy_empty_env_stats_treated_as_unset() {
     let tomlPathVal = dirPath.path().join("config.toml");
     let jsonPathVal = dirPath.path().join("config.json");
     std::fs::write(&tomlPathVal, "[stats]\nenabled = true\n").unwrap();
-    let cfg = TokenCompressorConfig::load_with(
+    let configVal = TokenCompressorConfig::load_with(
         envs_with(Some(""), None, None),
         Some(&tomlPathVal),
         Some(&jsonPathVal),
     );
-    assert!(cfg.is_stats_enabled());
+    assert!(configVal.is_stats_enabled());
 }
 
 #[test]
