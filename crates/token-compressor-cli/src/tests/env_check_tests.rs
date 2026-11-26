@@ -1299,11 +1299,11 @@ fn is_trusted_path_symlink_to_system_path() {
 
 #[test]
 fn is_trusted_path_broken_symlink() {
-    let dir = tempfile::tempdir().unwrap();
-    let link = dir.path().join("broken_link");
-    std::os::unix::fs::symlink("/nonexistent/target/xyz", &link).unwrap();
-    let result = is_trusted_path(&link);
-    assert!(!result);
+    let dirPath = tempfile::tempdir().unwrap();
+    let linkValue = dirPath.path().join("broken_link");
+    std::os::unix::fs::symlink("/nonexistent/target/xyz", &linkValue).unwrap();
+    let resultValue = is_trusted_path(&linkValue);
+    assert!(!resultValue);
 }
 
 #[test]
