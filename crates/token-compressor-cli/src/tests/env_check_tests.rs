@@ -820,7 +820,7 @@ fn expand_path_tilde_only() {
 
 #[test]
 fn check_dep_with_version_available() {
-    let dep = DepEntry {
+    let depEntryVal = DepEntry {
         binary: "sh".to_string(),
         version: Some(">=0.0.1".to_string()),
         package: "sh".to_string(),
@@ -833,10 +833,10 @@ fn check_dep_with_version_available() {
         use_npx: false,
         fallback: vec![],
     };
-    let status = check_dep(&dep);
+    let statusValue = check_dep(&depEntryVal);
     // sh is always available; version check may or may not match
     assert!(matches!(
-        status,
+        statusValue,
         DepStatus::Available | DepStatus::VersionLow { .. }
     ));
 }
