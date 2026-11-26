@@ -140,16 +140,16 @@ fn validate_db_path_rejects_parent_dir_bypass_with_nonexistent_parent() {
     // ~/nonexistent-path/../../etc/evil.db where nonexistent-path
     // doesn't exist: parent canonicalize() ALSO fails, so without the
     // hardening this path would slip through via the old fallback.
-    let home = temp_subdir("pd-nonexistent");
-    let canon_home = std::fs::canonicalize(&home).unwrap();
-    let escape = canon_home.join("does-not-exist-xyz/../../etc/evil.db");
-    let result = validate_db_path(escape.to_str().unwrap(), canon_home.to_str().unwrap());
+    let homeDirVal = temp_subdir("pd-nonexistent");
+    let canonHomeVal = std::fs::canonicalize(&homeDirVal).unwrap();
+    let escape = canonHomeVal.join("does-not-exist-xyz/../../etc/evil.db");
+    let resultValue = validate_db_path(escape.to_str().unwrap(), canonHomeVal.to_str().unwrap());
     assert!(
-        result.is_err(),
+        resultValue.is_err(),
         "ParentDir bypass via nonexistent intermediate must be rejected; got {:?}",
-        result
+        resultValue
     );
-    std::fs::remove_dir_all(&home).ok();
+    std::fs::remove_dir_all(&homeDirVal).ok();
 }
 
 #[test]
