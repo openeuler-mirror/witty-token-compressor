@@ -457,21 +457,21 @@ impl TokenCompressorConfig {
     /// Translate the legacy 2-boolean JSON config into the 6-section model.
     /// Read-only: never persisted unless the user runs `config set`.
     fn migrate_legacy(legacy: LegacyJsonConfig) -> Self {
-        let mut cfg = Self::default();
-        cfg.stats.enabled = legacy.stats_enabled;
+        let mut configVal = Self::default();
+        configVal.stats.enabled = legacy.stats_enabled;
         if !legacy.compression_enabled {
             // Legacy master-off → all five compression sections off (dry-run).
-            cfg.schema.enabled = false;
-            cfg.response.enabled = false;
-            cfg.toon.enabled = false;
-            cfg.rtk.enabled = false;
-            cfg.fold.enabled = false;
+            configVal.schema.enabled = false;
+            configVal.response.enabled = false;
+            configVal.toon.enabled = false;
+            configVal.rtk.enabled = false;
+            configVal.fold.enabled = false;
         }
         // Critical: preserve the legacy short-circuit behavior (emit original
         // only when after >= before, i.e. a 0% threshold) instead of the new
         // 5% default — migrated users' behavior must not silently change.
-        cfg.short_circuit.min_gain_pct = 0;
-        cfg
+        configVal.short_circuit.min_gain_pct = 0;
+        configVal
     }
 
     /// Full load with explicit env snapshot, optional custom paths, and
