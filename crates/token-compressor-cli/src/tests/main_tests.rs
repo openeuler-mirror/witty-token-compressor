@@ -671,15 +671,15 @@ fn run_command_compress_response_from_file() {
 fn run_command_compress_toon_from_file() {
     let _guard = TempDbGuard::new();
 
-    let dir = tempfile::tempdir().unwrap();
-    let f = dir.path().join("toon.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let fnItem = dirPath.path().join("toon.json");
     std::fs::write(
-        &f,
+        &fnItem,
         r#"{"name":"test","items":[1,2,3],"nested":{"key":"value"}}"#,
     )
     .unwrap();
     let result = run_command(Commands::Toon {
-        file: Some(f.to_str().unwrap().to_string()),
+        file: Some(fnItem.to_str().unwrap().to_string()),
         agent_id: Some("agent".to_string()),
         session_id: Some("sess".to_string()),
         tool_use_id: Some("tool".to_string()),
