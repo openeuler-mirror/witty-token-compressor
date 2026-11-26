@@ -341,7 +341,7 @@ fn test_set_array_key_rejected() {
 
 #[test]
 fn test_key_getter_setter_roundtrip() {
-    let mut cfg = TokenCompressorConfig::default();
+    let mut configVal = TokenCompressorConfig::default();
     // bool keys: set false → get "false"; set true → get "true"
     for key in [
         "short_circuit.enabled",
@@ -352,28 +352,28 @@ fn test_key_getter_setter_roundtrip() {
         "fold.enabled",
         "stats.enabled",
     ] {
-        apply_config_value(&mut cfg, key, "false").unwrap();
-        assert_eq!(get_config_value(&cfg, key), "false", "key {:?}", key);
-        apply_config_value(&mut cfg, key, "yes").unwrap();
-        assert_eq!(get_config_value(&cfg, key), "true", "key {:?}", key);
+        apply_config_value(&mut configVal, key, "false").unwrap();
+        assert_eq!(get_config_value(&configVal, key), "false", "key {:?}", key);
+        apply_config_value(&mut configVal, key, "yes").unwrap();
+        assert_eq!(get_config_value(&configVal, key), "true", "key {:?}", key);
     }
     // int keys
-    apply_config_value(&mut cfg, "short_circuit.min_gain_pct", "7").unwrap();
-    assert_eq!(get_config_value(&cfg, "short_circuit.min_gain_pct"), "7");
-    apply_config_value(&mut cfg, "response.max_len", "2048").unwrap();
-    assert_eq!(get_config_value(&cfg, "response.max_len"), "2048");
+    apply_config_value(&mut configVal, "short_circuit.min_gain_pct", "7").unwrap();
+    assert_eq!(get_config_value(&configVal, "short_circuit.min_gain_pct"), "7");
+    apply_config_value(&mut configVal, "response.max_len", "2048").unwrap();
+    assert_eq!(get_config_value(&configVal, "response.max_len"), "2048");
     // str keys
-    apply_config_value(&mut cfg, "schema.mode", "full").unwrap();
-    assert_eq!(get_config_value(&cfg, "schema.mode"), "full");
-    apply_config_value(&mut cfg, "response.mode", "truncate").unwrap();
-    assert_eq!(get_config_value(&cfg, "response.mode"), "truncate");
-    apply_config_value(&mut cfg, "toon.mode", "compact").unwrap();
-    assert_eq!(get_config_value(&cfg, "toon.mode"), "compact");
-    apply_config_value(&mut cfg, "toon.order", "sorted").unwrap();
-    assert_eq!(get_config_value(&cfg, "toon.order"), "sorted");
+    apply_config_value(&mut configVal, "schema.mode", "full").unwrap();
+    assert_eq!(get_config_value(&configVal, "schema.mode"), "full");
+    apply_config_value(&mut configVal, "response.mode", "truncate").unwrap();
+    assert_eq!(get_config_value(&configVal, "response.mode"), "truncate");
+    apply_config_value(&mut configVal, "toon.mode", "compact").unwrap();
+    assert_eq!(get_config_value(&configVal, "toon.mode"), "compact");
+    apply_config_value(&mut configVal, "toon.order", "sorted").unwrap();
+    assert_eq!(get_config_value(&configVal, "toon.order"), "sorted");
     // array keys: get renders JSON text (set is rejected, covered above)
-    assert_eq!(get_config_value(&cfg, "rtk.scenes"), r#"["build","test","pkg"]"#);
-    assert_eq!(get_config_value(&cfg, "rtk.exclude"), "[]");
+    assert_eq!(get_config_value(&configVal, "rtk.scenes"), r#"["build","test","pkg"]"#);
+    assert_eq!(get_config_value(&configVal, "rtk.exclude"), "[]");
 }
 
 #[test]
