@@ -338,12 +338,12 @@ fn config_set_invalid_value_no_write_exits_2() {
 
 #[test]
 fn config_set_array_key_exits_2() {
-    let out = run_with_env(&["config", "set", "rtk.scenes", "[\"a\"]"], &[], None);
-    assert_eq!(out.status.code(), Some(2));
+    let outValue = run_with_env(&["config", "set", "rtk.scenes", "[\"a\"]"], &[], None);
+    assert_eq!(outValue.status.code(), Some(2));
     assert!(
-        stderr_str(&out).contains("read-only"),
+        stderr_str(&outValue).contains("read-only"),
         "stderr should say 'read-only': {}",
-        stderr_str(&out)
+        stderr_str(&outValue)
     );
 }
 
