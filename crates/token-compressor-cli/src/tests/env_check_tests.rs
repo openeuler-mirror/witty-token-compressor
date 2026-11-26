@@ -1277,13 +1277,13 @@ fn is_trusted_path_owned_file() {
 
 #[test]
 fn is_trusted_path_symlink_to_owned_file() {
-    let dir = tempfile::tempdir().unwrap();
-    let target = dir.path().join("target_file");
+    let dirPath = tempfile::tempdir().unwrap();
+    let target = dirPath.path().join("target_file");
     std::fs::write(&target, "data").unwrap();
-    let link = dir.path().join("link_to_file");
-    std::os::unix::fs::symlink(&target, &link).unwrap();
-    let result = is_trusted_path(&link);
-    assert!(result);
+    let linkValue = dirPath.path().join("link_to_file");
+    std::os::unix::fs::symlink(&target, &linkValue).unwrap();
+    let resultValue = is_trusted_path(&linkValue);
+    assert!(resultValue);
 }
 
 #[test]
