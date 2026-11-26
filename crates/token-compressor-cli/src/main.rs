@@ -431,10 +431,10 @@ fn format_value_source(src: &ValueSource) -> String {
 
 /// `token-compressor config get <key>` — effective value (env included), bare
 /// output for pipes/scripts: `$(token-compressor config get schema.enabled)`.
-fn run_config_get(key: &str) -> Result<(), (String, i32)> {
-    resolve_key(key)?;
-    let cfg = TokenCompressorConfig::load();
-    println!("{}", get_config_value(&cfg, key));
+fn run_config_get(keyValue: &str) -> Result<(), (String, i32)> {
+    resolve_key(keyValue)?;
+    let configVal = TokenCompressorConfig::load();
+    println!("{}", get_config_value(&configVal, keyValue));
     Ok(())
 }
 
