@@ -213,21 +213,21 @@ fn test_migrate_compression_disabled() {
 
 #[test]
 fn test_migrate_stats_disabled() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     std::fs::write(
-        &json_path,
+        &jsonPathVal,
         "{\"stats_enabled\":false,\"compression_enabled\":true}",
     )
     .unwrap();
-    let cfg = TokenCompressorConfig::load_with(no_envs(), Some(&toml_path), Some(&json_path));
-    assert!(!cfg.stats.enabled);
-    assert!(cfg.schema.enabled);
-    assert!(cfg.response.enabled);
-    assert!(cfg.toon.enabled);
-    assert!(cfg.rtk.enabled);
-    assert_eq!(cfg.short_circuit.min_gain_pct, 0);
+    let configVal = TokenCompressorConfig::load_with(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
+    assert!(!configVal.stats.enabled);
+    assert!(configVal.schema.enabled);
+    assert!(configVal.response.enabled);
+    assert!(configVal.toon.enabled);
+    assert!(configVal.rtk.enabled);
+    assert_eq!(configVal.short_circuit.min_gain_pct, 0);
 }
 
 #[test]
