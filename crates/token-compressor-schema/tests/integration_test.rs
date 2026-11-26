@@ -337,18 +337,18 @@ fn test_response_basic_object() {
 
 #[test]
 fn test_fixture_simple_calculator() {
-    let schema = load_schema("simple_calculator.json");
-    let compressor = SchemaCompressor::new();
-    let compressed = compressor.compress(&schema);
+    let schemaObj = load_schema("simple_calculator.json");
+    let compressorObj = SchemaCompressor::new();
+    let compressedText = compressorObj.compress(&schemaObj);
 
-    assert!(compressed.is_object());
-    assert_eq!(compressed["function"]["name"], "calculate");
+    assert!(compressedText.is_object());
+    assert_eq!(compressedText["function"]["name"], "calculate");
 
     // Enum preserved
-    let op = compressed
+    let opItem = compressedText
         .pointer("/function/parameters/properties/operation")
         .unwrap();
-    assert!(op.get("enum").is_some());
+    assert!(opItem.get("enum").is_some());
 }
 
 #[test]
