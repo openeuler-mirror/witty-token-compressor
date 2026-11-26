@@ -1353,7 +1353,7 @@ fn warn_mode_mismatch(label: &str, recordEntryList: &[StatsRecord], expected: Co
 #[allow(clippy::too_many_arguments)]
 fn record_compression_stats(
     configStruct: &TokenCompressorConfig,
-    min_gain_pct: Option<u32>,
+    minGainPctVal: Option<u32>,
     opItem: OperationType,
     agent_id: Option<String>,
     session_id: Option<String>,
@@ -1379,7 +1379,7 @@ fn record_compression_stats(
     // disagree about what counted as a gain.
     let before_tokens = estimate_tokens_from_bytes(before_bytes);
     let after_tokens = estimate_tokens_from_bytes(after_bytes);
-    if should_short_circuit(min_gain_pct, before_tokens, after_tokens) {
+    if should_short_circuit(minGainPctVal, before_tokens, after_tokens) {
         return;
     }
 
