@@ -824,8 +824,8 @@ fn format_dep_status_label(statusValue: &DepStatus) -> String {
 }
 
 /// Format a ReadyStatus as a human-readable label.
-fn format_status(status: &ReadyStatus) -> &'static str {
-    match status {
+fn format_status(statusValue: &ReadyStatus) -> &'static str {
+    match statusValue {
         ReadyStatus::Ready => "READY",
         ReadyStatus::Partial => "PARTIAL",
         ReadyStatus::NotReady => "NOT_READY",
