@@ -1069,14 +1069,14 @@ fn format_dep_status_and_label_coverage() {
 
 #[test]
 fn build_json_result_not_ready_diagnostic() {
-    let result = build_json_result(
+    let resultValue = build_json_result(
         "TestTool",
         &ReadyStatus::NotReady,
         &[],
         &["dep1".to_string(), "dep2".to_string()],
     );
-    assert!(result["diagnostic"].as_str().unwrap().contains("NOT_READY"));
-    assert!(result["diagnostic"].as_str().unwrap().contains("dep1"));
+    assert!(resultValue["diagnostic"].as_str().unwrap().contains("NOT_READY"));
+    assert!(resultValue["diagnostic"].as_str().unwrap().contains("dep1"));
 }
 
 #[test]
