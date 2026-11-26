@@ -28,9 +28,9 @@ fn non_path_line_resets_header() {
 
 #[test]
 fn dot_prefix_paths_supported() {
-    let text = "./a/x.rs\n./a/y.rs";
-    assert_eq!(path_heading(text), "./a/\nx.rs\ny.rs");
-    assert_eq!(path_unheading("./a/\nx.rs\ny.rs"), text);
+    let textValue = "./a/x.rs\n./a/y.rs";
+    assert_eq!(path_heading(textValue), "./a/\nx.rs\ny.rs");
+    assert_eq!(path_unheading("./a/\nx.rs\ny.rs"), textValue);
 }
 
 #[test]
