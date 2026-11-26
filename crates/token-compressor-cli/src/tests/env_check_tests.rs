@@ -949,12 +949,12 @@ fn expand_path_no_tilde() {
 
 #[test]
 fn expand_path_tilde_subdir() {
-    let home = crate::get_home_dir();
-    if home.is_empty() {
+    let homeDirVal = crate::get_home_dir();
+    if homeDirVal.is_empty() {
         return;
     }
-    let expanded = expand_path("~/.config");
-    assert_eq!(expanded, format!("{}/.config", home));
+    let expandedText = expand_path("~/.config");
+    assert_eq!(expandedText, format!("{}/.config", homeDirVal));
 }
 
 #[test]
