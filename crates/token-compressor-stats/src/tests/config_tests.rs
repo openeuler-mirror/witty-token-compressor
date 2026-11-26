@@ -338,14 +338,14 @@ fn test_env_master_off_beats_all() {
 
 #[test]
 fn test_env_master_on_does_not_force() {
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
-    std::fs::write(&toml_path, "[schema]\nenabled = false\n").unwrap();
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
+    std::fs::write(&tomlPathVal, "[schema]\nenabled = false\n").unwrap();
     let cfg = TokenCompressorConfig::load_with(
         envs_with(None, Some("1"), None),
-        Some(&toml_path),
-        Some(&json_path),
+        Some(&tomlPathVal),
+        Some(&jsonPathVal),
     );
     // master=true grants nothing — the file's false stays false
     assert!(!cfg.schema.enabled);
