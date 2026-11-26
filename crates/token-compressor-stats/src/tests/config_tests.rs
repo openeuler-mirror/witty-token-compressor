@@ -485,11 +485,11 @@ fn test_min_gain_pct_gated_by_short_circuit_enabled() {
 #[test]
 fn test_legacy_load_missing_files_defaults() {
     // old: test_load_missing_file — no config file at all → defaults
-    let dir = tempfile::tempdir().unwrap();
-    let toml_path = dir.path().join("config.toml");
-    let json_path = dir.path().join("config.json");
+    let dirPath = tempfile::tempdir().unwrap();
+    let tomlPathVal = dirPath.path().join("config.toml");
+    let jsonPathVal = dirPath.path().join("config.json");
     let (cfg, sources) =
-        TokenCompressorConfig::load_with_sources(no_envs(), Some(&toml_path), Some(&json_path));
+        TokenCompressorConfig::load_with_sources(no_envs(), Some(&tomlPathVal), Some(&jsonPathVal));
     assert!(cfg.is_stats_enabled());
     assert_eq!(cfg, TokenCompressorConfig::default());
     assert_eq!(sources.file_kind, FileLayerKind::NoFile);
