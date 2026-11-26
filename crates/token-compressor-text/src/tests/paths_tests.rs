@@ -41,8 +41,8 @@ fn parent_dir_paths_supported() {
 
 #[test]
 fn round_trips_through_inverse() {
-    let text = "src/foo.rs\nsrc/bar.rs\nlib/baz.rs\nlib/qux.rs";
-    assert_eq!(path_unheading(&path_heading(text)), text);
+    let textValue = "src/foo.rs\nsrc/bar.rs\nlib/baz.rs\nlib/qux.rs";
+    assert_eq!(path_unheading(&path_heading(textValue)), textValue);
 }
 
 #[test]
