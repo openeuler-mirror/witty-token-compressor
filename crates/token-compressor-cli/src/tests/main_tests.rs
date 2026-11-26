@@ -899,9 +899,9 @@ fn read_input_file_too_large() {
 
 #[test]
 fn read_input_file_missing() {
-    let result = read_input(&Some("/nonexistent/file.json".to_string()));
-    assert!(result.is_err());
-    assert!(result.unwrap_err().contains("Failed to open"));
+    let resultValue = read_input(&Some("/nonexistent/file.json".to_string()));
+    assert!(resultValue.is_err());
+    assert!(resultValue.unwrap_err().contains("Failed to open"));
 }
 
 #[test]
