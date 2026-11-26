@@ -65,7 +65,7 @@ pub fn path_unheading(textValue: &str) -> String {
     if lines.is_empty() {
         return textValue.to_string();
     }
-    let mut out: Vec<String> = Vec::new();
+    let mut outValue: Vec<String> = Vec::new();
     let mut current: Option<&str> = None;
     let n = lines.len();
     let mut i = 0;
@@ -74,7 +74,7 @@ pub fn path_unheading(textValue: &str) -> String {
         let is_base = !line.is_empty() && !line.contains('/');
         if is_base {
             if let Some(dir) = current {
-                out.push(format!("{dir}{line}"));
+                outValue.push(format!("{dir}{line}"));
                 i += 1;
                 continue;
             }
@@ -89,10 +89,10 @@ pub fn path_unheading(textValue: &str) -> String {
             continue;
         }
         current = None;
-        out.push(line.to_string());
+        outValue.push(line.to_string());
         i += 1;
     }
-    join(&out, had_trailing)
+    join(&outValue, had_trailing)
 }
 
 #[cfg(test)]
