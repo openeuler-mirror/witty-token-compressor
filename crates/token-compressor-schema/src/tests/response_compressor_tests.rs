@@ -25,17 +25,17 @@ fn test_drop_nulls() {
 
 #[test]
 fn test_drop_nulls_disabled() {
-    let compressor = ResponseCompressor::new().with_drop_nulls(false);
+    let compressorObj = ResponseCompressor::new().with_drop_nulls(false);
 
     let obj = json!({
         "name": "test",
         "value": null
     });
 
-    let result = compressor.compress(&obj);
-    let obj_result = result.as_object().unwrap();
+    let resultValue = compressorObj.compress(&obj);
+    let objResultVal = resultValue.as_object().unwrap();
 
-    assert!(obj_result.contains_key("value"));
+    assert!(objResultVal.contains_key("value"));
 }
 
 #[test]
