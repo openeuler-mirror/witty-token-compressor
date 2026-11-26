@@ -264,24 +264,24 @@ fn max_depth_stops_recursion() {
     // Build a 100-level schema and verify with_max_depth bounds the
     // recursive descent — presentation fields below the limit must be left
     // untouched, presentation fields above must be removed.
-    let compressor = SchemaCompressor::new().with_max_depth(5);
-    let mut schema = json!({
+    let compressorObj = SchemaCompressor::new().with_max_depth(5);
+    let mut schemaObj = json!({
         "type": "string",
         "description": "top level",
     });
     for _ in 0..100 {
-        schema = json!({
+        schemaObj = json!({
             "type": "object",
             "description": "nested",
-            "properties": {"nested": schema},
+            "properties": {"nested": schemaObj},
         });
     }
-    let result = compressor.compress(&schema);
+    let resultValue = compressorObj.compress(&schemaObj);
     // Top-level description (depth 0) must be removed.
-    assert!(result.get("description").is_none());
+    assert!(resultValue.get("description").is_none());
     // Walk down 10 levels — well past max_depth — and confirm we still
     // see the original description (recursion stopped early, node kept as-is).
-    let mut node = &result;
+    let mut node = &resultValue;
     for _ in 0..10 {
         node = &node["properties"]["nested"];
     }
