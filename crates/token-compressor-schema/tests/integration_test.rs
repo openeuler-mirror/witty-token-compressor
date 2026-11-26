@@ -280,15 +280,15 @@ fn test_response_long_strings_preserved() {
 
 #[test]
 fn test_response_null_removal() {
-    let compressor = ResponseCompressor::new();
-    let response = json!({
+    let compressorObj = ResponseCompressor::new();
+    let responseValue = json!({
         "name": "test",
         "value": null,
         "count": 5
     });
 
-    let result = compressor.compress(&response);
-    let obj = result.as_object().unwrap();
+    let resultValue = compressorObj.compress(&responseValue);
+    let obj = resultValue.as_object().unwrap();
     assert!(obj.contains_key("name"));
     assert!(obj.contains_key("count"));
     assert!(!obj.contains_key("value"));
