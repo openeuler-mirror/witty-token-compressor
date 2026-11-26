@@ -549,11 +549,11 @@ mod tests {
 
     #[test]
     fn test_format_summary_json_field_consistency() {
-        let records = vec![test_record()];
-        let output = format_summary_json(&records, None);
-        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+        let recordEntryList = vec![test_record()];
+        let outputBuf = format_summary_json(&recordEntryList, None);
+        let parsedValue: serde_json::Value = serde_json::from_str(&outputBuf).unwrap();
 
-        let total_keys: std::collections::BTreeSet<String> = parsed
+        let total_keys: std::collections::BTreeSet<String> = parsedValue
             .get("total")
             .unwrap()
             .as_object()
@@ -561,8 +561,8 @@ mod tests {
             .keys()
             .cloned()
             .collect();
-        let ops = parsed.get("by_operation").unwrap().as_object().unwrap();
-        for (_op, val) in ops {
+        let opItemList = parsedValue.get("by_operation").unwrap().as_object().unwrap();
+        for (_op, val) in opItemList {
             let op_keys: std::collections::BTreeSet<String> =
                 val.as_object().unwrap().keys().cloned().collect();
             assert_eq!(total_keys, op_keys, "field names must be identical");
