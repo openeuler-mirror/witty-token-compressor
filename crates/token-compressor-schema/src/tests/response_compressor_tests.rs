@@ -40,7 +40,7 @@ fn test_drop_nulls_disabled() {
 
 #[test]
 fn test_drop_empty_fields() {
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
     let obj = json!({
         "name": "test",
@@ -49,13 +49,13 @@ fn test_drop_empty_fields() {
         "valid": "data"
     });
 
-    let result = compressor.compress(&obj);
-    let obj_result = result.as_object().unwrap();
+    let resultValue = compressorObj.compress(&obj);
+    let objResultVal = resultValue.as_object().unwrap();
 
-    assert!(obj_result.contains_key("name"));
-    assert!(obj_result.contains_key("valid"));
-    assert!(!obj_result.contains_key("empty_string"));
-    assert!(!obj_result.contains_key("empty_array"));
+    assert!(objResultVal.contains_key("name"));
+    assert!(objResultVal.contains_key("valid"));
+    assert!(!objResultVal.contains_key("empty_string"));
+    assert!(!objResultVal.contains_key("empty_array"));
 }
 
 #[test]
