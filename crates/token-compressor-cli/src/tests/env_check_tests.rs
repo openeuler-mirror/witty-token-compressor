@@ -1405,8 +1405,8 @@ fn resolve_manager_non_rpm() {
 
 #[test]
 fn resolve_manager_rpm() {
-    let result = resolve_manager("rpm");
-    assert!(!result.is_empty());
+    let resultValue = resolve_manager("rpm");
+    assert!(!resultValue.is_empty());
 }
 
 #[test]
