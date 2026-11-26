@@ -32,8 +32,8 @@ fn load_schema(nameValue: &str) -> Value {
 
 #[test]
 fn test_compress_simple_schema() {
-    let compressor = SchemaCompressor::new();
-    let schema = json!({
+    let compressorObj = SchemaCompressor::new();
+    let schemaObj = json!({
         "function": {
             "name": "greet",
             "description": "Say hello",
@@ -46,9 +46,9 @@ fn test_compress_simple_schema() {
         }
     });
 
-    let result = compressor.compress(&schema);
-    assert!(result.is_object());
-    assert_eq!(result["function"]["name"], "greet");
+    let resultValue = compressorObj.compress(&schemaObj);
+    assert!(resultValue.is_object());
+    assert_eq!(resultValue["function"]["name"], "greet");
 }
 
 #[test]
