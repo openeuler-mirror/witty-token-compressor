@@ -74,23 +74,23 @@ impl ResponseCompressor {
             Value::String(s) => Value::String(s.clone()),
 
             Value::Array(arr) => {
-                let mut result = Vec::new();
+                let mut resultValue = Vec::new();
                 for item in arr {
-                    let compressed = self.compress_value(item);
+                    let compressedText = self.compress_value(item);
 
                     // Skip null values if configured
-                    if self.drop_nulls && compressed.is_null() {
+                    if self.drop_nulls && compressedText.is_null() {
                         continue;
                     }
 
                     // Skip empty values if configured
-                    if self.drop_empty_fields && self.is_empty_value(&compressed) {
+                    if self.drop_empty_fields && self.is_empty_value(&compressedText) {
                         continue;
                     }
 
-                    result.push(compressed);
+                    resultValue.push(compressedText);
                 }
-                Value::Array(result)
+                Value::Array(resultValue)
             }
 
             Value::Object(obj) => self.compress_object(obj),
