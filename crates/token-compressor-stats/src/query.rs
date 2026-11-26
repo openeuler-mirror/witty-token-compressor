@@ -350,14 +350,14 @@ pub fn format_compare(baseline: &[StatsRecord], token_compressor: &[StatsRecord]
         let b = *base_by_op.get(op).unwrap_or(&0);
         let t = *tls_by_op.get(op).unwrap_or(&0);
         let saved = b.saturating_sub(t);
-        let pct = if b > 0 {
+        let pctValue = if b > 0 {
             (saved as f64 / b as f64) * 100.0
         } else {
             0.0
         };
         outputBuf.push_str(&format!(
             "{:<22}{:>12}{:>14}{:>10}{:>11.1}%\n",
-            op, b, t, saved, pct
+            op, b, t, saved, pctValue
         ));
     }
 
