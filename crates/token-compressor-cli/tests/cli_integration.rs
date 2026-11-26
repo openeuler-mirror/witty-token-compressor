@@ -560,10 +560,10 @@ fn min_gain_zero_keeps_any_savings() {
         Some(inputTextVal),
     );
     assert!(outValue.status.success());
-    let result: serde_json::Value =
+    let resultValue: serde_json::Value =
         serde_json::from_slice(&outValue.stdout).expect("compressed JSON expected");
     assert!(
-        result.get("null_field").is_none(),
+        resultValue.get("null_field").is_none(),
         "--min-gain 0 must not suppress compression"
     );
 }
