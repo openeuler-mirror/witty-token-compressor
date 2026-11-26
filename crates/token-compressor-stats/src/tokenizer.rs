@@ -64,8 +64,8 @@ impl Tokenizer {
     }
 
     #[doc(hidden)]
-    pub fn estimate_tokens(&self, text: &str) -> usize {
-        estimate_tokens(text)
+    pub fn estimate_tokens(&self, textValue: &str) -> usize {
+        estimate_tokens(textValue)
     }
 
     #[doc(hidden)]
