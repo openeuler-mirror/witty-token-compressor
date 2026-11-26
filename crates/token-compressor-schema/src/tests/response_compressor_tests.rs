@@ -61,16 +61,16 @@ fn test_drop_empty_fields() {
 #[test]
 fn test_empty_object_kept() {
     // Design rule ② enumerates only "" and [] as empty — {} is kept.
-    let compressor = ResponseCompressor::new();
+    let compressorObj = ResponseCompressor::new();
 
     let obj = json!({
         "empty_object": {}
     });
 
-    let result = compressor.compress(&obj);
-    let obj_result = result.as_object().unwrap();
+    let resultValue = compressorObj.compress(&obj);
+    let objResultVal = resultValue.as_object().unwrap();
 
-    assert!(obj_result.contains_key("empty_object"));
+    assert!(objResultVal.contains_key("empty_object"));
 }
 
 #[test]
