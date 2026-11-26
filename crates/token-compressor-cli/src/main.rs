@@ -1279,11 +1279,11 @@ fn run_off_passthrough(fileValue: &Option<String>, labelValue: &str) -> Result<(
 /// their behavior). A gain exactly equal to the threshold does NOT
 /// short-circuit (spec: only `< min` falls back).
 fn should_short_circuit(
-    min_gain_pct: Option<u32>,
+    minGainPctVal: Option<u32>,
     beforeTokensVal: usize,
     afterTokensVal: usize,
 ) -> bool {
-    let Some(min) = min_gain_pct else { return false };
+    let Some(min) = minGainPctVal else { return false };
     if afterTokensVal >= beforeTokensVal {
         return true; // no gain (includes before=0 — legacy behavior)
     }
