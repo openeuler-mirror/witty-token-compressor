@@ -121,7 +121,7 @@ fn compress_schema_batch_mode() {
 fn compress_response_from_stdin() {
     let response =
         r#"{"data":"value","empty_field":"","null_field":null}"#;
-    let output = token_compressor_bin()
+    let outputBuf = token_compressor_bin()
         .args(["response-compress"])
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::piped())
@@ -133,12 +133,12 @@ fn compress_response_from_stdin() {
             child.wait_with_output()
         })
         .unwrap();
-    assert!(output.status.success());
-    let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert!(result.get("data").is_some());
+    assert!(outputBuf.status.success());
+    let resultValue: serde_json::Value = serde_json::from_slice(&outputBuf.stdout).unwrap();
+    assert!(resultValue.get("data").is_some());
     // Hard rules: null and empty string are dropped
-    assert!(result.get("null_field").is_none());
-    assert!(result.get("empty_field").is_none());
+    assert!(resultValue.get("null_field").is_none());
+    assert!(resultValue.get("empty_field").is_none());
 }
 
 #[test]
