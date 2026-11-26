@@ -69,8 +69,8 @@ impl Tokenizer {
     }
 
     #[doc(hidden)]
-    pub fn count_chars(&self, text: &str) -> usize {
-        count_chars(text)
+    pub fn count_chars(&self, textValue: &str) -> usize {
+        count_chars(textValue)
     }
 }
 
