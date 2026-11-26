@@ -57,8 +57,8 @@ fn paths_fold_rejects_ambiguous_tail() {
 
 #[test]
 fn diff_fold_strips_index_lines() {
-    let text = "diff --git a/a b/a\nindex 1a2b3c4..5d6e7f8 100644\n--- a/a\n";
-    assert_eq!(fold(text, FoldAlgorithm::Diff), "diff --git a/a b/a\n--- a/a\n");
+    let textValue = "diff --git a/a b/a\nindex 1a2b3c4..5d6e7f8 100644\n--- a/a\n";
+    assert_eq!(fold(textValue, FoldAlgorithm::Diff), "diff --git a/a b/a\n--- a/a\n");
 }
 
 #[test]
