@@ -455,15 +455,15 @@ fn old_alias_compress_schema_still_works_with_deprecation_notice() {
 
 #[test]
 fn old_alias_toon_and_response_still_parse() {
-    let input = r#"{"data":"value"}"#;
-    let out = run_with_env(&["compress-response"], &[], Some(input));
-    assert!(out.status.success());
-    assert!(stderr_str(&out).contains("response-compress"));
+    let inputTextVal = r#"{"data":"value"}"#;
+    let outValue = run_with_env(&["compress-response"], &[], Some(inputTextVal));
+    assert!(outValue.status.success());
+    assert!(stderr_str(&outValue).contains("response-compress"));
 
-    let out = run_with_env(&["compress-toon"], &[], Some(input));
+    let outValue = run_with_env(&["compress-toon"], &[], Some(inputTextVal));
     // toon may or may not shrink this input; the alias itself must parse
-    let _ = out.status;
-    assert!(stderr_str(&out).contains("deprecated"));
+    let _ = outValue.status;
+    assert!(stderr_str(&outValue).contains("deprecated"));
 }
 
 #[test]
