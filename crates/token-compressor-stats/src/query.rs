@@ -498,13 +498,13 @@ mod tests {
     #[test]
     fn test_format_summary_json_valid() {
         let records = vec![test_record()];
-        let output = format_summary_json(&records, None);
-        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+        let outputBuf = format_summary_json(&records, None);
+        let parsedValue: serde_json::Value = serde_json::from_str(&outputBuf).unwrap();
 
         // schema_version
-        assert_eq!(parsed.get("schema_version").unwrap(), "1.0");
+        assert_eq!(parsedValue.get("schema_version").unwrap(), "1.0");
 
-        let total = parsed.get("total").unwrap();
+        let total = parsedValue.get("total").unwrap();
         // StatsRecord::new(op, agent, before_chars=1000, before_tokens=400,
         //                  after_chars=500, after_tokens=200)
         assert_eq!(total.get("records").unwrap(), 1);
@@ -518,12 +518,12 @@ mod tests {
         assert!(total.get("chars_saved_percent").unwrap().as_f64().unwrap() > 0.0);
         assert!(total.get("tokens_saved_percent").unwrap().as_f64().unwrap() > 0.0);
 
-        let ops = parsed.get("by_operation").unwrap().as_object().unwrap();
-        assert!(ops.contains_key("compress-schema"));
-        let op = ops.get("compress-schema").unwrap();
-        assert_eq!(op.get("records").unwrap(), 1);
-        assert_eq!(op.get("chars_saved").unwrap(), 500);
-        assert_eq!(op.get("tokens_saved").unwrap(), 200);
+        let opItemList = parsedValue.get("by_operation").unwrap().as_object().unwrap();
+        assert!(opItemList.contains_key("compress-schema"));
+        let opItem = opItemList.get("compress-schema").unwrap();
+        assert_eq!(opItem.get("records").unwrap(), 1);
+        assert_eq!(opItem.get("chars_saved").unwrap(), 500);
+        assert_eq!(opItem.get("tokens_saved").unwrap(), 200);
     }
 
     #[test]
