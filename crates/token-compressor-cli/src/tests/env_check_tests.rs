@@ -1327,11 +1327,11 @@ fn check_dep_available_ls() {
 
 #[test]
 fn check_dep_with_version_ls() {
-    let mut dep = make_dep("ls");
-    dep.version = Some(">=0.1".to_string());
-    let status = check_dep(&dep);
+    let mut depEntryVal = make_dep("ls");
+    depEntryVal.version = Some(">=0.1".to_string());
+    let statusValue = check_dep(&depEntryVal);
     // ls doesn't have a useful --version, so it may report VersionLow
-    let _ = status;
+    let _ = statusValue;
 }
 
 #[test]
