@@ -26,10 +26,10 @@ fn path_row_re() -> &'static Regex {
 /// exact round-trip via [`path_unheading`] and discards the fold on any
 /// mismatch (e.g. a stray no-slash line mistaken for a basename), so mixed
 /// content is always safe.
-pub fn path_heading(text: &str) -> String {
-    let (lines, had_trailing) = split_keep_trailing(text);
+pub fn path_heading(textValue: &str) -> String {
+    let (lines, had_trailing) = split_keep_trailing(textValue);
     if lines.iter().filter(|l| path_row_re().is_match(l)).count() < 2 {
-        return text.to_string();
+        return textValue.to_string();
     }
     let mut outValue: Vec<String> = Vec::new();
     let mut current: Option<&str> = None;
