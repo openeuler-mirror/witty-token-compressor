@@ -444,13 +444,13 @@ fn run_config_get(keyValue: &str) -> Result<(), (String, i32)> {
 /// no whitelist — mode/order are not enforced so a value whitelist would
 /// only block forward compatibility), array keys (always rejected).
 fn apply_config_value(
-    cfg: &mut TokenCompressorConfig,
+    configVal: &mut TokenCompressorConfig,
     key: &str,
     value: &str,
 ) -> Result<(), (String, i32)> {
     match resolve_key(key)? {
         KeyKind::Bool => {
-            let parsed = parse_bool_strict(value).ok_or_else(|| {
+            let parsedValue = parse_bool_strict(value).ok_or_else(|| {
                 (
                     format!(
                         "invalid bool value: '{}' (expected true/false/1/0/yes/no)",
@@ -459,11 +459,11 @@ fn apply_config_value(
                     2,
                 )
             })?;
-            set_bool_field(cfg, key, parsed);
+            set_bool_field(configVal, key, parsedValue);
             Ok(())
         }
         KeyKind::Int => {
-            let n: i128 = value
+            let numItem: i128 = value
                 .trim()
                 .parse()
                 .map_err(|_| (format!("invalid int value: '{}'", value), 2))?;
@@ -471,7 +471,7 @@ fn apply_config_value(
                 "short_circuit.min_gain_pct" => {
                     // >100 means "always short-circuit" — treated as a user
                     // error and rejected.
-                    if !(0..=100).contains(&n) {
+                    if !(0..=100).contains(&numItem) {
                         return Err((
                             format!(
                                 "invalid value: '{}' — min_gain_pct must be between 0 and 100",
@@ -480,16 +480,16 @@ fn apply_config_value(
                             2,
                         ));
                     }
-                    cfg.short_circuit.min_gain_pct = n as u32;
+                    configVal.short_circuit.min_gain_pct = numItem as u32;
                 }
                 "response.max_len" => {
-                    if n <= 0 {
+                    if numItem <= 0 {
                         return Err((
                             format!("invalid value: '{}' — max_len must be > 0", value),
                             2,
                         ));
                     }
-                    cfg.response.max_len = n as usize;
+                    configVal.response.max_len = numItem as usize;
                 }
                 // resolve_key maps Int only to the two keys above
                 _ => {}
@@ -504,10 +504,10 @@ fn apply_config_value(
                 ));
             }
             match key {
-                "schema.mode" => cfg.schema.mode = value.to_string(),
-                "response.mode" => cfg.response.mode = value.to_string(),
-                "toon.mode" => cfg.toon.mode = value.to_string(),
-                "toon.order" => cfg.toon.order = value.to_string(),
+                "schema.mode" => configVal.schema.mode = value.to_string(),
+                "response.mode" => configVal.response.mode = value.to_string(),
+                "toon.mode" => configVal.toon.mode = value.to_string(),
+                "toon.order" => configVal.toon.order = value.to_string(),
                 // resolve_key maps Str only to the four keys above
                 _ => {}
             }
