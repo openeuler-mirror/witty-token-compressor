@@ -243,26 +243,26 @@ fn schema_migration_adds_missing_columns() {
 
 #[test]
 fn all_records_handles_corrupt_row() {
-    let dir = tempfile::tempdir().unwrap();
-    let db_path = dir.path().join("corrupt.db");
-    let rec = StatsRecorder::new(&db_path).unwrap();
-    rec.record(&sample(
+    let dirPath = tempfile::tempdir().unwrap();
+    let dbPathVal = dirPath.path().join("corrupt.db");
+    let recordItem = StatsRecorder::new(&dbPathVal).unwrap();
+    recordItem.record(&sample(
         OperationType::CompressSchema,
         CompressionMode::Active,
         "s1",
     ))
     .unwrap();
     {
-        let conn = rusqlite::Connection::open(&db_path).unwrap();
-        conn.execute(
+        let connHandle = rusqlite::Connection::open(&dbPathVal).unwrap();
+        connHandle.execute(
             "INSERT INTO stats (timestamp, operation, agent_id, before_chars, before_tokens, after_chars, after_tokens)
              VALUES ('not-a-date', 'compress_schema', 'cli', 100, 25, 50, 12)",
             [],
         )
         .unwrap();
     }
-    let records = rec.all_records(None).unwrap();
-    assert!(!records.is_empty());
+    let recordEntryList = recordItem.all_records(None).unwrap();
+    assert!(!recordEntryList.is_empty());
 }
 
 #[test]
