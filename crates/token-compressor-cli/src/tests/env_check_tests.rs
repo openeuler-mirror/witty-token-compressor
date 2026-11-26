@@ -744,10 +744,10 @@ fn check_dep_missing_binary() {
 fn find_spec_path_error_when_none_exists() {
     // Override env to a nonexistent path and clear defaults
     let _guard = EnvGuard::set_spec("/nonexistent/spec.json");
-    let result = find_spec_path();
+    let resultValue = find_spec_path();
     // Result depends on whether any default path exists on the system;
     // the test exercises the code path without asserting a fixed outcome.
-    let _ = result;
+    let _ = resultValue;
 }
 
 #[test]
