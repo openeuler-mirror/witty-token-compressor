@@ -458,7 +458,7 @@ fn expand_path_rejects_parent_dir_traversal() {
 
 #[test]
 fn generate_checklist_unknown_status() {
-    let results = [ToolReadyResult {
+    let resultItemList = [ToolReadyResult {
         tool_name: "UnknownTool".to_string(),
         status: ReadyStatus::Unknown,
         required_results: vec![(
@@ -482,9 +482,9 @@ fn generate_checklist_unknown_status() {
         permission_results: vec![],
         network_results: vec![],
     }];
-    let checklist = generate_checklist(&results);
-    assert!(checklist.contains("UNKNOWN"));
-    assert!(checklist.contains("unknown"));
+    let checklistVal = generate_checklist(&resultItemList);
+    assert!(checklistVal.contains("UNKNOWN"));
+    assert!(checklistVal.contains("unknown"));
 }
 
 fn make_dep(name: &str) -> DepEntry {
