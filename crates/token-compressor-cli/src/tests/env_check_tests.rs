@@ -736,8 +736,8 @@ fn check_dep_available_binary() {
 
 #[test]
 fn check_dep_missing_binary() {
-    let dep = make_dep("nonexistent_binary_xyz_99");
-    assert_eq!(check_dep(&dep), DepStatus::Missing);
+    let depEntryVal = make_dep("nonexistent_binary_xyz_99");
+    assert_eq!(check_dep(&depEntryVal), DepStatus::Missing);
 }
 
 #[test]
