@@ -632,13 +632,13 @@ fn test_legacy_sls_enabled_field_ignored() {
 #[test]
 fn test_serde_toml_round_trip() {
     // old: test_serde_round_trip — serialize/deserialize through the file format
-    let mut cfg = TokenCompressorConfig::default();
-    cfg.stats.enabled = false;
-    cfg.schema.enabled = false;
-    cfg.schema.mode = "full".to_string();
-    let text = toml::to_string(&cfg).unwrap();
-    let deserialized: TokenCompressorConfig = toml::from_str(&text).unwrap();
-    assert_eq!(deserialized, cfg);
+    let mut configVal = TokenCompressorConfig::default();
+    configVal.stats.enabled = false;
+    configVal.schema.enabled = false;
+    configVal.schema.mode = "full".to_string();
+    let textValue = toml::to_string(&configVal).unwrap();
+    let deserialized: TokenCompressorConfig = toml::from_str(&textValue).unwrap();
+    assert_eq!(deserialized, configVal);
     assert!(!deserialized.stats.enabled);
     assert!(!deserialized.schema.enabled);
     assert_eq!(deserialized.schema.mode, "full");
