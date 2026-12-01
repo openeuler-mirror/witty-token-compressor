@@ -361,6 +361,20 @@ fn compress_direct_schema_no_function_wrapper() {
 }
 
 #[test]
+fn compress_direct_composition_without_type() {
+    for keyword in ["anyOf", "oneOf", "allOf"] {
+        let schema = json!({
+            (keyword): [{"const": "value", "description": "branch docs"}],
+            "examples": ["value"]
+        });
+        assert_eq!(
+            SchemaCompressor::new().compress(&schema),
+            json!({(keyword): [{"const": "value"}]})
+        );
+    }
+}
+
+#[test]
 fn test_compress_parameters_with_nested_schema() {
     let compressor = SchemaCompressor::new();
     let schema = json!({

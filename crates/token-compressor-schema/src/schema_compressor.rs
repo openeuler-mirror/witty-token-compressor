@@ -92,7 +92,10 @@ impl SchemaCompressor {
             }
 
             // If this looks like a JSON Schema itself, compress it recursively
-            if result.get("type").is_some() || result.get("properties").is_some() {
+            if ["type", "properties", "anyOf", "oneOf", "allOf"]
+                .iter()
+                .any(|key| result.get(*key).is_some())
+            {
                 self.compress_json_schema(&mut result, 0);
             }
         }
